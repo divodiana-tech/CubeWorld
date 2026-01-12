@@ -1,0 +1,296 @@
+/* ═══════════════════════════════════════════════════════════
+   МАГИЧЕСКАЯ ИГРАЛЬНАЯ КОСТЬ
+   ═══════════════════════════════════════════════════════════ */
+
+/* Кнопка кости — стилизована как иконка соцсети */
+.dice-btn {
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 0 20px;
+    cursor: pointer;
+    display: inline-block;
+    vertical-align: middle;
+    transition: transform 0.3s ease;
+}
+
+.dice-btn:hover {
+    transform: scale(1.3);
+}
+
+.dice-btn:active {
+    transform: scale(1.1);
+}
+
+/* Иконка кости */
+.dice-icon {
+    display: inline-block;
+    width: 1.1em;
+    height: 1.1em;
+    font-size: 2.2em;
+    transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.dice-icon svg {
+    width: 100%;
+    height: 100%;
+    transition: fill 0.3s ease, filter 0.3s ease;
+}
+
+/* ═══ ЦВЕТА КОСТЕЙ ═══ */
+
+/* d4 — изумрудный */
+.dice-icon.dice-d4 svg {
+    fill: #50c878;
+    filter: drop-shadow(0 0 8px rgba(80, 200, 120, 0.6));
+}
+
+.dice-btn:hover .dice-icon.dice-d4 svg {
+    fill: #7dffaa;
+    filter: drop-shadow(0 0 12px rgba(80, 200, 120, 0.8));
+}
+
+/* d6 — голубой */
+.dice-icon.dice-d6 svg {
+    fill: #5bc0de;
+    filter: drop-shadow(0 0 8px rgba(91, 192, 222, 0.6));
+}
+
+.dice-btn:hover .dice-icon.dice-d6 svg {
+    fill: #8dd8ec;
+    filter: drop-shadow(0 0 12px rgba(91, 192, 222, 0.8));
+}
+
+/* d8 — розовый */
+.dice-icon.dice-d8 svg {
+    fill: #ff69b4;
+    filter: drop-shadow(0 0 8px rgba(255, 105, 180, 0.6));
+}
+
+.dice-btn:hover .dice-icon.dice-d8 svg {
+    fill: #ff99cc;
+    filter: drop-shadow(0 0 12px rgba(255, 105, 180, 0.8));
+}
+
+/* d10 — оранжевый */
+.dice-icon.dice-d10 svg {
+    fill: #ff8c42;
+    filter: drop-shadow(0 0 8px rgba(255, 140, 66, 0.6));
+}
+
+.dice-btn:hover .dice-icon.dice-d10 svg {
+    fill: #ffab73;
+    filter: drop-shadow(0 0 12px rgba(255, 140, 66, 0.8));
+}
+
+/* d12 — красный */
+.dice-icon.dice-d12 svg {
+    fill: #e74c3c;
+    filter: drop-shadow(0 0 8px rgba(231, 76, 60, 0.6));
+}
+
+.dice-btn:hover .dice-icon.dice-d12 svg {
+    fill: #f1948a;
+    filter: drop-shadow(0 0 12px rgba(231, 76, 60, 0.8));
+}
+
+/* d20 — фиолетовый (основной цвет сайта) */
+.dice-icon.dice-d20 svg {
+    fill: #b388ff;
+    filter: drop-shadow(0 0 8px rgba(179, 136, 255, 0.6));
+}
+
+.dice-btn:hover .dice-icon.dice-d20 svg {
+    fill: #d4bbff;
+    filter: drop-shadow(0 0 12px rgba(179, 136, 255, 0.8));
+}
+
+/* d100 — золотой (легендарный!) */
+.dice-icon.dice-d100 svg {
+    fill: #ffd700;
+    filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.7));
+}
+
+.dice-btn:hover .dice-icon.dice-d100 svg {
+    fill: #ffec80;
+    filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.9));
+}
+
+/* Анимация вращения */
+.dice-icon.rolling {
+    animation: diceRoll 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes diceRoll {
+    0% { transform: rotate(0deg) scale(1); }
+    50% { transform: rotate(360deg) scale(1.2); }
+    100% { transform: rotate(720deg) scale(1); }
+}
+
+/* Блокировка во время броска */
+.dice-btn.disabled {
+    pointer-events: none;
+}
+
+/* ═══ ВСПЛЫВАЮЩЕЕ УВЕДОМЛЕНИЕ ═══ */
+.dice-toast {
+    position: fixed;
+    bottom: -120px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10000;
+    
+    background: linear-gradient(145deg, #2d2d4a, #1a1a2e);
+    border: 2px solid #6b4c9a;
+    border-radius: 16px;
+    padding: 15px 25px;
+    
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    
+    box-shadow: 
+        0 10px 40px rgba(0, 0, 0, 0.5),
+        0 0 30px rgba(179, 136, 255, 0.3);
+    
+    transition: bottom 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.dice-toast.visible {
+    bottom: 30px;
+}
+
+.dice-toast.hiding {
+    bottom: -120px;
+    transition: bottom 0.4s ease-in;
+}
+
+/* Иконка в тосте */
+.dice-toast-icon {
+    width: 40px;
+    height: 40px;
+}
+
+.dice-toast-icon svg {
+    width: 100%;
+    height: 100%;
+    fill: #ea80fc;
+    filter: drop-shadow(0 0 5px rgba(234, 128, 252, 0.5));
+}
+
+/* Текст в тосте */
+.dice-toast-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.dice-toast-type {
+    font-family: 'Spectral', serif;
+    font-size: 0.8rem;
+    color: #9e9e9e;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.dice-toast-result {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #b388ff;
+    line-height: 1;
+    text-shadow: 0 0 10px rgba(179, 136, 255, 0.5);
+}
+
+/* Критический успех (максимум) */
+.dice-toast-result.crit-success {
+    color: #ffd700;
+    text-shadow: 
+        0 0 10px rgba(255, 215, 0, 0.5),
+        0 0 20px rgba(255, 165, 0, 0.4);
+    animation: critPulse 0.3s ease 3;
+}
+
+/* Критический провал (единица) */
+.dice-toast-result.crit-fail {
+    color: #ff4444;
+    text-shadow: 0 0 10px rgba(255, 68, 68, 0.5);
+}
+
+@keyframes critPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+}
+
+/* ═══ ЦВЕТНЫЕ ТОСТЫ ПОД КАЖДУЮ КОСТЬ ═══ */
+
+.dice-toast.toast-d4 {
+    border-color: #50c878;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5), 0 0 30px rgba(80, 200, 120, 0.4);
+}
+.dice-toast.toast-d4 .dice-toast-icon svg { fill: #50c878; }
+.dice-toast.toast-d4 .dice-toast-result { color: #50c878; text-shadow: 0 0 10px rgba(80, 200, 120, 0.5); }
+
+.dice-toast.toast-d6 {
+    border-color: #5bc0de;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5), 0 0 30px rgba(91, 192, 222, 0.4);
+}
+.dice-toast.toast-d6 .dice-toast-icon svg { fill: #5bc0de; }
+.dice-toast.toast-d6 .dice-toast-result { color: #5bc0de; text-shadow: 0 0 10px rgba(91, 192, 222, 0.5); }
+
+.dice-toast.toast-d8 {
+    border-color: #ff69b4;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5), 0 0 30px rgba(255, 105, 180, 0.4);
+}
+.dice-toast.toast-d8 .dice-toast-icon svg { fill: #ff69b4; }
+.dice-toast.toast-d8 .dice-toast-result { color: #ff69b4; text-shadow: 0 0 10px rgba(255, 105, 180, 0.5); }
+
+.dice-toast.toast-d10 {
+    border-color: #ff8c42;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5), 0 0 30px rgba(255, 140, 66, 0.4);
+}
+.dice-toast.toast-d10 .dice-toast-icon svg { fill: #ff8c42; }
+.dice-toast.toast-d10 .dice-toast-result { color: #ff8c42; text-shadow: 0 0 10px rgba(255, 140, 66, 0.5); }
+
+.dice-toast.toast-d12 {
+    border-color: #e74c3c;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5), 0 0 30px rgba(231, 76, 60, 0.4);
+}
+.dice-toast.toast-d12 .dice-toast-icon svg { fill: #e74c3c; }
+.dice-toast.toast-d12 .dice-toast-result { color: #e74c3c; text-shadow: 0 0 10px rgba(231, 76, 60, 0.5); }
+
+.dice-toast.toast-d20 {
+    border-color: #b388ff;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5), 0 0 30px rgba(179, 136, 255, 0.4);
+}
+.dice-toast.toast-d20 .dice-toast-icon svg { fill: #b388ff; }
+.dice-toast.toast-d20 .dice-toast-result { color: #b388ff; text-shadow: 0 0 10px rgba(179, 136, 255, 0.5); }
+
+.dice-toast.toast-d100 {
+    border-color: #ffd700;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5), 0 0 40px rgba(255, 215, 0, 0.5), 0 0 60px rgba(255, 215, 0, 0.3);
+}
+.dice-toast.toast-d100 .dice-toast-icon svg { fill: #ffd700; filter: drop-shadow(0 0 8px #ffd700); }
+.dice-toast.toast-d100 .dice-toast-type { color: #ffd700; }
+.dice-toast.toast-d100 .dice-toast-result { color: #ffd700; text-shadow: 0 0 10px rgba(255, 215, 0, 0.5); }
+
+/* ═══ АДАПТИВНОСТЬ ═══ */
+@media (max-width: 600px) {
+    .dice-btn {
+        margin: 0 10px;
+    }
+    
+    .dice-icon {
+        font-size: 1.8em;
+    }
+    
+    .dice-toast {
+        left: 15px;
+        right: 15px;
+        transform: none;
+        padding: 12px 20px;
+    }
+    
+    .dice-toast-result {
+        font-size: 2rem;
+    }
+}

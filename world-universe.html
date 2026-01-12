@@ -5,1017 +5,120 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Мир³ — О Вселенной</title>
     
+    <!-- Шрифты и иконки -->
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Spectral:wght@400;500&family=Cinzel+Decorative:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     
+    <!-- Общие стили -->
+    <link rel="stylesheet" href="styles/common.css">
+    <link rel="stylesheet" href="styles/article.css">
     
-
+    <!-- Уникальные эффекты для страницы вселенной -->
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body {
-            font-family: 'Spectral', Georgia, serif;
-            min-height: 100vh;
-            background: linear-gradient(135deg, #0a0a15, #1a1a2e, #0a0a15);
-            color: #eee;
-            line-height: 1.7;
-            display: flex;
-            flex-direction: column;
-            -webkit-user-select: none;
-            -moz-user-select: none;
-            user-select: none;
-            overflow-x: hidden;
-        }
-        
-        /* Фоновое изображение */
+        /* Фон страницы */
         body::before {
-            content: '';
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
             background-image: url('images/world-bg.png');
-            background-size: cover;
-            background-position: center;
-            pointer-events: none;
-            z-index: 0;
-            opacity: 0.3;
         }
         
         /* ===== ГАЛАКТИКА ===== */
-        .galaxy-container {
+        .star {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: #fff;
+            border-radius: 50%;
+            pointer-events: none;
+            animation: 
+                starPulse var(--pulse-duration) ease-in-out infinite,
+                starDrift var(--drift-duration) ease-in-out infinite;
+            animation-delay: var(--delay), 0s;
+        }
+        
+        .star.bright {
+            width: 4px;
+            height: 4px;
+            box-shadow: 0 0 10px #fff, 0 0 20px #b388ff;
+        }
+        
+        .star.colored {
+            background: #b388ff;
+            box-shadow: 0 0 8px #b388ff, 0 0 15px #7c4dff;
+        }
+        
+        @keyframes starPulse {
+            0%, 100% { opacity: 0.1; }
+            50% { opacity: 1; }
+        }
+        
+        @keyframes starDrift {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(var(--drift-x), var(--drift-y)); }
+        }
+        
+        /* ===== ПАДАЮЩИЕ ЗВЁЗДЫ ===== */
+        .shooting-star {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            width: 5px;
+            height: 5px;
+            background: #fff;
+            border-radius: 50%;
+            opacity: 0;
             pointer-events: none;
             z-index: 1;
-            overflow: hidden;
-        }
-        
-      /* Звёзды — мигают И двигаются */
-.star {
-    position: absolute;
-    width: 3px;
-    height: 3px;
-    background: #fff;
-    border-radius: 50%;
-    animation: 
-        starPulse var(--duration) ease-in-out infinite var(--delay),
-        starFloat var(--drift) ease-in-out infinite;
-}
-
-.star.bright {
-    width: 4px;
-    height: 4px;
-    box-shadow: 0 0 10px #fff, 0 0 20px #b388ff;
-}
-
-.star.colored {
-    background: #b388ff;
-    box-shadow: 0 0 8px #b388ff, 0 0 15px #7c4dff;
-}
-
-@keyframes starPulse {
-    0%, 100% {
-        opacity: 0.1;
-    }
-    50% {
-        opacity: 1;
-    }
-}
-
-@keyframes starFloat {
-    0%, 100% {
-        transform: translate(0, 0);
-    }
-    50% {
-        transform: translate(var(--drift-x), var(--drift-y));
-    }
-}
-/* Падающие звёзды — яркие и быстрые */
-.shooting-star {
-    position: fixed;
-    width: 5px;
-    height: 5px;
-    background: #fff;
-    border-radius: 50%;
-    opacity: 0;
-    pointer-events: none;
-    z-index: 1;
-    box-shadow: 
-        0 0 10px 3px #fff,
-        0 0 20px 5px rgba(179, 136, 255, 0.8),
-        0 0 30px 8px rgba(138, 43, 226, 0.5);
-    animation: shootFast var(--duration) ease-in infinite;
-    animation-delay: var(--delay);
-}
-
-@keyframes shootFast {
-    0% {
-        opacity: 0;
-        transform: translate(0, 0) scale(0.5);
-    }
-    12% {
-        opacity: 0.3;
-        transform: translate(15px, 8px) scale(0.8);
-    }
-    20% {
-        opacity: 1;
-        transform: translate(40px, 20px) scale(1.5);
-    }
-    50% {
-        opacity: 0;
-        transform: translate(350px, 180px) scale(0.3);
-    }
-    100% {
-        opacity: 0;
-        transform: translate(350px, 180px) scale(0.3);
-    }
-}
-        
-        /* ===== ШАПКА ===== */
-        header {
-            background: linear-gradient(135deg, #2d1b4e, #4a2c7a, #2d1b4e);
-            padding: 20px 20px 40px;
-            text-align: center;
-            box-shadow: 0 5px 30px rgba(179, 136, 255, 0.3);
-            position: relative;
-            z-index: 10;
-        }
-        
-        .site-title {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 1.8em;
-            font-weight: 700;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            background: linear-gradient(90deg, #b388ff, #ea80fc, #ffffff, #ea80fc, #b388ff);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            margin-bottom: 15px;
-        }
-        
-        .page-title-bar {
-            background: linear-gradient(135deg, #1a1a2e, #2d1b4e, #1a1a2e);
-            border-top: 3px solid #b388ff;
-            border-bottom: 3px solid #b388ff;
-            padding: 15px 20px;
-            margin: 0 -20px -40px;
-        }
-        
-        h1 {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 3.5em;
-            font-weight: 700;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            background: linear-gradient(90deg, #b388ff, #ea80fc, #ffffff, #ea80fc, #b388ff);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        
-        .back-link {
-            position: absolute;
-            left: 20px;
-            top: 20px;
-            color: #b388ff;
-            text-decoration: none;
-            font-size: 1.5em;
-            transition: color 0.3s ease;
-            z-index: 3;
-        }
-        
-        .back-link:hover {
-            color: #ea80fc;
-        }
-        
-        /* ===== ПЛАВАЮЩЕЕ МЕНЮ ===== */
-        .menu-toggle {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            width: 50px;
-            height: 50px;
-            background: linear-gradient(145deg, #2d1b4e, #4a2c7a);
-            border: 2px solid #6b4c9a;
-            border-radius: 10px;
-            cursor: pointer;
-            z-index: 1000;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            gap: 5px;
-            transition: all 0.3s ease;
-        }
-        
-        .menu-toggle:hover {
-            border-color: #b388ff;
-            box-shadow: 0 0 20px rgba(179, 136, 255, 0.4);
-        }
-        
-        .menu-toggle span {
-            width: 25px;
-            height: 3px;
-            background: #b388ff;
-            border-radius: 2px;
-        }
-        
-        .side-menu {
-            position: fixed;
-            top: 0;
-            right: -320px;
-            width: 300px;
-            height: 100vh;
-            background: linear-gradient(180deg, #1a1a2e, #2d1b4e);
-            border-left: 2px solid #6b4c9a;
-            z-index: 1001;
-            transition: right 0.4s ease;
-            overflow-y: auto;
-        }
-        
-        .side-menu.active {
-            right: 0;
-        }
-        
-        .menu-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 20px;
-            border-bottom: 1px solid #6b4c9a;
-            font-family: 'Cinzel Decorative', serif;
-            font-size: 1.3em;
-            color: #b388ff;
-        }
-        
-        .menu-close {
-            background: none;
-            border: none;
-            color: #b388ff;
-            font-size: 1.5em;
-            cursor: pointer;
-        }
-        
-        .menu-section {
-            padding: 10px 0;
-            border-bottom: 1px solid rgba(107, 76, 154, 0.5);
-        }
-        
-        .menu-item {
-            display: flex;
-            align-items: center;
-            padding: 15px 20px;
-            color: #e0c3ff;
-            text-decoration: none;
-            font-family: 'Spectral', serif;
-            font-size: 1.1em;
-            transition: all 0.3s ease;
-        }
-        
-        .menu-item:hover {
-            background: rgba(179, 136, 255, 0.2);
-            padding-left: 25px;
-        }
-        
-        .menu-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.6);
-            z-index: 999;
-            opacity: 0;
-            visibility: hidden;
-            transition: all 0.4s ease;
-        }
-        
-        .menu-overlay.active {
-            opacity: 1;
-            visibility: visible;
-        }
-        
-        /* ===== ВЕРХНИЕ ВКЛАДКИ ===== */
-        .main-tabs {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 15px;
-            padding: 30px 20px;
-            background: transparent;
-            position: relative;
-            z-index: 5;
-        }
-        
-.main-tab {
-    padding: 16px 28px;
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.15em;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: #8a7aa8;
-    background: linear-gradient(180deg, #2d1b4e, #1a1a2e);
-    border: 2px solid #6b4c9a;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    text-decoration: none;
-    display: inline-block;
-    position: relative;
-    overflow: hidden;
-}
-
-/* Металлический блеск */
-.main-tab::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 60%;
-    height: 100%;
-    background: linear-gradient(
-        90deg,
-        transparent,
-        rgba(255, 255, 255, 0.1),
-        rgba(255, 255, 255, 0.4),
-        rgba(255, 255, 255, 0.1),
-        transparent
-    );
-    transform: skewX(-25deg);
-    transition: none;
-}
-
-.main-tab:hover::before {
-    left: 150%;
-    transition: left 0.6s ease;
-}
-        
-        .main-tab:hover {
-            color: #b388ff;
-            border-color: #b388ff;
-            box-shadow: 0 0 20px rgba(179, 136, 255, 0.3);
-            transform: translateY(-2px);
-        }
-        
-        .main-tab.active {
-            color: #fff;
-            background: linear-gradient(180deg, #4a2c7a, #2d1b4e);
-            border-color: #b388ff;
             box-shadow: 
-                0 0 25px rgba(179, 136, 255, 0.5),
-                inset 0 0 20px rgba(179, 136, 255, 0.1);
+                0 0 10px 3px #fff,
+                0 0 20px 5px rgba(179, 136, 255, 0.8),
+                0 0 30px 8px rgba(138, 43, 226, 0.5);
+            animation: shootFast var(--duration) ease-in infinite;
+            animation-delay: var(--delay);
         }
         
-        /* ===== КОНТЕЙНЕР КОНТЕНТА ===== */
-        .content-container {
-            flex: 1;
-            display: flex;
-            justify-content: center;
-            padding: 20px 40px 60px;
-            position: relative;
-            z-index: 5;
+        @keyframes shootFast {
+            0% {
+                opacity: 0;
+                transform: translate(0, 0) scale(0.5);
+            }
+            12% {
+                opacity: 0.3;
+                transform: translate(15px, 8px) scale(0.8);
+            }
+            20% {
+                opacity: 1;
+                transform: translate(40px, 20px) scale(1.5);
+            }
+            50% {
+                opacity: 0;
+                transform: translate(350px, 180px) scale(0.3);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(350px, 180px) scale(0.3);
+            }
         }
-        
-        .content-wrapper {
-            position: relative;
-            width: 75%;
-            padding: 50px 60px;
-            padding-left: 90px;
-            background: linear-gradient(135deg, rgba(26, 26, 46, 0.95), rgba(45, 27, 78, 0.9));
-            border: 2px solid #6b4c9a;
-            border-radius: 15px;
-            box-shadow: 
-                0 0 40px rgba(179, 136, 255, 0.3),
-                0 0 80px rgba(138, 43, 226, 0.15),
-                inset 0 0 40px rgba(179, 136, 255, 0.05);
-        }
-        
-        /* ===== УГЛОВЫЕ УЗОРЫ ===== */
-        .corner-decoration {
-            position: absolute;
-            width: 50px;
-            height: 50px;
-            opacity: 0.4;
-            pointer-events: none;
-        }
-        
-        .corner-decoration::before,
-        .corner-decoration::after {
-            content: '';
-            position: absolute;
-            background: #b388ff;
-        }
-        
-        .corner-decoration::before {
-            height: 2px;
-            width: 100%;
-        }
-        
-        .corner-decoration::after {
-            width: 2px;
-            height: 100%;
-        }
-        
-        .corner-top-left { top: 12px; left: 30px; }
-        .corner-top-left::before { top: 0; left: 0; }
-        .corner-top-left::after { top: 0; left: 0; }
-        
-        .corner-top-right { top: 12px; right: 12px; }
-        .corner-top-right::before { top: 0; right: 0; }
-        .corner-top-right::after { top: 0; right: 0; }
-        
-        .corner-bottom-left { bottom: 12px; left: 30px; }
-        .corner-bottom-left::before { bottom: 0; left: 0; }
-        .corner-bottom-left::after { bottom: 0; left: 0; }
-        
-        .corner-bottom-right { bottom: 12px; right: 12px; }
-        .corner-bottom-right::before { bottom: 0; right: 0; }
-        .corner-bottom-right::after { bottom: 0; right: 0; }
-        
-      /* ===== ВЕРТИКАЛЬНЫЕ ПОЛОСКИ-СТРАНИЦЫ ===== */
-.page-lines {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    width: 19px;
-    display: flex;
-    flex-direction: row;
-    align-items: stretch;
-    gap: 2px;
-    overflow: hidden;
-    left: 0;
-    border-radius: 15px 0 0 15px;
-}
-
-.page-line {
-    height: 100%;
-    flex-shrink: 0;
-}
-
-.page-line:nth-child(1) { width: 3px; background: #5a3c7a; opacity: 0.7; }
-.page-line:nth-child(2) { width: 2px; background: #4a2c6a; opacity: 0.5; }
-.page-line:nth-child(3) { width: 4px; background: #6a4c8a; opacity: 0.6; }
-.page-line:nth-child(4) { width: 2px; background: #3a1c5a; opacity: 0.4; }
-.page-line:nth-child(5) { width: 3px; background: #5a3c7a; opacity: 0.5; }
-.page-line:nth-child(6) { width: 2px; background: #4a2c6a; opacity: 0.6; }
-/* ===== БОКОВЫЕ ЗАКЛАДКИ ===== */
-.side-bookmarks {
-    position: absolute;
-    left: 0;
-    top: 50px;
-    transform: translateX(calc(-100% + 10px));
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-
-.bookmark {
-    display: block;
-    padding: 18px 24px;
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.15em;
-    font-weight: 600;
-    line-height: 1.3;
-    color: #8a7aa8;
-    background: linear-gradient(90deg, #2d1b4e, #3d2b5e);
-    border: 2px solid #6b4c9a;
-    border-right: 2px solid #4a2c6a;
-    border-radius: 15px 0 0 15px;
-    cursor: pointer;
-    white-space: pre-line;
-    text-align: center;
-    width: auto;
-    transition: all 0.3s ease;
-}
-
-.bookmark:hover {
-    color: #b388ff;
-    background: linear-gradient(90deg, #3d2b5e, #4a3570);
-    border-color: #9a7acc;
-    box-shadow: 0 0 20px rgba(179, 136, 255, 0.3);
-    transform: scale(1.05);
-}
-
-.bookmark.active {
-    color: #fff;
-    background: linear-gradient(90deg, #4a2c7a, #5a3c8a);
-    border-color: #b388ff;
-    border-right: 2px solid #b388ff;
-    box-shadow: 
-        0 0 25px rgba(179, 136, 255, 0.4),
-        -8px 0 20px rgba(179, 136, 255, 0.2);
-    transform: translateX(9px);
-}
-
-.bookmark.main-bookmark {
-    padding: 20px 26px;
-    font-size: 1.25em;
-    margin-bottom: 10px;
-    background: linear-gradient(90deg, #3d2b5e, #4d3b6e);
-}
-        
-        /* ===== КОНТЕНТ ===== */
-        .tab-content {
-            display: none;
-        }
-        
-        .tab-content.active {
-            display: block;
-            animation: fadeIn 0.4s ease;
-        }
-        
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(15px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        
-        .content-wrapper h2 {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 2.2em;
-            color: #b388ff;
-            margin-bottom: 25px;
-            padding-bottom: 15px;
-            border-bottom: 2px solid #6b4c9a;
-            text-shadow: 0 0 20px rgba(179, 136, 255, 0.3);
-        }
-        
-        .content-wrapper p {
-            margin-bottom: 12px;
-            color: #d0c0e8;
-            font-size: 1.1em;
-            text-align: justify;
-            text-indent: 2em;
-        }
-        
-        /* Буквица — без смещения */
-        .content-wrapper p:first-of-type::first-letter {
-            font-size: 1.6em;
-            font-family: 'Cormorant Garamond', serif;
-            font-weight: 700;
-            color: #b388ff;
-            text-shadow: 0 0 10px rgba(179, 136, 255, 0.5);
-        }
-        
-        .content-wrapper ul {
-            margin: 20px 0;
-            padding-left: 20px;
-            list-style: none;
-        }
-        
-        .content-wrapper li {
-            margin-bottom: 15px;
-            color: #d0c0e8;
-            font-size: 1.1em;
-            padding-left: 25px;
-            position: relative;
-            text-indent: 0;
-        }
-        
-        .content-wrapper li::before {
-            content: '◈';
-            position: absolute;
-            left: 0;
-            color: #b388ff;
-            font-size: 0.8em;
-        }
-        
-        .content-wrapper li strong {
-            color: #ea80fc;
-            font-weight: 600;
-        }
-        
-        .section-divider {
-            text-align: center;
-            margin: 2px 0;
-            color: #6b4c9a;
-            font-size: 1.2em;
-            letter-spacing: 0.5em;
-        }
-        
-        /* ===== ФУТЕР ===== */
-        footer {
-            background: linear-gradient(135deg, #1a1a2e, #2d1b4e);
-            border-top: 2px solid #6b4c9a;
-            padding: 40px 20px;
-            text-align: center;
-            position: relative;
-            z-index: 10;
-        }
-        
-        .social-links {
-            margin-bottom: 20px;
-        }
-        
-        .social-links a {
-            color: #b388ff;
-            text-decoration: none;
-            font-size: 2em;
-            margin: 0 20px;
-            transition: color 0.3s ease, transform 0.3s ease;
-            display: inline-block;
-        }
-        
-        .social-links a:hover {
-            color: #ea80fc;
-            transform: scale(1.3);
-        }
-        
-        .copyright {
-            color: #7a6a9a;
-            font-size: 0.9em;
-            font-family: 'Cormorant Garamond', serif;
-            letter-spacing: 0.1em;
-        }
-/* ===== АДАПТИВНОСТЬ ===== */
-
-/* Планшет (тачскрин + любая ориентация, ширина > 600px) */
-@media (pointer: coarse) and (min-width: 601px) {
-    .main-tabs {
-        gap: 10px;
-        padding: 20px 15px;
-    }
-    
-    .main-tab {
-        padding: 12px 18px;
-        font-size: 1em;
-    }
-    
-    .content-container {
-        padding: 20px 15px 50px;
-        min-height: auto;
-    }
-    
-    .content-wrapper {
-        width: 85%;
-        padding: 40px 35px;
-        border-radius: 12px;
-        max-height: none;
-        overflow-y: visible;
-    }
-    
-    /* Скрываем боковые закладки */
-    .side-bookmarks {
-        display: none;
-    }
-    
-    /* Скрываем полоски */
-    .page-lines {
-        display: none;
-    }
-    
-    h1 {
-        font-size: 2.5em;
-    }
-    
-    .content-wrapper h2 {
-        font-size: 1.8em;
-        margin-bottom: 20px;
-        padding-bottom: 12px;
-    }
-    
-    .content-wrapper p {
-        font-size: 1.1em;
-        line-height: 1.85;
-        margin-bottom: 18px;
-        text-indent: 1.5em;
-    }
-    
-    .content-wrapper li {
-        font-size: 1.05em;
-        line-height: 1.75;
-        margin-bottom: 14px;
-    }
-    
-    .section-divider {
-        margin: 25px 0;
-    }
-}
-
-/* Телефон вертикально */
-@media (pointer: coarse) and (max-width: 600px) and (orientation: portrait) {
-    header {
-        padding: 15px 15px 30px;
-    }
-    
-    .site-title {
-        font-size: 1.3em;
-    }
-    
-    h1 {
-        font-size: 2em;
-    }
-    
-    .page-title-bar {
-        padding: 10px 15px;
-        margin: 0 -15px -30px;
-    }
-    
-    .back-link {
-        font-size: 1.2em;
-        left: 15px;
-    }
-    
-    .main-tabs {
-        justify-content: flex-start;
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        gap: 10px;
-        padding: 15px;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: none;
-    }
-    
-    .main-tabs::-webkit-scrollbar {
-        display: none;
-    }
-    
-    .main-tab {
-        padding: 12px 20px;
-        font-size: 0.95em;
-        flex-shrink: 0;
-    }
-    
-    .content-container {
-        padding: 15px 10px 40px;
-        min-height: auto;
-    }
-    
-    .content-wrapper {
-        width: 95%;
-        padding: 30px 25px;
-        border-radius: 10px;
-        max-height: none;
-        overflow-y: visible;
-    }
-    
-    /* Скрываем боковые закладки и полоски */
-    .side-bookmarks {
-        display: none;
-    }
-    
-    .page-lines {
-        display: none;
-    }
-    
-    .corner-decoration {
-        width: 30px;
-        height: 30px;
-    }
-    
-    .content-wrapper h2 {
-        font-size: 1.5em;
-        margin-bottom: 18px;
-        padding-bottom: 12px;
-    }
-    
-    .content-wrapper p {
-        font-size: 1.05em;
-        line-height: 1.8;
-        text-indent: 1.2em;
-        margin-bottom: 16px;
-    }
-    
-    .content-wrapper li {
-        font-size: 1em;
-        line-height: 1.7;
-        margin-bottom: 12px;
-    }
-    
-    .section-divider {
-        margin: 20px 0;
-        font-size: 1em;
-    }
-    
-    footer {
-        padding: 25px 15px;
-    }
-    
-    .social-links a {
-        font-size: 1.6em;
-        margin: 0 12px;
-    }
-    
-    .menu-toggle {
-        width: 45px;
-        height: 45px;
-        top: 12px;
-        right: 12px;
-    }
-}
-
-/* Телефон горизонтально — как ПК */
-@media (pointer: coarse) and (orientation: landscape) and (max-width: 900px) {
-    .content-wrapper {
-        width: 90%;
-        padding: 30px 35px;
-        padding-left: 70px;
-    }
-    
-    .main-tab {
-        padding: 10px 16px;
-        font-size: 0.95em;
-    }
-    
-    h1 {
-        font-size: 2.2em;
-    }
-}
-
-/* ===== КНОПКА ПУТЕВОДИТЕЛЯ ===== */
-.guide-toggle {
-    display: none;
-}
-
-@media (pointer: coarse) {
-    .guide-toggle {
-        display: flex;
-        position: fixed;
-        left: 0;
-        top: 50%;
-        transform: translateY(-50%);
-        width: 35px;
-        height: 80px;
-        background: linear-gradient(180deg, #4a2c7a, #2d1b4e);
-        border: 2px solid #6b4c9a;
-        border-left: none;
-        border-radius: 0 12px 12px 0;
-        cursor: pointer;
-        z-index: 98;
-        align-items: center;
-        justify-content: center;
-        color: #b388ff;
-        font-size: 1.2em;
-        transition: all 0.3s ease;
-        box-shadow: 3px 0 15px rgba(0, 0, 0, 0.3);
-    }
-    
-    .guide-toggle:hover {
-        width: 45px;
-        background: linear-gradient(180deg, #5a3c8a, #3d2b5e);
-        box-shadow: 5px 0 20px rgba(179, 136, 255, 0.3);
-    }
-    
-    .guide-toggle i {
-        transition: transform 0.3s ease;
-    }
-    
-    .guide-toggle.active i {
-        transform: rotate(180deg);
-    }
-}
-
-/* ===== ВЫЕЗЖАЮЩЕЕ МЕНЮ-ПУТЕВОДИТЕЛЬ ===== */
-.guide-menu {
-    display: none;
-}
-
-@media (pointer: coarse) {
-    .guide-menu {
-        display: block;
-        position: fixed;
-        left: -280px;
-        top: 50%;
-        transform: translateY(-50%);
-        width: 260px;
-        background: linear-gradient(135deg, rgba(26, 26, 46, 0.98), rgba(45, 27, 78, 0.95));
-        border: 2px solid #6b4c9a;
-        border-left: none;
-        border-radius: 0 15px 15px 0;
-        padding: 25px 20px;
-        z-index: 100;
-        transition: left 0.4s ease;
-        box-shadow: 5px 0 30px rgba(0, 0, 0, 0.5);
-    }
-    
-    .guide-menu.active {
-        left: 0;
-    }
-    
-    .guide-menu h3 {
-        font-family: 'Cormorant Garamond', serif;
-        font-size: 1.3em;
-        color: #b388ff;
-        margin-bottom: 20px;
-        padding-bottom: 10px;
-        border-bottom: 1px solid #6b4c9a;
-        text-align: center;
-    }
-    
-    .guide-menu .guide-item {
-        display: block;
-        width: 100%;
-        padding: 14px 18px;
-        margin-bottom: 8px;
-        font-family: 'Cormorant Garamond', serif;
-        font-size: 1.1em;
-        color: #d0c0e8;
-        background: linear-gradient(90deg, #2d1b4e, #3d2b5e);
-        border: 1px solid #6b4c9a;
-        border-radius: 8px;
-        cursor: pointer;
-        text-align: left;
-        transition: all 0.3s ease;
-    }
-    
-    .guide-menu .guide-item:hover {
-        background: linear-gradient(90deg, #3d2b5e, #4d3b6e);
-        color: #fff;
-        border-color: #9a7acc;
-    }
-    
-    .guide-menu .guide-item.active {
-        background: linear-gradient(90deg, #4a2c7a, #5a3c8a);
-        color: #fff;
-        border-color: #b388ff;
-        box-shadow: 0 0 15px rgba(179, 136, 255, 0.3);
-    }
-}
     </style>
 </head>
 <body>
 
-    <!-- Галактика -->
-    <div class="galaxy-container" id="galaxy"></div>
+    <!-- ===== КОНТЕЙНЕР ЭФФЕКТОВ ===== -->
+    <div class="effects-container" id="effects"></div>
 
-    <!-- Кнопка меню -->
-    <div class="menu-toggle" id="menuToggle">
-        <span></span>
-        <span></span>
-        <span></span>
-    </div>
-
-    <!-- Боковое меню -->
-    <nav class="side-menu" id="sideMenu">
-        <div class="menu-header">
-            <span>🌀 Портал</span>
-            <button class="menu-close" id="menuClose">✕</button>
-        </div>
-        <div class="menu-section">
-            <a href="index.html" class="menu-item">🏠 Главная</a>
-            <a href="encyclopedia.html" class="menu-item">📚 Лор</a>
-            <a href="nri.html" class="menu-item">🎲 НРИ</a>
-            <a href="books.html" class="menu-item">📖 Рукописи</a>
-            <a href="shop.html" class="menu-item">🏪 Лавка</a>
-        </div>
-    </nav>
+    <!-- ===== ЗАГРУЖАЕМЫЕ КОМПОНЕНТЫ ===== -->
+    <div id="menu-container"></div>
     <div class="menu-overlay" id="menuOverlay"></div>
-<!-- Кнопка путеводителя (для тачскринов) -->
-<button class="guide-toggle" id="guideToggle">
-    <i class="fa-solid fa-chevron-right"></i>
-</button>
+    <div id="guide-container"></div>
+    <div id="header-container"></div>
+    <div id="tabs-container"></div>
 
-<!-- Выезжающее меню-путеводитель -->
-<div class="guide-menu" id="guideMenu">
-    <h3>Узнай больше!</h3>
-    <button class="guide-item active" data-sub="main">О Вселенной</button>
-    <button class="guide-item" data-sub="beings">О величайших существах</button>
-    <button class="guide-item" data-sub="trolls">О троллях</button>
-</div>
-
-    <!-- Шапка -->
-    <header>
-        <a href="encyclopedia.html" class="back-link">
-            <i class="fa-solid fa-arrow-left"></i>
-        </a>
-        <p class="site-title">Куб: Великий Тролль</p>
-        <div class="page-title-bar">
-            <h1>МИР</h1>
-        </div>
-    </header>
-    
-    <!-- Верхние вкладки -->
-    <nav class="main-tabs">
-        <a href="world-universe.html" class="main-tab active">О ВСЕЛЕННОЙ</a>
-        <a href="world-cube.html" class="main-tab">О КУБЕ</a>
-        <a href="world-dimensions.html" class="main-tab">ОБ ИЗМЕРЕНИЯХ</a>
-        <a href="world-death.html" class="main-tab">О СМЕРТИ</a>
-        <a href="world-gods.html" class="main-tab">О БОГАХ</a>
-        <a href="world-dragons.html" class="main-tab">О ДРАКОНАХ</a>
-        <a href="world-magic.html" class="main-tab">О МАГИИ</a>
-    </nav>
-    
-    <!-- Контент -->
+    <!-- ===== КОНТЕНТ ===== -->
     <div class="content-container">
         <div class="content-wrapper">
             
-            <!-- Угловые декорации -->
+            <!-- Декорации -->
             <div class="corner-decoration corner-top-left"></div>
             <div class="corner-decoration corner-top-right"></div>
             <div class="corner-decoration corner-bottom-left"></div>
             <div class="corner-decoration corner-bottom-right"></div>
             
-            <!-- Вертикальные полоски-страницы -->
             <div class="page-lines">
                 <div class="page-line"></div>
                 <div class="page-line"></div>
@@ -1023,27 +126,22 @@
                 <div class="page-line"></div>
                 <div class="page-line"></div>
                 <div class="page-line"></div>
-                           </div>
-            
-            <!-- Боковые закладки -->
-            <div class="side-bookmarks">
-                <button class="bookmark main-bookmark active" data-sub="main">О Вселенной</button>
-                <button class="bookmark" data-sub="beings">О величайших
-существах</button>
-                <button class="bookmark" data-sub="trolls">О троллях</button>
             </div>
             
-            <!-- Основной текст раздела -->
+            <!-- Боковые закладки (генерируются JS) -->
+            <div id="bookmarks-container"></div>
+            
+            <!-- ===== КОНТЕНТ РАЗДЕЛОВ ===== -->
+            
             <div class="tab-content active" id="main">
                 <h2>О Вселенной</h2>
                 <p>Существует множество теорий о том, что есть Вселенная, как она появилась и какова её глобальная геометрия. Кто-то предполагает, что Вселенная имеет форму тора или шара, иные считают её плоской, как лист бумаги, а для кого-то реальность — это всего лишь сон соседского пса. Тем не менее в наши дни среди прочих выделяется теория, наиболее благосклонно принятая в научном сообществе всего Куба.</p>
-                               <div class="section-divider">✧ ✦ ✧</div>
+                <div class="section-divider">✧ ✦ ✧</div>
                 <p>Предполагается, что Вселенная — это шкура Величайшего Ленивого Змея Амтуа, в то время как галактики, звёзды и туманности — узоры на его шкуре и отблески света на чешуйках. Эта теория подтверждается данными соседних измерений, существование которых доподлинно доказано. Считается, что наибольшая концентрация измерений наблюдается в месте пересечения чешуек Величайшего Змея. Кроме того, возможность измерений контактировать объясняется линькой Ленивого Амтуа.</p>
                 <div class="section-divider">✧ ✦ ✧</div>
                 <p>Однажды (по приблизительным прогнозам, это случится через 16 млрд лет) Величайший Змей сбросит шкуру. Так умрёт старая Вселенная и родится новая. Поскольку роговой слой (старая Вселенная) пока что связан с внутренним эпидермисом (новой Вселенной), большое количество измерений способно взаимодействовать между собой.</p>
             </div>
             
-            <!-- Подраздел: О величайших существах -->
             <div class="tab-content" id="beings">
                 <h2>О величайших существах</h2>
                 <p>Теория о Величайших существах даёт ответы на многие вопросы об устройстве Вселенной. Она является наиболее распространённой в кубическом сообществе и подтверждается научными данными.</p>
@@ -1059,73 +157,66 @@
                 <p>Олицетворения Величайших существ встречаются на Кубе крайне редко. Увидеть жёлтую жабу или красного паука считается большой удачей, сравнимой с пожизненным благословением. Кубяне с трепетом и почтением относятся к олицетворениям и не смеют причинять им вред. В частности, распространённое народное поверье запрещает убивать чёрных змей, поскольку любая из них может являться тем самым Амтуа, и подобное действие может привести к уничтожению всей Вселенной.</p>
             </div>
             
-            <!-- Подраздел: О троллях -->
             <div class="tab-content" id="trolls">
                 <h2>О троллях</h2>
                 <p>Величайший Тролль является предком всех ныне живущих, умерших и спящих троллей. Великие тролли представляют собой огромные каменные глыбы, путешествующие по бескрайней Вселенной.</p>
-                                <div class="section-divider">✧ ✦ ✧</div>
+                <div class="section-divider">✧ ✦ ✧</div>
                 <p>Юные каменные тролли откалываются от тела великого тролля. Чаще это выглядит как разрушение горы или её части. После откалывания юные тролли некоторое время (по приблизительным подсчётам, около шести тысяч лет) живут на теле отца. Тролли способны перемещаться и взаимодействовать с окружением, однако не имеют языка и зачастую попросту игнорируют иные живые организмы.</p>
-                                <p>Молодые тролли, вырастая до определённых размеров, покидают отца и начинают своё путешествие в поисках комфортной звезды. Они обустраиваются в подходящем месте и засыпают. У взрослых троллей уже не хватает энергии для путешествий, и обычно они просто спят в свете своей звезды.</p>
-                                <div class="section-divider">✧ ✦ ✧</div>
+                <p>Молодые тролли, вырастая до определённых размеров, покидают отца и начинают своё путешествие в поисках комфортной звезды. Они обустраиваются в подходящем месте и засыпают. У взрослых троллей уже не хватает энергии для путешествий, и обычно они просто спят в свете своей звезды.</p>
+                <div class="section-divider">✧ ✦ ✧</div>
                 <p>Живые тролли тяжёлые и сильно прогибают материю, то есть обладают достаточно большой силой притяжения. Живых троллей всегда окружает множество измерений. Таким образом, великие тролли являются связующим звеном между чешуйками Змея. Мёртвый же тролль теряет связь с другими троллями и сбрасывает измерения.</p>
-                              <p>Предполагается, что набор измерений вокруг каждого из троллей может отчасти отличаться, однако наверняка известно, что все великие тролли окружены Пределами. Предел — это неосязаемый щит, не пропускающий магию. Вероятнее всего, для наблюдателя со стороны Предел вызывает огибание и рассеивание света, что усложняет обнаружение тролля с других планет. Считается, что планеты, не окружённые Пределами, — это умершие великие тролли.</p>
+                <p>Предполагается, что набор измерений вокруг каждого из троллей может отчасти отличаться, однако наверняка известно, что все великие тролли окружены Пределами. Предел — это неосязаемый щит, не пропускающий магию. Вероятнее всего, для наблюдателя со стороны Предел вызывает огибание и рассеивание света, что усложняет обнаружение тролля с других планет. Считается, что планеты, не окружённые Пределами, — это умершие великие тролли.</p>
             </div>
             
         </div>
     </div>
+
+    <!-- ===== ФУТЕР ===== -->
+    <div id="footer-container"></div>
+
+<!-- ===== СКРИПТЫ ===== -->
+<script src="scripts/protection.js"></script>
+<script src="scripts/common.js"></script>
+<script src="scripts/article.js"></script>
+
+<script>
+    // ===== КОНФИГУРАЦИЯ СТАТЬИ =====
+    initArticle({
+        sectionTitle: 'МИР',
+        backLink: 'encyclopedia.html',
+        
+        tabs: [
+            { name: 'О ВСЕЛЕННОЙ', href: 'world-universe.html', active: true },
+            { name: 'О КУБЕ', href: 'world-cube.html' },
+            { name: 'ОБ ИЗМЕРЕНИЯХ', href: 'world-dimensions.html' },
+            { name: 'О СМЕРТИ', href: 'world-death.html' },
+            { name: 'О БОГАХ', href: 'world-gods.html' },
+            { name: 'О ДРАКОНАХ', href: 'world-dragons.html' },
+            { name: 'О МАГИИ', href: 'world-magic.html' }
+        ],
+        
+        bookmarks: [
+            { id: 'main', label: 'О Вселенной', isMain: true },
+            { id: 'beings', label: 'О величайших\nсуществах' },
+            { id: 'trolls', label: 'О троллях' }
+        ],
+        
+        guideTitle: 'Узнай больше!',
+        onReady: initGalaxyEffects
+    });
     
-    <!-- Футер -->
-    <footer>
-        <div class="social-links">
-            <a href="#" title="ВКонтакте"><i class="fa-brands fa-vk"></i></a>
-            <a href="#" title="Telegram"><i class="fa-brands fa-telegram"></i></a>
-            <a href="#" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
-        </div>
-        <p class="copyright">© 2025 Великий Тролль КУБ. Все права защищены.</p>
-    </footer>
+    // ===== ЗАГРУЗКА МЕНЮ И ФУТЕРА =====
+    initPage({
+        header: 'includes/header-article.html'
+    });
     
-    <script>
-        // ===== БОКОВЫЕ ЗАКЛАДКИ =====
-        const bookmarks = document.querySelectorAll('.bookmark');
-        const allContent = document.querySelectorAll('.tab-content');
+    // ===== ЭФФЕКТЫ ГАЛАКТИКИ =====
+    function initGalaxyEffects() {
+        const effects = document.getElementById('effects');
+        if (!effects) return;
         
-        bookmarks.forEach(bookmark => {
-            bookmark.addEventListener('click', () => {
-                const targetId = bookmark.dataset.sub;
-                
-                bookmarks.forEach(b => b.classList.remove('active'));
-                bookmark.classList.add('active');
-                
-                allContent.forEach(c => c.classList.remove('active'));
-                document.getElementById(targetId).classList.add('active');
-            });
-        });
-        
-        // ===== МЕНЮ =====
-        const menuToggle = document.getElementById('menuToggle');
-        const sideMenu = document.getElementById('sideMenu');
-        const menuClose = document.getElementById('menuClose');
-        const menuOverlay = document.getElementById('menuOverlay');
-
-        menuToggle.addEventListener('click', () => {
-            sideMenu.classList.add('active');
-            menuOverlay.classList.add('active');
-        });
-
-        menuClose.addEventListener('click', () => {
-            sideMenu.classList.remove('active');
-            menuOverlay.classList.remove('active');
-        });
-
-        menuOverlay.addEventListener('click', () => {
-            sideMenu.classList.remove('active');
-            menuOverlay.classList.remove('active');
-        });
-        
-        // ===== СОЗДАНИЕ ГАЛАКТИКИ =====
-        const galaxy = document.getElementById('galaxy');
-        
-        function createStar() {
+        // Создаём звёзды
+        for (let i = 0; i < 150; i++) {
             const star = document.createElement('div');
             star.className = 'star';
             
@@ -1133,16 +224,16 @@
             star.style.top = Math.random() * 100 + 'vh';
             
             // Мигание
-            const duration = 2 + Math.random() * 4;
+            const pulseDuration = 2 + Math.random() * 4;
             const delay = Math.random() * 5;
-            star.style.setProperty('--duration', duration + 's');
+            star.style.setProperty('--pulse-duration', pulseDuration + 's');
             star.style.setProperty('--delay', delay + 's');
             
-            // Плавное движение
-            const driftTime = 40 + Math.random() * 40;
-            const driftX = (Math.random() - 0.5) * 60;
-            const driftY = (Math.random() - 0.5) * 60;
-            star.style.setProperty('--drift', driftTime + 's');
+            // Дрейф
+            const driftDuration = 60 + Math.random() * 60;
+            const driftX = (Math.random() - 0.5) * 100;
+            const driftY = (Math.random() - 0.5) * 100;
+            star.style.setProperty('--drift-duration', driftDuration + 's');
             star.style.setProperty('--drift-x', driftX + 'px');
             star.style.setProperty('--drift-y', driftY + 'px');
             
@@ -1153,98 +244,38 @@
                 star.classList.add('colored');
             }
             
-            galaxy.appendChild(star);
+            effects.appendChild(star);
         }
         
-        function createShootingStar() {
+        // Падающие звёзды
+        function launchShootingStar() {
             const star = document.createElement('div');
             star.className = 'shooting-star';
             
             star.style.left = (5 + Math.random() * 50) + 'vw';
             star.style.top = (5 + Math.random() * 35) + 'vh';
             star.style.setProperty('--duration', (1 + Math.random() * 2) + 's');
-            star.style.setProperty('--delay', Math.random() * 10 + 's');
+            star.style.setProperty('--delay', '0s');
             
-            galaxy.appendChild(star);
+            effects.appendChild(star);
+            
+            setTimeout(() => star.remove(), 3000);
         }
         
-        for (let i = 0; i < 150; i++) {
-            createStar();
+        function scheduleShootingStar() {
+            const nextDelay = 15000 + Math.random() * 25000;
+            setTimeout(() => {
+                launchShootingStar();
+                scheduleShootingStar();
+            }, nextDelay);
         }
         
-// Падающие звёзды — редкие, но быстрые
-function launchShootingStar() {
-    const star = document.createElement('div');
-    star.className = 'shooting-star';
-    
-    star.style.left = (5 + Math.random() * 50) + 'vw';
-    star.style.top = (5 + Math.random() * 35) + 'vh';
-    star.style.setProperty('--duration', (1 + Math.random() * 2) + 's');  // быстрая
-    star.style.setProperty('--delay', '0s');  // сразу
-    
-    galaxy.appendChild(star);
-    
-    // Удаляем после пролёта
-    setTimeout(() => {
-        star.remove();
-    }, 3000);
-}
-
-// Запускаем звезду каждые 15-40 секунд
-function scheduleShootingStar() {
-    const nextDelay = 15000 + Math.random() * 25000;  // 15-40 сек
-    
-    setTimeout(() => {
-        launchShootingStar();
-        scheduleShootingStar();  // планируем следующую
-    }, nextDelay);
-}
-
-// Первая звезда через 3-8 секунд
-setTimeout(() => {
-    launchShootingStar();
-    scheduleShootingStar();
-}, 3000 + Math.random() * 5000);
-        // ===== ПУТЕВОДИТЕЛЬ (для тачскринов) =====
-const guideToggle = document.getElementById('guideToggle');
-const guideMenu = document.getElementById('guideMenu');
-const guideItems = document.querySelectorAll('.guide-item');
-
-if (guideToggle && guideMenu) {
-    guideToggle.addEventListener('click', () => {
-        guideToggle.classList.toggle('active');
-        guideMenu.classList.toggle('active');
-    });
-    
-    guideItems.forEach(item => {
-        item.addEventListener('click', () => {
-            const targetId = item.dataset.sub;
-            
-            // Переключаем активный пункт в путеводителе
-            guideItems.forEach(i => i.classList.remove('active'));
-            item.classList.add('active');
-            
-            // Переключаем контент
-            allContent.forEach(c => c.classList.remove('active'));
-            document.getElementById(targetId).classList.add('active');
-            
-            // Синхронизируем с боковыми закладками (если видны)
-            bookmarks.forEach(b => b.classList.remove('active'));
-            const matchingBookmark = document.querySelector(`.bookmark[data-sub="${targetId}"]`);
-            if (matchingBookmark) {
-                matchingBookmark.classList.add('active');
-            }
-            
-            // Закрываем меню
-            guideToggle.classList.remove('active');
-            guideMenu.classList.remove('active');
-        });
-    });
-}
-        // Запрет копирования
-        document.addEventListener('copy', e => e.preventDefault());
-        document.addEventListener('contextmenu', e => e.preventDefault());
-    </script>
+        setTimeout(() => {
+            launchShootingStar();
+            scheduleShootingStar();
+        }, 3000 + Math.random() * 5000);
+    }
+</script>
 
 </body>
 </html>

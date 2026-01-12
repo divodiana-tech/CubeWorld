@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мир³ — О Кубе</title>
+    
+    <!-- Шрифты и иконки -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Spectral:wght@400;500&family=Cinzel+Decorative:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
+    <!-- Общие стили -->
+    <link rel="stylesheet" href="styles/common.css">
+    <link rel="stylesheet" href="styles/article.css">
+    
+    <!-- Уникальные эффекты для страницы Куба -->
+    <style>
+        /* Фон страницы */
+        body::before {
+            background-image: url('images/world-bg.png');
+        }
+        
+        /* ===== ПЛАВАЮЩИЕ 3D КУБЫ ===== */
+        .floating-cube {
+            position: absolute;
+            width: var(--size);
+            height: var(--size);
+            transform-style: preserve-3d;
+            animation: 
+                cubeFloat var(--float-duration) ease-in-out infinite,
+                cubePulse var(--pulse-duration) ease-in-out infinite;
+            animation-delay: var(--delay);
+            opacity: 0;
+        }
+        
+        .cube-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            animation: cubeRotate var(--rotate-duration) linear infinite;
+            animation-delay: var(--delay);
+        }
+        
+        .cube-face {
+            position: absolute;
+            width: var(--size);
+            height: var(--size);
+            border: 1px solid var(--border-color);
+            background: linear-gradient(135deg, 
+                var(--bg-color-1), 
+                var(--bg-color-2));
+            backface-visibility: visible;
+            box-shadow: 
+                inset 0 0 15px var(--glow-color),
+                0 0 8px var(--glow-color);
+        }
+        
+        .face-front  { transform: rotateY(0deg) translateZ(calc(var(--size) / 2)); }
+        .face-back   { transform: rotateY(180deg) translateZ(calc(var(--size) / 2)); }
+        .face-right  { transform: rotateY(90deg) translateZ(calc(var(--size) / 2)); }
+        .face-left   { transform: rotateY(-90deg) translateZ(calc(var(--size) / 2)); }
+        .face-top    { transform: rotateX(90deg) translateZ(calc(var(--size) / 2)); }
+        .face-bottom { transform: rotateX(-90deg) translateZ(calc(var(--size) / 2)); }
+        
+        @keyframes cubeFloat {
+            0%, 100% { translate: 0 0; }
+            25% { translate: var(--drift-x1) var(--drift-y1); }
+            50% { translate: var(--drift-x2) var(--drift-y2); }
+            75% { translate: var(--drift-x3) var(--drift-y3); }
+        }
+        
+        @keyframes cubeRotate {
+            0% { transform: rotateX(0deg) rotateY(0deg); }
+            100% { transform: rotateX(360deg) rotateY(360deg); }
+        }
+        
+        @keyframes cubePulse {
+            0%, 100% { opacity: var(--opacity-min); }
+            50% { opacity: var(--opacity-max); }
+        }
+        
+        /* Перспектива для контейнера */
+        .effects-container {
+            perspective: 800px;
+            perspective-origin: 50% 50%;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== КОНТЕЙНЕР ЭФФЕКТОВ ===== -->
+    <div class="effects-container" id="effects"></div>
+
+    <!-- ===== ЗАГРУЖАЕМЫЕ КОМПОНЕНТЫ ===== -->
+    <div id="menu-container"></div>
+    <div class="menu-overlay" id="menuOverlay"></div>
+    <div id="guide-container"></div>
+    <div id="header-container"></div>
+    <div id="tabs-container"></div>
+
+    <!-- ===== КОНТЕНТ ===== -->
+    <div class="content-container">
+        <div class="content-wrapper">
+            
+            <!-- Декорации -->
+            <div class="corner-decoration corner-top-left"></div>
+            <div class="corner-decoration corner-top-right"></div>
+            <div class="corner-decoration corner-bottom-left"></div>
+            <div class="corner-decoration corner-bottom-right"></div>
+            
+            <div class="page-lines">
+                <div class="page-line"></div>
+                <div class="page-line"></div>
+                <div class="page-line"></div>
+                <div class="page-line"></div>
+                <div class="page-line"></div>
+                <div class="page-line"></div>
+            </div>
+            
+            <!-- Боковые закладки (генерируются JS) -->
+            <div id="bookmarks-container"></div>
+            
+<!-- ===== КОНТЕНТ РАЗДЕЛОВ ===== -->
+
+<div class="tab-content active" id="main">
+    <h2>О Кубе</h2>
+    <p>Куб — это великий тролль, спящий в центре масс четырёх звёзд разного размера и светимости. Система звёзд относительно неустойчива, и на сегодняшний день третья звезда находится к четвёртой значительно ближе, чем в начале времён, когда жизнь на планете только зарождалась.</p>
+    
+    <div class="section-divider">◈ ◇ ◈</div>
+    
+    <p>Название планеты отражает её форму. На Кубе выделяется шесть граней, четыре из которых постоянно освещены звёздами. Верхняя и нижняя грани Куба лишены солнечного света. Освещённые грани располагаются в следующем порядке: Алорра, Ротсвана, Пертомиль, Бистем. Верхняя тёмная грань называется Фурени, нижняя — Лидасме.</p>
+    
+    <p>На картах, в учебниках и иной литературе Куб обычно изображается геометрично, а кубусы (аналогично «глобусы») представляют собой кубики с чёткими рёбрами. В реальности же рёбра планеты слегка скошены, и грани переходят друг в друга относительно плавно. Прохождение через ребро можно сравнить с переходом через горный хребет.</p>
+    
+    <div class="section-divider">◈ ◇ ◈</div>
+    
+    <p>Звёзды движутся вокруг Куба по круговой орбите. Каждая из них приносит на грань не только свет, но и определённую пору года (в зависимости от температуры звезды). На Кубе выделяется четыре сезона: Апатил, Малахитень, Танзанил, Янтарник. Солнца, соответственно, называются апатитовым, малахитовым, танзанитовым и янтарным. Поскольку третье солнце, как уже упоминалось, смещено ближе к четвёртому, в первые дни Янтарника на небе сияет сразу два солнца, а в конце Танзанила — ни одного.</p>
+</div>
+
+<div class="tab-content" id="moons">
+    <h2>О Лунах</h2>
+    <p>Поскольку солнца движутся вокруг Куба непрерывно, а тролль спит неподвижно, смены дня и ночи как таковой не существует. Считается, что в додвиженческую эпоху Куб был окружён измерением, защищавшим планету от излишнего солнечного излучения. Однако после Движения это измерение сместилось, и Куб подвергся серьёзному воздействию ультрафиолета и радиации. Это стало причиной ускоренной реализации проекта «Луны».</p>
+    
+    <div class="section-divider">◈ ◇ ◈</div>
+    
+    <p>Луны — крупногабаритные механические сооружения, которые можно упрощённо описать как круглый каркас с системой пластин и солнечных фильтров. Луны управляются с планеты, что позволяет регулировать получаемый от солнц свет. Для каждого солнца была сконструирована отдельная Луна. Луны занимают настолько большую площадь, что наиболее рациональным решением было их строительство прямо в космосе.</p>
+    
+    <p>Таким образом, ночью, когда «жалюзи» закрываются, луна выглядит как чёрный круг с жёлто-оранжевым солнечным ободком.</p>
+</div>
+
+<div class="tab-content" id="movement">
+    <h2>О Движении</h2>
+    <p>Термином «Движение» обозначается катастрофа, ставшая переломным моментом в истории всего Куба. Доподлинно неизвестно, в чём именно заключалось Движение и каковы были его причины. Возможно, великий Тролль почувствовал гномов, которые прокопали слишком глубокие тоннели в его коже, или же большое количество смога и выхлопных газов, производимых эльфийскими технологиями, вынудили Куб чихнуть. Существует множество теорий, однако ни подтвердить, ни опровергнуть ни одну из них не представляется возможным.</p>
+    
+    <div class="section-divider">◈ ◇ ◈</div>
+    
+    <p>Так или иначе, Движение случилось. В результате этой катастрофы полностью изменился ландшафт. Целые небоскрёбы проваливались в образовавшиеся расщелины, равнины превращались в горные хребты, озёра испарялись, а города уходили под воду. Многочисленные разрушения привели к невообразимому числу жертв. Кроме того, в этот момент произошло смещение измерений. В результате флёр оказался достаточно близко к Кубу, чтобы души, «заинтересовавшись» страхом и отчаянием кубян, превратились в демонов. Повсеместная демонизация привела к появлению дьяволов, а те, в свою очередь, начали разрушительный Апокалипсис. Немногочисленные выжившие переживали последствия Движения в бункерах, в то время как солнечная радиация постепенно уничтожила оставшихся на поверхности дьяволов.</p>
+    
+    <div class="section-divider">◈ ◇ ◈</div>
+    
+    <p>Судя по сохранившимся данным, по всему Кубу Движение и Апокалипсис пережило от 12 до 20 тысяч людов, однако последствия катастрофы привели к смерти большинства из них. Восстановление людства, инфраструктуры и мира в целом легло на плечи группы из пятисот учёных и рабочих, обустроившихся в подземных лабораториях Анты. Важнейшую роль в восстановлении мира сыграли волшебники-человеки, появившиеся на Кубе в результате первых туманных обменов. Благодаря силам волшебников был закончен и реализован проект «Луны», позволивший ограничить пагубное влияние солнечного и космического излучения на планету. Поверхность была очищена, флора и фауна начали восстанавливаться. Были обнаружены волшебные свойства многих минералов, а дети стали рождаться с суперкамнями в теле. Установилась связь с Межфлёрьем и Жемчужным градом. Появились новые расы, а также подрасы и веррасы. Таким образом, в течение нескольких столетий Куб пришёл к состоянию, в котором находится сегодня.</p>
+</div>
+
+<div class="tab-content" id="time">
+    <h2>О времени</h2>
+    <p>В истории Куба выделяется две эры, которые разделяет Движение — кратковременное пробуждение Тролля, приведшее к апокалипсису с неисчислимым количеством смертей. В результате Движения произошло смещение измерений, и в итоге Куб стал таким, каким мы его знаем сейчас. Информации о додвиженческой эре практически не сохранилось.</p>
+    
+    <p>Учёные-историки полагают, что в додвиженческую эру использовалась шестнадцатиричная система исчисления времени. К тому же, в то время не существовало разделения суток на дни и ночи, поскольку солнца освещали планету непрерывно. Поэтому границы часов, суток и других систем измерения исторически отличались от современных.</p>
+    
+    <div class="section-divider">◈ ◇ ◈</div>
+    
+    <p>После Движения на Кубе стали в большом количестве появляться туманники, многие из которых были землянами. Слияние кубической и земной систем породило понятия секунды, минуты, часа, которые были более привычны для землян. Благодаря проекту «Луны» на Кубе появилось разделение суток на утро, день и ночь. Был введён новый календарь, который ещё несколько веков менялся и дополнялся.</p>
+</div>
+
+<div class="tab-content" id="hours">
+    <h2>О часах</h2>
+    <p>Сутки состоят из 24 часов. Один час включает 64 минуты, одна минута — 64 секунды, где секунда — это время, равное 9 192 631 770 периодам излучения, соответствующего переходу между двумя сверхтонкими уровнями основного состояния атома цезия-133.</p>
+    
+    <p>Соответственно, в одних сутках насчитывается 1536 минут или 98 304 секунды. Месяц включает 528 часов, год — 8448 часов.</p>
+    
+    <div class="section-divider">◈ ◇ ◈</div>
+    
+    <p>Сутки подразделяются на три периода: ночь (с 24/0 до 8 часов), утро (в речи часто используется также слово «день») (с 8 до 16 часов) и вечер (с 16 до 24/0 часов). Отсчёт ведётся с первого часа дня, то есть момента, когда светлеет. В 24 часа солнца закрываются: наступает ночь.</p>
+    
+    <p>Античные Учёные управляют лунами с Куба. Они ответственны за своевременную смену интенсивности солнечного излучения. Регулируя положение каждого элемента каждой секции каждой Луны, АУ контролируют нагрев и охлаждение поверхности планеты.</p>
+    
+    <div class="section-divider">◈ ◇ ◈</div>
+    
+    <p>Циферблат часов представляет собой круг, разделённый на 8 секций, каждой из которых соответствует один час. Нумерация идёт снизу вверх, слева направо. На первой секции изображается символ. Для утреннего периода символом является пустой круг, для дневного — круг с точкой в центре, для вечернего — точка. Часы имеют 4 стрелки. Самая большая и короткая указывает на период, вторая по размеру — на час, третья — на минуту, самая длинная отсчитывает секунды.</p>
+    
+    <p>На письме время обозначается числами и символами, где число — это час, а символ — период. В устной речи время обозначается как «семь утра», «три вечера» и т.п.</p>
+</div>
+
+<div class="tab-content" id="calendar">
+    <h2>О календаре</h2>
+    <p>Каждое солнце приносит на грань определённый сезон: танзанил, янтарник, апатил и малахитень соответственно. Сезоны подразделяются на четыре месяца, в каждом из которых по две двенадцатидневные недели. Каждый месяц выделяется дата для религиозного праздника.</p>
+    
+    <p>В календаре указаны названия сезонов, месяцев, номера недель и дней. Религиозные праздники отмечены красным цветом, выходные — зелёным. Белые цифры на чёрном фоне означают тёмные дни, когда на небе нет ни одного солнца. Белые цифры на сером фоне — светлые дни, когда наблюдается сразу две звезды.</p>
+    
+    <p>На письме дата обозначается двумя числами, разделёнными двоеточием, где первое число обозначает день, а второе — неделю. Также указывается полное или сокращённое название месяца (к примеру, 10:2 аль, 5:1 рик). При устном обозначении произносится цифра дня и порядковый номер недели, а месяц указывается в родительном падеже: десять-вторая альмаля, пять-первая радужника.</p>
+    
+    <p>Каждая неделя включает 12 дней, каждый месяц — 2 недели или 24 дня. Каждый сезон включает 4 месяца, то есть 8 недель или 96 дней. В году 4 сезона, то есть 16 месяцев, 32 недели или 384 дня.</p>
+    
+    <div class="section-divider">◈ ◇ ◈</div>
+    
+    <h3>Сезоны, месяцы и праздники</h3>
+    
+    <div class="season-block янтарник">
+        <h4>🍂 Янтарник</h4>
+        <p class="season-desc">Прохладный сезон, переход от тепла к холоду.</p>
+        <ul>
+            <li><strong>Верник</strong> (2:2 вк — праздник храмов)</li>
+            <li><strong>Альмаль</strong> (6:1 аль — праздник камня)</li>
+            <li><strong>Огнёвка</strong> (9:1 оа — праздник листопада)</li>
+            <li><strong>Вахиль</strong> (4:2 вль — праздник морей)</li>
+        </ul>
+    </div>
+    
+    <div class="season-block апатил">
+        <h4>❄️ Апатил</h4>
+        <p class="season-desc">Сезон заморозков и холодных бурь с градом.</p>
+        <ul>
+            <li><strong>Серебрянка</strong> (11:1 са — праздник инея)</li>
+            <li><strong>Морвиль</strong> (9:2 мль — праздник льда)</li>
+            <li><strong>Лунник</strong> (1:2 лк — праздник луны)</li>
+            <li><strong>Борниль</strong> (4:1 бль — праздник ветров)</li>
+        </ul>
+    </div>
+    
+    <div class="season-block малахитень">
+        <h4>🌱 Малахитень</h4>
+        <p class="season-desc">Теплеющий сезон, пробуждение Куба ото льда.</p>
+        <ul>
+            <li><strong>Хирудник</strong> (10:2 хк — праздник молота)</li>
+            <li><strong>Ханталь</strong> (9:1 хль — праздник волчицы)</li>
+            <li><strong>Радник</strong> (2:1 рик — праздник предков)</li>
+            <li><strong>Корешаль</strong> (6:2 кль — праздник цветка)</li>
+        </ul>
+    </div>
+    
+    <div class="season-block танзанил">
+        <h4>☀️ Танзанил</h4>
+        <p class="season-desc">Пора тепла и жары.</p>
+        <ul>
+            <li><strong>Радужник</strong> (5:1 рк — праздник гор)</li>
+            <li><strong>Семмиль</strong> (4:2 сль — праздник паука)</li>
+            <li><strong>Зерновка</strong> (10:1 за — праздник урожая)</li>
+            <li><strong>Сэйджаль</strong> (7:2 йль — праздник костра)</li>
+        </ul>
+    </div>
+    
+    <div class="section-divider">◈ ◇ ◈</div>
+    
+    <p>Масштабные религиозные праздники, отмечаемые целой гранью в один день, — лучший способ задобрить богов и повысить вероятность на благословение. Подробнее о религии можно узнать в разделе «О богах».</p>
+    
+    <div class="section-divider">◈ ◇ ◈</div>
+    
+   
+    <!-- ТАБЛИЦА КАЛЕНДАРЯ -->
+    <h3>Календарь Куба</h3>
+   <table class="calendar-table">
+    <thead>
+        <tr>
+            <th>Сезон</th>
+            <th>Месяц</th>
+            <th>Нед.</th>
+            <th>1</th>
+            <th>2</th>
+            <th>3</th>
+            <th>4</th>
+            <th>5</th>
+            <th>6</th>
+            <th>7</th>
+            <th>8</th>
+            <th>9</th>
+            <th>10</th>
+            <th>11</th>
+            <th>12</th>
+        </tr>
+    </thead>
+    <tbody>
+        
+        <!-- ========== ЯНТАРНИК ========== -->
+        <tr class="season-first">
+            <td rowspan="8" class="season-header">🍂<br>Янтарник</td>
+            <td rowspan="2" class="month-header">Верник</td>
+            <td class="week-num">1</td>
+            <td class="light-day">1</td>
+            <td class="light-day">2</td>
+            <td>3</td>
+            <td class="weekend">4</td>
+            <td>5</td>
+            <td>6</td>
+            <td>7</td>
+            <td class="weekend">8</td>
+            <td>9</td>
+            <td>10</td>
+            <td>11</td>
+            <td class="weekend">12</td>
+        </tr>
+        <tr>
+            <td class="week-num">2</td>
+            <td>1</td>
+            <td class="holiday">2</td>
+            <td>3</td>
+            <td class="weekend">4</td>
+            <td>5</td>
+            <td>6</td>
+            <td>7</td>
+            <td class="weekend">8</td>
+            <td>9</td>
+            <td>10</td>
+            <td>11</td>
+            <td class="weekend">12</td>
+        </tr>
+        <tr>
+            <td rowspan="2" class="month-header">Альмаль</td>
+            <td class="week-num">1</td>
+            <td>1</td>
+            <td>2</td>
+            <td>3</td>
+            <td class="weekend">4</td>
+            <td>5</td>
+            <td class="holiday">6</td>
+            <td>7</td>
+            <td class="weekend">8</td>
+            <td>9</td>
+            <td>10</td>
+            <td>11</td>
+            <td class="weekend">12</td>
+        </tr>
+        <tr>
+            <td class="week-num">2</td>
+            <td>1</td>
+            <td>2</td>
+            <td>3</td>
+            <td class="weekend">4</td>
+            <td>5</td>
+            <td>6</td>
+            <td>7</td>
+            <td class="weekend">8</td>
+            <td>9</td>
+            <td>10</td>
+            <td>11</td>
+            <td class="weekend">12</td>
+        </tr>
+        <tr>
+            <td rowspan="2" class="month-header">Огнёвка</td>
+            <td class="week-num">1</td>
+            <td>1</td>
+            <td>2</td>
+            <td>3</td>
+            <td class="weekend">4</td>
+            <td>5</td>
+            <td>6</td>
+            <td>7</td>
+            <td class="weekend">8</td>
+            <td class="holiday">9</td>
+            <td>10</td>
+            <td>11</td>
+            <td class="weekend">12</td>
+        </tr>
+        <tr>
+            <td class="week-num">2</td>
+            <td>1</td>
+            <td>2</td>
+            <td>3</td>
+            <td class="weekend">4</td>
+            <td>5</td>
+            <td>6</td>
+            <td>7</td>
+            <td class="weekend">8</td>
+            <td>9</td>
+            <td>10</td>
+            <td>11</td>
+            <td class="weekend">12</td>
+        </tr>
+        <tr>
+            <td rowspan="2" class="month-header">Вахиль</td>
+            <td class="week-num">1</td>
+            <td>1</td>
+            <td>2</td>
+            <td>3</td>
+            <td class="weekend">4</td>
+            <td>5</td>
+            <td>6</td>
+            <td>7</td>
+            <td class="weekend">8</td>
+            <td>9</td>
+            <td>10</td>
+            <td>11</td>
+            <td class="weekend">12</td>
+        </tr>
+        <tr class="season-last">
+            <td class="week-num">2</td>
+            <td>1</td>
+            <td>2</td>
+            <td>3</td>
+            <td class="holiday">4</td>
+            <td>5</td>
+            <td>6</td>
+            <td>7</td>
+            <td class="weekend">8</td>
+            <td>9</td>
+            <td>10</td>
+            <td>11</td>
+            <td class="weekend">12</td>
+        </tr>
+        
+        <!-- РАЗДЕЛИТЕЛЬ -->
+        <tr class="season-gap"><td colspan="15"></td></tr>
+        
+        <!-- ========== АПАТИЛ ========== -->
+        <tr class="season-first">
+            <td rowspan="8" class="season-header">❄️<br>Апатил</td>
+            <td rowspan="2" class="month-header">Серебрянка</td>
+            <td class="week-num">1</td>
+            <td>1</td>
+            <td>2</td>
+            <td>3</td>
+            <td class="weekend">4</td>
+            <td>5</td>
+            <td>6</td>
+            <td>7</td>
+            <td class="weekend">8</td>
+            <td>9</td>
+            <td>10</td>
+            <td class="holiday">11</td>
+            <td class="weekend">12</td>
+        </tr>
+        <tr>
+            <td class="week-num">2</td>
+            <td>1</td>
+            <td>2</td>
+            <td>3</td>
+            <td class="weekend">4</td>
+            <td>5</td>
+            <td>6</td>
+            <td>7</td>
+            <td class="weekend">8</td>
+            <td>9</td>
+            <td>10</td>
+            <td>11</td>
+            <td class="weekend">12</td>
+        </tr>
+        <tr>
+            <td rowspan="2" class="month-header">Морвиль</td>
+            <td class="week-num">1</td>
+            <td>1</td>
+            <td>2</td>
+            <td>3</td>
+            <td class="weekend">4</td>
+            <td>5</td>
+            <td>6</td>
+            <td>7</td>
+            <td class="weekend">8</td>
+            <td>9</td>
+            <td>10</td>
+            <td>11</td>
+            <td class="weekend">12</td>
+        </tr>
+        <tr>
+            <td class="week-num">2</td>
+            <td>1</td>
+            <td>2</td>
+            <td>3</td>
+            <td class="weekend">4</td>
+            <td>5</td>
+            <td>6</td>
+            <td>7</td>
+            <td class="weekend">8</td>
+            <td class="holiday">9</td>
+            <td>10</td>
+            <td>11</td>
+            <td class="weekend">12</td>
+        </tr>
+        <tr>
+            <td rowspan="2" class="month-header">Лунник</td>
+            <td class="week-num">1</td>
+            <td>1</td>
+            <td>2</td>
+            <td>3</td>
+            <td class="weekend">4</td>
+            <td>5</td>
+            <td>6</td>
+            <td>7</td>
+            <td class="weekend">8</td>
+            <td>9</td>
+            <td>10</td>
+            <td>11</td>
+            <td class="weekend">12</td>
+        </tr>
+        <tr>
+            <td class="week-num">2</td>
+            <td class="holiday">1</td>
+            <td>2</td>
+            <td>3</td>
+            <td class="weekend">4</td>
+            <td>5</td>
+            <td>6</td>
+            <td>7</td>
+            <td class="weekend">8</td>
+            <td>9</td>
+            <td>10</td>
+            <td>11</td>
+            <td class="weekend">12</td>
+        </tr>
+        <tr>
+            <td rowspan="2" class="month-header">Борниль</td>
+            <td class="week-num">1</td>
+            <td>1</td>
+            <td>2</td>
+            <td>3</td>
+            <td class="holiday">4</td>
+            <td>5</td>
+            <td>6</td>
+            <td>7</td>
+            <td class="weekend">8</td>
+            <td>9</td>
+            <td>10</td>
+            <td>11</td>
+            <td class="weekend">12</td>
+        </tr>
+        <tr class="season-last">
+            <td class="week-num">2</td>
+            <td>1</td>
+            <td>2</td>
+            <td>3</td>
+            <td class="weekend">4</td>
+            <td>5</td>
+            <td>6</td>
+            <td>7</td>
+            <td class="weekend">8</td>
+            <td>9</td>
+            <td>10</td>
+            <td>11</td>
+            <td class="weekend">12</td>
+        </tr>
+        
+        <!-- РАЗДЕЛИТЕЛЬ -->
+        <tr class="season-gap"><td colspan="15"></td></tr>
+        
+        <!-- ========== МАЛАХИТЕНЬ ========== -->
+        <tr class="season-first">
+            <td rowspan="8" class="season-header">🌱<br>Малахитень</td>
+            <td rowspan="2" class="month-header">Хирудник</td>
+            <td class="week-num">1</td>
+            <td>1</td>
+            <td>2</td>
+            <td>3</td>
+            <td class="weekend">4</td>
+            <td>5</td>
+            <td>6</td>
+            <td>7</td>
+            <td class="weekend">8</td>
+            <td>9</td>
+            <td>10</td>
+            <td>11</td>
+            <td class="weekend">12</td>
+        </tr>
+        <tr>
+            <td class="week-num">2</td>
+            <td>1</td>
+            <td>2</td>
+            <td>3</td>
+            <td class="weekend">4</td>
+            <td>5</td>
+            <td>6</td>
+            <td>7</td>
+            <td class="weekend">8</td>
+            <td>9</td>
+            <td class="holiday">10</td>
+            <td>11</td>
+            <td class="weekend">12</td>
+        </tr>
+        <tr>
+            <td rowspan="2" class="month-header">Ханталь</td>
+            <td class="week-num">1</td>
+            <td>1</td>
+            <td>2</td>
+            <td>3</td>
+            <td class="weekend">4</td>
+            <td>5</td>
+            <td>6</td>
+            <td>7</td>
+            <td class="weekend">8</td>
+            <td class="holiday">9</td>
+            <td>10</td>
+            <td>11</td>
+            <td class="weekend">12</td>
+        </tr>
+        <tr>
+            <td class="week-num">2</td>
+            <td>1</td>
+            <td>2</td>
+            <td>3</td>
+            <td class="weekend">4</td>
+            <td>5</td>
+            <td>6</td>
+            <td>7</td>
+            <td class="weekend">8</td>
+            <td>9</td>
+            <td>10</td>
+            <td>11</td>
+            <td class="weekend">12</td>
+        </tr>
+        <tr>
+            <td rowspan="2" class="month-header">Радник</td>
+            <td class="week-num">1</td>
+            <td>1</td>
+            <td class="holiday">2</td>
+            <td>3</td>
+            <td class="weekend">4</td>
+            <td>5</td>
+            <td>6</td>
+            <td>7</td>
+            <td class="weekend">8</td>
+            <td>9</td>
+            <td>10</td>
+            <td>11</td>
+            <td class="weekend">12</td>
+        </tr>
+        <tr>
+            <td class="week-num">2</td>
+            <td>1</td>
+            <td>2</td>
+            <td>3</td>
+            <td class="weekend">4</td>
+            <td>5</td>
+            <td>6</td>
+            <td>7</td>
+            <td class="weekend">8</td>
+            <td>9</td>
+            <td>10</td>
+            <td>11</td>
+            <td class="weekend">12</td>
+        </tr>
+        <tr>
+            <td rowspan="2" class="month-header">Корешаль</td>
+            <td class="week-num">1</td>
+            <td>1</td>
+            <td>2</td>
+            <td>3</td>
+            <td class="weekend">4</td>
+            <td>5</td>
+            <td>6</td>
+            <td>7</td>
+            <td class="weekend">8</td>
+            <td>9</td>
+            <td>10</td>
+            <td>11</td>
+            <td class="weekend">12</td>
+        </tr>
+        <tr class="season-last">
+            <td class="week-num">2</td>
+            <td>1</td>
+            <td>2</td>
+            <td>3</td>
+            <td class="weekend">4</td>
+            <td>5</td>
+            <td class="holiday">6</td>
+            <td>7</td>
+            <td class="weekend">8</td>
+            <td>9</td>
+            <td>10</td>
+            <td>11</td>
+            <td class="weekend">12</td>
+        </tr>
+        
+        <!-- РАЗДЕЛИТЕЛЬ -->
+        <tr class="season-gap"><td colspan="15"></td></tr>
+        
+        <!-- ========== ТАНЗАНИЛ ========== -->
+        <tr class="season-first">
+            <td rowspan="8" class="season-header">☀️<br>Танзанил</td>
+            <td rowspan="2" class="month-header">Радужник</td>
+            <td class="week-num">1</td>
+            <td class="dark-day">1</td>
+            <td class="dark-day">2</td>
+            <td>3</td>
+            <td class="weekend">4</td>
+            <td class="holiday">5</td>
+            <td>6</td>
+            <td>7</td>
+            <td class="weekend">8</td>
+            <td>9</td>
+            <td>10</td>
+            <td>11</td>
+            <td class="weekend">12</td>
+        </tr>
+        <tr>
+            <td class="week-num">2</td>
+            <td>1</td>
+            <td>2</td>
+            <td>3</td>
+            <td class="weekend">4</td>
+            <td>5</td>
+            <td>6</td>
+            <td>7</td>
+            <td class="weekend">8</td>
+            <td>9</td>
+            <td>10</td>
+            <td>11</td>
+            <td class="weekend">12</td>
+        </tr>
+        <tr>
+            <td rowspan="2" class="month-header">Семмиль</td>
+            <td class="week-num">1</td>
+            <td>1</td>
+            <td>2</td>
+            <td>3</td>
+            <td class="weekend">4</td>
+            <td>5</td>
+            <td>6</td>
+            <td>7</td>
+            <td class="weekend">8</td>
+            <td>9</td>
+            <td>10</td>
+            <td>11</td>
+            <td class="weekend">12</td>
+        </tr>
+        <tr>
+            <td class="week-num">2</td>
+            <td>1</td>
+            <td>2</td>
+            <td>3</td>
+            <td class="holiday">4</td>
+            <td>5</td>
+            <td>6</td>
+            <td>7</td>
+            <td class="weekend">8</td>
+            <td>9</td>
+            <td>10</td>
+            <td>11</td>
+            <td class="weekend">12</td>
+        </tr>
+        <tr>
+            <td rowspan="2" class="month-header">Зерновка</td>
+            <td class="week-num">1</td>
+            <td>1</td>
+            <td>2</td>
+            <td>3</td>
+            <td class="weekend">4</td>
+            <td>5</td>
+            <td>6</td>
+            <td>7</td>
+            <td class="weekend">8</td>
+            <td>9</td>
+            <td class="holiday">10</td>
+            <td>11</td>
+            <td class="weekend">12</td>
+        </tr>
+        <tr>
+            <td class="week-num">2</td>
+            <td>1</td>
+            <td>2</td>
+            <td>3</td>
+            <td class="weekend">4</td>
+            <td>5</td>
+            <td>6</td>
+            <td>7</td>
+            <td class="weekend">8</td>
+            <td>9</td>
+            <td>10</td>
+            <td>11</td>
+            <td class="weekend">12</td>
+        </tr>
+        <tr>
+            <td rowspan="2" class="month-header">Сэйджаль</td>
+            <td class="week-num">1</td>
+            <td>1</td>
+            <td>2</td>
+            <td>3</td>
+            <td class="weekend">4</td>
+            <td>5</td>
+            <td>6</td>
+            <td>7</td>
+            <td class="weekend">8</td>
+            <td>9</td>
+            <td>10</td>
+            <td>11</td>
+            <td class="weekend">12</td>
+        </tr>
+        <tr class="season-last">
+            <td class="week-num">2</td>
+            <td>1</td>
+            <td>2</td>
+            <td>3</td>
+            <td class="weekend">4</td>
+            <td>5</td>
+            <td>6</td>
+            <td class="holiday">7</td>
+            <td class="weekend">8</td>
+            <td>9</td>
+            <td>10</td>
+            <td>11</td>
+            <td class="weekend">12</td>
+        </tr>
+        
+    </tbody>
+</table>
+        <h3>Обозначения в календаре</h3>
+    <div class="calendar-legend">
+        <div class="legend-item"><span class="legend-color holiday"></span> Религиозные праздники</div>
+        <div class="legend-item"><span class="legend-color weekend"></span> Выходные дни</div>
+        <div class="legend-item"><span class="legend-color dark-day"></span> Тёмные дни (нет солнца)</div>
+        <div class="legend-item"><span class="legend-color light-day"></span> Светлые дни (два солнца)</div>
+    </div>
+</div>
+            </div>
+            
+        </div>
+    </div>
+
+    <!-- ===== ФУТЕР ===== -->
+    <div id="footer-container"></div>
+
+<!-- ===== СКРИПТЫ ===== -->
+<script src="scripts/protection.js"></script>
+<script src="scripts/common.js"></script>
+<script src="scripts/article.js"></script>
+
+<script>
+    // ===== КОНФИГУРАЦИЯ СТАТЬИ =====
+    initArticle({
+        sectionTitle: 'МИР',
+        backLink: 'encyclopedia.html',
+        
+        tabs: [
+            { name: 'О ВСЕЛЕННОЙ', href: 'world-universe.html' },
+            { name: 'О КУБЕ', href: 'world-cube.html', active: true },
+            { name: 'ОБ ИЗМЕРЕНИЯХ', href: 'world-dimensions.html' },
+            { name: 'О СМЕРТИ', href: 'world-death.html' },
+            { name: 'О БОГАХ', href: 'world-gods.html' },
+            { name: 'О ДРАКОНАХ', href: 'world-dragons.html' },
+            { name: 'О МАГИИ', href: 'world-magic.html' }
+        ],
+        
+        bookmarks: [
+            { id: 'main', label: 'О Кубе', isMain: true },
+            { id: 'moons', label: 'О Лунах' },
+            { id: 'movement', label: 'О Движении' },
+            { 
+                id: 'time', 
+                label: 'О времени',
+                children: [
+                    { id: 'hours', label: 'О часах' },
+                    { id: 'calendar', label: 'О календаре' }
+                ]
+            }
+        ],
+        
+        guideTitle: 'Узнай больше!',
+        onReady: initCubeEffects
+    });
+    
+    // ===== ЗАГРУЗКА МЕНЮ И ФУТЕРА =====
+    initPage({
+        header: 'includes/header-article.html'
+    });
+    
+    // ===== ЭФФЕКТЫ 3D КУБОВ =====
+    function initCubeEffects() {
+        const effects = document.getElementById('effects');
+        if (!effects) return;
+        
+        function createFloatingCube() {
+            const cube = document.createElement('div');
+            cube.className = 'floating-cube';
+            
+            // Размер: от 25 до 100 пикселей
+            const size = 25 + Math.random() * 75;
+            cube.style.setProperty('--size', size + 'px');
+            
+            // Нормализованный размер (0 = маленький, 1 = большой)
+            const sizeRatio = (size - 25) / 75;
+            
+            // Прозрачность
+            const opacityMin = 0.1 + (1 - sizeRatio) * 0.3;
+            const opacityMax = 0.3 + (1 - sizeRatio) * 0.5;
+            cube.style.setProperty('--opacity-min', opacityMin);
+            cube.style.setProperty('--opacity-max', opacityMax);
+            
+            // Скорости
+            cube.style.setProperty('--rotate-duration', (25 + sizeRatio * 95) + 's');
+            cube.style.setProperty('--float-duration', (40 + sizeRatio * 100) + 's');
+            cube.style.setProperty('--pulse-duration', (4 + sizeRatio * 14) + 's');
+            cube.style.setProperty('--delay', (Math.random() * 10) + 's');
+            
+            // Позиция
+            cube.style.left = getEdgeBiasedX() + 'vw';
+            cube.style.top = Math.random() * 100 + 'vh';
+            
+            // Дрейф
+            const driftRange = 60 + (1 - sizeRatio) * 60;
+            cube.style.setProperty('--drift-x1', (Math.random() - 0.5) * driftRange + 'px');
+            cube.style.setProperty('--drift-y1', (Math.random() - 0.5) * driftRange + 'px');
+            cube.style.setProperty('--drift-x2', (Math.random() - 0.5) * driftRange + 'px');
+            cube.style.setProperty('--drift-y2', (Math.random() - 0.5) * driftRange + 'px');
+            cube.style.setProperty('--drift-x3', (Math.random() - 0.5) * driftRange + 'px');
+            cube.style.setProperty('--drift-y3', (Math.random() - 0.5) * driftRange + 'px');
+            
+            // Цвета
+            const borderAlpha = 0.15 + (1 - sizeRatio) * 0.35;
+            const bgAlpha1 = 0.05 + (1 - sizeRatio) * 0.15;
+            const bgAlpha2 = 0.02 + (1 - sizeRatio) * 0.08;
+            const glowAlpha = 0.03 + (1 - sizeRatio) * 0.12;
+            
+            cube.style.setProperty('--border-color', `rgba(179, 136, 255, ${borderAlpha})`);
+            cube.style.setProperty('--bg-color-1', `rgba(179, 136, 255, ${bgAlpha1})`);
+            cube.style.setProperty('--bg-color-2', `rgba(234, 128, 252, ${bgAlpha2})`);
+            cube.style.setProperty('--glow-color', `rgba(179, 136, 255, ${glowAlpha})`);
+            
+            // Внутренняя обёртка для вращения
+            const inner = document.createElement('div');
+            inner.className = 'cube-inner';
+            
+            // 6 граней
+            ['front', 'back', 'right', 'left', 'top', 'bottom'].forEach(face => {
+                const faceEl = document.createElement('div');
+                faceEl.className = `cube-face face-${face}`;
+                inner.appendChild(faceEl);
+            });
+            
+            cube.appendChild(inner);
+            effects.appendChild(cube);
+        }
+        
+        // Создаём 15 кубов
+        for (let i = 0; i < 15; i++) {
+            createFloatingCube();
+        }
+    }
+</script>
+
+</body>
+</html>

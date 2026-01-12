@@ -1,0 +1,1110 @@
+/* ========================================
+   СТИЛИ ДЛЯ ТАБЛИЦ
+   ======================================== */
+
+/* ===== ОБЩИЕ СТИЛИ ДЛЯ ВСЕХ ТАБЛИЦ ===== */
+
+.content-wrapper h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6em;
+    color: #ea80fc;
+    margin: 30px 0 15px 0;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #6b4c9a;
+}
+
+.content-wrapper h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3em;
+    color: #b388ff;
+    margin: 0 0 10px 0;
+}
+
+/* ========================================
+   ТАБЛИЦА КАЛЕНДАРЯ
+   ======================================== */
+
+/* Блоки сезонов */
+.season-block {
+    background: linear-gradient(135deg, rgba(107, 76, 154, 0.15), rgba(45, 27, 78, 0.2));
+    border: 1px solid #6b4c9a;
+    border-radius: 10px;
+    padding: 20px;
+    margin: 15px 0;
+    transition: all 0.3s ease;
+}
+
+.season-block:hover {
+    border-color: #b388ff;
+    box-shadow: 0 0 20px rgba(179, 136, 255, 0.2);
+}
+
+.season-desc {
+    font-style: italic;
+    color: #a890c9;
+    margin-bottom: 15px !important;
+    text-indent: 0 !important;
+}
+
+.season-block ul {
+    margin: 10px 0 0 0;
+}
+
+.season-block li {
+    margin-bottom: 8px;
+}
+
+/* Легенда календаря */
+.calendar-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 20px 0;
+    padding: 15px;
+    background: rgba(26, 26, 46, 0.5);
+    border-radius: 8px;
+    border: 1px solid #6b4c9a;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.95em;
+    color: #d0c0e8;
+}
+
+.legend-color {
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+    border: 1px solid #6b4c9a;
+}
+
+.legend-color.holiday {
+    background: rgba(255, 82, 82, 0.7);
+    box-shadow: 0 0 8px rgba(255, 82, 82, 0.5);
+}
+
+.legend-color.weekend {
+    background: rgba(76, 175, 80, 0.7);
+    box-shadow: 0 0 8px rgba(76, 175, 80, 0.5);
+}
+
+.legend-color.dark-day {
+    background: #1a1a2e;
+    border-color: #fff;
+}
+
+.legend-color.light-day {
+    background: #666;
+    border-color: #fff;
+}
+
+/* Сама таблица календаря */
+.calendar-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 2px;
+    margin: 25px 0;
+    font-family: 'Spectral', serif;
+    border: 2px solid #6b4c9a;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 
+        0 0 20px rgba(179, 136, 255, 0.2),
+        inset 0 0 30px rgba(179, 136, 255, 0.05);
+}
+
+.calendar-table th,
+.calendar-table td {
+    padding: 10px 8px;
+    text-align: center;
+    border: 1px solid #6b4c9a;
+    background: rgba(26, 26, 46, 0.6);
+    transition: all 0.3s ease;
+}
+
+.calendar-table th {
+    background: linear-gradient(180deg, #4a2c7a, #2d1b4e);
+    color: #b388ff;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    font-size: 1.1em;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.calendar-table td {
+    color: #d0c0e8;
+}
+
+.calendar-table tr:hover td {
+    border-color: #b388ff;
+    box-shadow: inset 0 0 10px rgba(179, 136, 255, 0.1);
+}
+
+.calendar-table .season-header {
+    background: linear-gradient(180deg, #5a3c8a, #3d2b5e);
+    color: #fff;
+    font-size: 1.2em;
+    font-weight: 700;
+    border-left: 2px solid #b388ff;
+    border-bottom-left-radius: 8px;
+}
+
+.calendar-table .month-header {
+    background: linear-gradient(180deg, #3d2b5e, #2d1b4e);
+    color: #ea80fc;
+    font-weight: 600;
+}
+
+.calendar-table .holiday {
+    background: rgba(255, 82, 82, 0.3);
+    color: #ff8a80;
+    font-weight: 600;
+    box-shadow: inset 0 0 10px rgba(255, 82, 82, 0.2);
+}
+
+.calendar-table .weekend {
+    background: rgba(76, 175, 80, 0.25);
+    color: #a5d6a7;
+}
+
+.calendar-table .dark-day {
+    background: #0a0a15;
+    color: #fff;
+    font-weight: 600;
+}
+
+.calendar-table .light-day {
+    background: #4a4a5a;
+    color: #fff;
+}
+
+.calendar-table .week-num {
+    background: rgba(107, 76, 154, 0.3);
+    color: #b388ff;
+    font-style: italic;
+}
+
+.calendar-table .season-gap {
+    height: 8px;
+    background: transparent;
+    border: none;
+}
+
+.calendar-table .season-gap td {
+    background: transparent;
+    border: none;
+    padding: 0;
+}
+
+.calendar-table .season-first td {
+    border-top: 2px solid #b388ff;
+}
+
+.calendar-table .season-first .season-header {
+    border-top-left-radius: 8px;
+}
+
+.calendar-table .season-first td:last-child {
+    border-top-right-radius: 8px;
+}
+
+.calendar-table .season-last td {
+    border-bottom: 2px solid #b388ff;
+}
+
+.calendar-table .season-last td:last-child {
+    border-bottom-right-radius: 8px;
+}
+
+/* ========================================
+   ТАБЛИЦА БОГОВ
+   ======================================== */
+
+.gods-table-container {
+    margin: 30px 0;
+    overflow-x: auto;
+}
+
+.gods-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-family: 'Spectral', serif;
+    border: 3px solid #b388ff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 
+        0 0 30px rgba(179, 136, 255, 0.4),
+        0 0 60px rgba(179, 136, 255, 0.2),
+        inset 0 0 30px rgba(179, 136, 255, 0.05);
+}
+
+.gods-table thead th {
+    padding: 16px 12px;
+    background: linear-gradient(180deg, #4a2c7a, #2d1b4e);
+    color: #b388ff;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 700;
+    font-size: 1.15em;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    text-align: center;
+    border-bottom: 2px solid #b388ff;
+    border-right: 1px solid rgba(179, 136, 255, 0.3);
+}
+
+.gods-table thead th:last-child {
+    border-right: none;
+}
+
+.gods-table tbody td {
+    padding: 14px 12px;
+    background: rgba(26, 26, 46, 0.7);
+    color: #d0c0e8;
+    text-align: center;
+    vertical-align: middle;
+    border-bottom: 1px solid rgba(107, 76, 154, 0.5);
+    border-right: 1px solid rgba(107, 76, 154, 0.3);
+    transition: all 0.3s ease;
+}
+
+.gods-table tbody td:last-child {
+    border-right: none;
+}
+
+.gods-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.gods-table tbody tr:hover td {
+    background: rgba(45, 27, 78, 0.8);
+    border-color: rgba(179, 136, 255, 0.4);
+}
+
+.gods-table .god-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25em;
+    font-weight: 700;
+    color: #ea80fc;
+    text-shadow: 0 0 10px rgba(234, 128, 252, 0.3);
+}
+
+.gods-table .god-power {
+    font-style: italic;
+    color: #c0b0d8;
+}
+
+.gods-table .god-race {
+    font-weight: 600;
+    color: #d0c0e8;
+}
+
+.gods-table .th-school {
+    width: 60px;
+    min-width: 60px;
+}
+
+.gods-table .god-school {
+    font-size: 1.4em;
+    padding: 10px 8px;
+    width: 60px;
+}
+
+.gods-table .school-order {
+    color: #90caf9;
+    text-shadow: 0 0 8px rgba(144, 202, 249, 0.4);
+}
+
+.gods-table .school-chaos {
+    color: #ff8a80;
+    text-shadow: 0 0 8px rgba(255, 138, 128, 0.4);
+}
+
+.gods-table .school-neutral {
+    color: #c5e1a5;
+    text-shadow: 0 0 8px rgba(197, 225, 165, 0.4);
+}
+
+/* ===== Символы богов со свечением ===== */
+
+.symbol-wrapper {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    transition: all 0.4s ease;
+    animation: symbolPulse 3s ease-in-out infinite;
+}
+
+.symbol-wrapper img {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+    transition: all 0.4s ease;
+}
+
+@keyframes symbolPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+.god-row:hover .symbol-wrapper {
+    animation: none;
+}
+
+/* Морвин — серебряный */
+.symbol-morvin {
+    background: radial-gradient(circle, rgba(192, 192, 192, 0.15) 0%, transparent 70%);
+    box-shadow: 
+        0 0 20px rgba(192, 192, 192, 0.4),
+        0 0 40px rgba(192, 192, 192, 0.2),
+        inset 0 0 15px rgba(192, 192, 192, 0.1);
+}
+
+.symbol-morvin img {
+    filter: drop-shadow(0 0 8px rgba(192, 192, 192, 0.8))
+            drop-shadow(0 0 15px rgba(192, 192, 192, 0.5));
+}
+
+.god-row[data-god="morvin"]:hover .symbol-morvin {
+    box-shadow: 
+        0 0 30px rgba(192, 192, 192, 0.6),
+        0 0 50px rgba(192, 192, 192, 0.3),
+        inset 0 0 20px rgba(192, 192, 192, 0.15);
+}
+
+/* Семми — пурпурный */
+.symbol-semmi {
+    background: radial-gradient(circle, rgba(155, 48, 255, 0.15) 0%, transparent 70%);
+    box-shadow: 
+        0 0 20px rgba(155, 48, 255, 0.4),
+        0 0 40px rgba(155, 48, 255, 0.2),
+        inset 0 0 15px rgba(155, 48, 255, 0.1);
+}
+
+.symbol-semmi img {
+    filter: drop-shadow(0 0 8px rgba(155, 48, 255, 0.8))
+            drop-shadow(0 0 15px rgba(155, 48, 255, 0.5));
+}
+
+.god-row[data-god="semmi"]:hover .symbol-semmi {
+    box-shadow: 
+        0 0 30px rgba(155, 48, 255, 0.6),
+        0 0 50px rgba(155, 48, 255, 0.3),
+        inset 0 0 20px rgba(155, 48, 255, 0.15);
+}
+
+/* Альмар — светло-коричневый */
+.symbol-almar {
+    background: radial-gradient(circle, rgba(196, 167, 108, 0.15) 0%, transparent 70%);
+    box-shadow: 
+        0 0 20px rgba(196, 167, 108, 0.4),
+        0 0 40px rgba(196, 167, 108, 0.2),
+        inset 0 0 15px rgba(196, 167, 108, 0.1);
+}
+
+.symbol-almar img {
+    filter: drop-shadow(0 0 8px rgba(196, 167, 108, 0.8))
+            drop-shadow(0 0 15px rgba(196, 167, 108, 0.5));
+}
+
+.god-row[data-god="almar"]:hover .symbol-almar {
+    box-shadow: 
+        0 0 30px rgba(196, 167, 108, 0.6),
+        0 0 50px rgba(196, 167, 108, 0.3),
+        inset 0 0 20px rgba(196, 167, 108, 0.15);
+}
+
+/* Ханталий — золотой */
+.symbol-hantaliy {
+    background: radial-gradient(circle, rgba(255, 215, 0, 0.15) 0%, transparent 70%);
+    box-shadow: 
+        0 0 20px rgba(255, 215, 0, 0.4),
+        0 0 40px rgba(255, 215, 0, 0.2),
+        inset 0 0 15px rgba(255, 215, 0, 0.1);
+}
+
+.symbol-hantaliy img {
+    filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.8))
+            drop-shadow(0 0 15px rgba(255, 215, 0, 0.5));
+}
+
+.god-row[data-god="hantaliy"]:hover .symbol-hantaliy {
+    box-shadow: 
+        0 0 30px rgba(255, 215, 0, 0.6),
+        0 0 50px rgba(255, 215, 0, 0.3),
+        inset 0 0 20px rgba(255, 215, 0, 0.15);
+}
+
+/* Корешия — природный зелёный */
+.symbol-koreshiya {
+    background: radial-gradient(circle, rgba(76, 175, 80, 0.15) 0%, transparent 70%);
+    box-shadow: 
+        0 0 20px rgba(76, 175, 80, 0.4),
+        0 0 40px rgba(76, 175, 80, 0.2),
+        inset 0 0 15px rgba(76, 175, 80, 0.1);
+}
+
+.symbol-koreshiya img {
+    filter: drop-shadow(0 0 8px rgba(76, 175, 80, 0.8))
+            drop-shadow(0 0 15px rgba(76, 175, 80, 0.5));
+}
+
+.god-row[data-god="koreshiya"]:hover .symbol-koreshiya {
+    box-shadow: 
+        0 0 30px rgba(76, 175, 80, 0.6),
+        0 0 50px rgba(76, 175, 80, 0.3),
+        inset 0 0 20px rgba(76, 175, 80, 0.15);
+}
+
+/* Вахилия — глубокий синий */
+.symbol-vahiliya {
+    background: radial-gradient(circle, rgba(30, 144, 255, 0.15) 0%, transparent 70%);
+    box-shadow: 
+        0 0 20px rgba(30, 144, 255, 0.4),
+        0 0 40px rgba(30, 144, 255, 0.2),
+        inset 0 0 15px rgba(30, 144, 255, 0.1);
+}
+
+.symbol-vahiliya img {
+    filter: drop-shadow(0 0 8px rgba(30, 144, 255, 0.8))
+            drop-shadow(0 0 15px rgba(30, 144, 255, 0.5));
+}
+
+.god-row[data-god="vahiliya"]:hover .symbol-vahiliya {
+    box-shadow: 
+        0 0 30px rgba(30, 144, 255, 0.6),
+        0 0 50px rgba(30, 144, 255, 0.3),
+        inset 0 0 20px rgba(30, 144, 255, 0.15);
+}
+
+/* Борнил — нежно-голубой */
+.symbol-bornil {
+    background: radial-gradient(circle, rgba(135, 206, 235, 0.15) 0%, transparent 70%);
+    box-shadow: 
+        0 0 20px rgba(135, 206, 235, 0.4),
+        0 0 40px rgba(135, 206, 235, 0.2),
+        inset 0 0 15px rgba(135, 206, 235, 0.1);
+}
+
+.symbol-bornil img {
+    filter: drop-shadow(0 0 8px rgba(135, 206, 235, 0.8))
+            drop-shadow(0 0 15px rgba(135, 206, 235, 0.5));
+}
+
+.god-row[data-god="bornil"]:hover .symbol-bornil {
+    box-shadow: 
+        0 0 30px rgba(135, 206, 235, 0.6),
+        0 0 50px rgba(135, 206, 235, 0.3),
+        inset 0 0 20px rgba(135, 206, 235, 0.15);
+}
+
+/* Сэйджо — оранжевый */
+.symbol-seijo {
+    background: radial-gradient(circle, rgba(255, 107, 53, 0.15) 0%, transparent 70%);
+    box-shadow: 
+        0 0 20px rgba(255, 107, 53, 0.4),
+        0 0 40px rgba(255, 107, 53, 0.2),
+        inset 0 0 15px rgba(255, 107, 53, 0.1);
+}
+
+.symbol-seijo img {
+    filter: drop-shadow(0 0 8px rgba(255, 107, 53, 0.8))
+            drop-shadow(0 0 15px rgba(255, 107, 53, 0.5));
+}
+
+.god-row[data-god="seijo"]:hover .symbol-seijo {
+    box-shadow: 
+        0 0 30px rgba(255, 107, 53, 0.6),
+        0 0 50px rgba(255, 107, 53, 0.3),
+        inset 0 0 20px rgba(255, 107, 53, 0.15);
+}
+
+/* ===== Легенда таблицы богов ===== */
+
+.gods-table-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 15px;
+    padding: 12px 20px;
+    background: linear-gradient(135deg, rgba(26, 26, 46, 0.8), rgba(45, 27, 78, 0.6));
+    border: 1px solid #6b4c9a;
+    border-radius: 8px;
+    box-shadow: 0 0 15px rgba(179, 136, 255, 0.15);
+}
+
+.gods-table-legend .legend-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1em;
+    font-weight: 600;
+    color: #b388ff;
+    margin-right: 10px;
+}
+
+.gods-table-legend .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'Spectral', serif;
+    font-size: 1em;
+    padding: 6px 12px;
+    border-radius: 6px;
+    background: rgba(107, 76, 154, 0.2);
+    border: 1px solid rgba(107, 76, 154, 0.4);
+    transition: all 0.3s ease;
+}
+
+.gods-table-legend .legend-item:hover {
+    border-color: #b388ff;
+    box-shadow: 0 0 10px rgba(179, 136, 255, 0.3);
+}
+
+.gods-table-legend .legend-order {
+    color: #90caf9;
+}
+
+.gods-table-legend .legend-chaos {
+    color: #ff8a80;
+}
+
+.gods-table-legend .legend-neutral {
+    color: #c5e1a5;
+}
+
+/* ========================================
+   ТАБЛИЦА КАМНЕЙ
+   ======================================== */
+
+.gems-table-container {
+    margin: 30px 0;
+    overflow-x: auto;
+}
+
+.gems-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-family: 'Spectral', serif;
+    border: 3px solid #b388ff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 
+        0 0 30px rgba(179, 136, 255, 0.4),
+        0 0 60px rgba(179, 136, 255, 0.2),
+        inset 0 0 30px rgba(179, 136, 255, 0.05);
+}
+
+.gems-table thead th {
+    padding: 16px 12px;
+    background: linear-gradient(180deg, #4a2c7a, #2d1b4e);
+    color: #b388ff;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 700;
+    font-size: 1.1em;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    text-align: center;
+    border-bottom: 2px solid #b388ff;
+    border-right: 1px solid rgba(179, 136, 255, 0.3);
+}
+
+.gems-table thead th:last-child {
+    border-right: none;
+}
+
+.gems-table tbody td {
+    padding: 14px 12px;
+    background: rgba(26, 26, 46, 0.7);
+    color: #d0c0e8;
+    vertical-align: middle;
+    border-bottom: 1px solid rgba(107, 76, 154, 0.5);
+    border-right: 1px solid rgba(107, 76, 154, 0.3);
+    transition: all 0.3s ease;
+}
+
+.gems-table tbody td:last-child {
+    border-right: none;
+}
+
+.gems-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.gems-table tbody tr:hover td {
+    background: rgba(45, 27, 78, 0.8);
+    border-color: rgba(179, 136, 255, 0.4);
+}
+
+/* Название камня */
+.gems-table .gem-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2em;
+    font-weight: 700;
+    color: #ea80fc;
+    text-shadow: 0 0 10px rgba(234, 128, 252, 0.3);
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* Изображение камня */
+.gem-image-wrapper {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    transition: all 0.4s ease;
+    animation: gemPulse 3s ease-in-out infinite;
+}
+
+.gem-image-wrapper img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    transition: all 0.4s ease;
+}
+
+@keyframes gemPulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.85; transform: scale(0.95); }
+}
+
+.gems-table tbody tr:hover .gem-image-wrapper {
+    animation: none;
+    transform: scale(1.1);
+}
+
+/* Внешность камня */
+.gems-table .gem-appearance {
+    font-style: italic;
+    color: #c0b0d8;
+    text-align: center;
+    font-size: 0.95em;
+}
+
+/* Свойства камня */
+.gems-table .gem-properties {
+    color: #d0c0e8;
+    text-align: left;
+    line-height: 1.5;
+}
+
+/* ========================================
+   СВЕЧЕНИЯ КАМНЕЙ
+   ======================================== */
+
+/* Агат — бордовый */
+.gem-agate {
+    background: radial-gradient(circle, rgba(128, 0, 32, 0.2) 0%, transparent 70%);
+    box-shadow: 0 0 15px rgba(128, 0, 32, 0.5);
+}
+.gem-agate img { filter: drop-shadow(0 0 6px rgba(128, 0, 32, 0.8)); }
+
+/* Азурит — тёмно-синий */
+.gem-azurite {
+    background: radial-gradient(circle, rgba(0, 50, 150, 0.2) 0%, transparent 70%);
+    box-shadow: 0 0 15px rgba(0, 50, 150, 0.5);
+}
+.gem-azurite img { filter: drop-shadow(0 0 6px rgba(0, 50, 150, 0.8)); }
+
+/* Аквамарин — голубой */
+.gem-aquamarine {
+    background: radial-gradient(circle, rgba(100, 200, 255, 0.2) 0%, transparent 70%);
+    box-shadow: 0 0 15px rgba(100, 200, 255, 0.5);
+}
+.gem-aquamarine img { filter: drop-shadow(0 0 6px rgba(100, 200, 255, 0.8)); }
+
+/* Алебастр — белый */
+.gem-alabaster {
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.2) 0%, transparent 70%);
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.4);
+}
+.gem-alabaster img { filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.7)); }
+
+/* Алмаз — белый/радужный */
+.gem-diamond {
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, transparent 70%);
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.6);
+}
+.gem-diamond img { filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.9)); }
+
+/* Аметист — фиолетовый */
+.gem-amethyst {
+    background: radial-gradient(circle, rgba(150, 50, 200, 0.2) 0%, transparent 70%);
+    box-shadow: 0 0 15px rgba(150, 50, 200, 0.5);
+}
+.gem-amethyst img { filter: drop-shadow(0 0 6px rgba(150, 50, 200, 0.8)); }
+
+/* Апатит — голубой */
+.gem-apatite {
+    background: radial-gradient(circle, rgba(100, 180, 220, 0.2) 0%, transparent 70%);
+    box-shadow: 0 0 15px rgba(100, 180, 220, 0.5);
+}
+.gem-apatite img { filter: drop-shadow(0 0 6px rgba(100, 180, 220, 0.8)); }
+
+/* Бирюза — ярко-голубой */
+.gem-turquoise {
+    background: radial-gradient(circle, rgba(0, 200, 200, 0.2) 0%, transparent 70%);
+    box-shadow: 0 0 15px rgba(0, 200, 200, 0.5);
+}
+.gem-turquoise img { filter: drop-shadow(0 0 6px rgba(0, 200, 200, 0.8)); }
+
+/* Гематит — тёмно-красный/золотой */
+.gem-hematite {
+    background: radial-gradient(circle, rgba(100, 50, 50, 0.2) 0%, transparent 70%);
+    box-shadow: 0 0 15px rgba(100, 50, 50, 0.5);
+}
+.gem-hematite img { filter: drop-shadow(0 0 6px rgba(100, 50, 50, 0.8)); }
+
+/* Гиацинт — красно-коричневый */
+.gem-hyacinth {
+    background: radial-gradient(circle, rgba(180, 80, 50, 0.2) 0%, transparent 70%);
+    box-shadow: 0 0 15px rgba(180, 80, 50, 0.5);
+}
+.gem-hyacinth img { filter: drop-shadow(0 0 6px rgba(180, 80, 50, 0.8)); }
+
+/* Гранат — вишнёвый */
+.gem-garnet {
+    background: radial-gradient(circle, rgba(150, 30, 60, 0.2) 0%, transparent 70%);
+    box-shadow: 0 0 15px rgba(150, 30, 60, 0.5);
+}
+.gem-garnet img { filter: drop-shadow(0 0 6px rgba(150, 30, 60, 0.8)); }
+
+/* Жемчуг — серебристый */
+.gem-pearl {
+    background: radial-gradient(circle, rgba(220, 220, 230, 0.2) 0%, transparent 70%);
+    box-shadow: 0 0 15px rgba(220, 220, 230, 0.5);
+}
+.gem-pearl img { filter: drop-shadow(0 0 6px rgba(220, 220, 230, 0.8)); }
+
+/* Змеевик — тёмно-зелёный */
+.gem-serpentine {
+    background: radial-gradient(circle, rgba(50, 100, 50, 0.2) 0%, transparent 70%);
+    box-shadow: 0 0 15px rgba(50, 100, 50, 0.5);
+}
+.gem-serpentine img { filter: drop-shadow(0 0 6px rgba(50, 100, 50, 0.8)); }
+
+/* Изумруд — ярко-зелёный */
+.gem-emerald {
+    background: radial-gradient(circle, rgba(0, 180, 80, 0.2) 0%, transparent 70%);
+    box-shadow: 0 0 15px rgba(0, 180, 80, 0.5);
+}
+.gem-emerald img { filter: drop-shadow(0 0 6px rgba(0, 180, 80, 0.8)); }
+
+/* Лазурит — синий с фиолетовым */
+.gem-lazurite {
+    background: radial-gradient(circle, rgba(50, 80, 180, 0.2) 0%, transparent 70%);
+    box-shadow: 0 0 15px rgba(50, 80, 180, 0.5);
+}
+.gem-lazurite img { filter: drop-shadow(0 0 6px rgba(50, 80, 180, 0.8)); }
+
+/* Малахит — ярко-зелёный */
+.gem-malachite {
+    background: radial-gradient(circle, rgba(0, 150, 100, 0.2) 0%, transparent 70%);
+    box-shadow: 0 0 15px rgba(0, 150, 100, 0.5);
+}
+.gem-malachite img { filter: drop-shadow(0 0 6px rgba(0, 150, 100, 0.8)); }
+
+/* Нефрит — мутный зелёный */
+.gem-nephrite {
+    background: radial-gradient(circle, rgba(80, 120, 80, 0.2) 0%, transparent 70%);
+    box-shadow: 0 0 15px rgba(80, 120, 80, 0.4);
+}
+.gem-nephrite img { filter: drop-shadow(0 0 6px rgba(80, 120, 80, 0.7)); }
+
+/* Обсидиан — чёрный */
+.gem-obsidian {
+    background: radial-gradient(circle, rgba(50, 50, 60, 0.3) 0%, transparent 70%);
+    box-shadow: 0 0 15px rgba(100, 100, 120, 0.4);
+}
+.gem-obsidian img { filter: drop-shadow(0 0 6px rgba(100, 100, 120, 0.6)); }
+
+/* Оникс — чёрный зловещий */
+.gem-onyx {
+    background: radial-gradient(circle, rgba(30, 0, 30, 0.3) 0%, transparent 70%);
+    box-shadow: 0 0 15px rgba(80, 0, 80, 0.5);
+}
+.gem-onyx img { filter: drop-shadow(0 0 6px rgba(80, 0, 80, 0.8)); }
+
+/* Родонит — розовый */
+.gem-rhodonite {
+    background: radial-gradient(circle, rgba(220, 120, 150, 0.2) 0%, transparent 70%);
+    box-shadow: 0 0 15px rgba(220, 120, 150, 0.5);
+}
+.gem-rhodonite img { filter: drop-shadow(0 0 6px rgba(220, 120, 150, 0.8)); }
+
+/* Рубин — ярко-красный */
+.gem-ruby {
+    background: radial-gradient(circle, rgba(255, 30, 50, 0.2) 0%, transparent 70%);
+    box-shadow: 0 0 20px rgba(255, 30, 50, 0.6);
+}
+.gem-ruby img { filter: drop-shadow(0 0 8px rgba(255, 30, 50, 0.9)); }
+
+/* Сапфир — тёмно-синий */
+.gem-sapphire {
+    background: radial-gradient(circle, rgba(20, 50, 180, 0.2) 0%, transparent 70%);
+    box-shadow: 0 0 20px rgba(20, 50, 180, 0.6);
+}
+.gem-sapphire img { filter: drop-shadow(0 0 8px rgba(20, 50, 180, 0.9)); }
+
+/* Сердолик — красно-оранжевый */
+.gem-carnelian {
+    background: radial-gradient(circle, rgba(220, 100, 50, 0.2) 0%, transparent 70%);
+    box-shadow: 0 0 15px rgba(220, 100, 50, 0.5);
+}
+.gem-carnelian img { filter: drop-shadow(0 0 6px rgba(220, 100, 50, 0.8)); }
+
+/* Танзанит — синий с голубым */
+.gem-tanzanite {
+    background: radial-gradient(circle, rgba(80, 80, 180, 0.2) 0%, transparent 70%);
+    box-shadow: 0 0 15px rgba(80, 80, 180, 0.5);
+}
+.gem-tanzanite img { filter: drop-shadow(0 0 6px rgba(80, 80, 180, 0.8)); }
+
+/* Топаз — голубой */
+.gem-topaz {
+    background: radial-gradient(circle, rgba(100, 180, 255, 0.2) 0%, transparent 70%);
+    box-shadow: 0 0 15px rgba(100, 180, 255, 0.5);
+}
+.gem-topaz img { filter: drop-shadow(0 0 6px rgba(100, 180, 255, 0.8)); }
+
+/* Турмалин — чёрно-зелёный */
+.gem-tourmaline {
+    background: radial-gradient(circle, rgba(50, 80, 60, 0.2) 0%, transparent 70%);
+    box-shadow: 0 0 15px rgba(50, 80, 60, 0.5);
+}
+.gem-tourmaline img { filter: drop-shadow(0 0 6px rgba(50, 80, 60, 0.8)); }
+
+/* Уваровит — травяной зелёный */
+.gem-uvarovite {
+    background: radial-gradient(circle, rgba(80, 180, 80, 0.2) 0%, transparent 70%);
+    box-shadow: 0 0 15px rgba(80, 180, 80, 0.5);
+}
+.gem-uvarovite img { filter: drop-shadow(0 0 6px rgba(80, 180, 80, 0.8)); }
+
+/* Цитрин — жёлтый/загадочный */
+.gem-citrine {
+    background: radial-gradient(circle, rgba(255, 200, 50, 0.15) 0%, transparent 70%);
+    box-shadow: 0 0 15px rgba(255, 200, 50, 0.3);
+}
+.gem-citrine img { filter: drop-shadow(0 0 6px rgba(255, 200, 50, 0.5)) opacity(0.7); }
+
+/* Эвклаз — светло-голубой */
+.gem-euclase {
+    background: radial-gradient(circle, rgba(180, 220, 255, 0.2) 0%, transparent 70%);
+    box-shadow: 0 0 15px rgba(180, 220, 255, 0.5);
+}
+.gem-euclase img { filter: drop-shadow(0 0 6px rgba(180, 220, 255, 0.8)); }
+
+/* ========================================
+   АДАПТИВНОСТЬ ТАБЛИЦ
+   ======================================== */
+
+/* Планшет */
+@media (max-width: 900px) {
+    .gods-table thead th,
+    .gems-table thead th {
+        padding: 12px 8px;
+        font-size: 1em;
+    }
+    
+    .gods-table tbody td,
+    .gems-table tbody td {
+        padding: 10px 8px;
+        font-size: 0.95em;
+    }
+    
+    .gods-table .god-name,
+    .gems-table .gem-name {
+        font-size: 1.1em;
+    }
+    
+    .symbol-wrapper {
+        width: 50px;
+        height: 50px;
+    }
+    
+    .symbol-wrapper img {
+        width: 38px;
+        height: 38px;
+    }
+    
+    .gem-image-wrapper {
+        width: 45px;
+        height: 45px;
+    }
+    
+    .gem-image-wrapper img {
+        width: 35px;
+        height: 35px;
+    }
+}
+
+/* Телефон — карточки для камней */
+@media (max-width: 600px) {
+    /* Общее для всех таблиц */
+    .gods-table-container,
+    .gems-table-container {
+        margin: 20px -10px;
+        padding: 0 10px;
+    }
+    
+    /* Таблица богов остаётся таблицей */
+    .gods-table {
+        font-size: 0.85em;
+        border-width: 2px;
+    }
+    
+    .gods-table thead th {
+        padding: 10px 6px;
+        font-size: 0.85em;
+        letter-spacing: 0.02em;
+    }
+    
+    .gods-table tbody td {
+        padding: 8px 6px;
+    }
+    
+    .gods-table .god-name {
+        font-size: 1em;
+    }
+    
+    .gods-table .god-school {
+        font-size: 1.2em;
+        width: 45px;
+        min-width: 45px;
+    }
+    
+    .gods-table .th-school {
+        width: 45px;
+        min-width: 45px;
+        font-size: 0.75em;
+    }
+    
+    .symbol-wrapper {
+        width: 40px;
+        height: 40px;
+        box-shadow: 0 0 15px currentColor;
+        animation: none;
+    }
+    
+    .symbol-wrapper img {
+        width: 30px;
+        height: 30px;
+    }
+    
+    /* Камни — превращаем в карточки */
+    .gems-table {
+        display: block;
+        border: none;
+        box-shadow: none;
+        background: transparent;
+    }
+    
+    .gems-table thead {
+        display: none;
+    }
+    
+    .gems-table tbody {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .gems-table tbody tr {
+        display: flex;
+        flex-direction: column;
+        background: linear-gradient(135deg, rgba(26, 26, 46, 0.95), rgba(45, 27, 78, 0.9));
+        border: 2px solid #6b4c9a;
+        border-radius: 12px;
+        padding: 20px;
+        box-shadow: 
+            0 0 20px rgba(179, 136, 255, 0.2),
+            inset 0 0 20px rgba(179, 136, 255, 0.05);
+        transition: all 0.3s ease;
+    }
+    
+    .gems-table tbody tr:hover {
+        border-color: #b388ff;
+        box-shadow: 
+            0 0 30px rgba(179, 136, 255, 0.4),
+            inset 0 0 25px rgba(179, 136, 255, 0.08);
+    }
+    
+    .gems-table tbody td {
+        display: block;
+        border: none;
+        padding: 8px 0;
+        background: transparent;
+        text-align: center;
+    }
+    
+    .gems-table .gem-name {
+        font-size: 1.3em;
+        margin-bottom: 10px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid rgba(107, 76, 154, 0.5);
+    }
+    
+    .gems-table .gem-image-wrapper {
+        width: 60px;
+        height: 60px;
+        margin: 0 auto 15px;
+    }
+    
+    .gems-table .gem-image-wrapper img {
+        width: 50px;
+        height: 50px;
+    }
+    
+    .gems-table .gem-appearance {
+        font-size: 1em;
+        margin-bottom: 10px;
+        color: #b0a0c8;
+    }
+    
+    .gems-table .gem-properties {
+        text-align: center;
+        font-size: 0.95em;
+        line-height: 1.6;
+    }
+    
+    /* Легенда */
+    .gods-table-legend {
+        flex-direction: column;
+        gap: 10px;
+        padding: 15px;
+    }
+    
+    .gods-table-legend .legend-title {
+        margin-right: 0;
+        margin-bottom: 5px;
+    }
+    
+    .gods-table-legend .legend-item {
+        font-size: 0.95em;
+        padding: 5px 10px;
+    }
+}
+
+/* Очень маленькие экраны — прячем колонку "Сила бога" */
+@media (max-width: 480px) {
+    .gods-table .god-power {
+        display: none;
+    }
+    
+    .gods-table thead th:nth-child(4) {
+        display: none;
+    }
+}

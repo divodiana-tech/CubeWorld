@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мир³ — Об Измерениях</title>
+    
+    <!-- Шрифты и иконки -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Spectral:wght@400;500&family=Cinzel+Decorative:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
+    <!-- Общие стили -->
+    <link rel="stylesheet" href="styles/common.css">
+    <link rel="stylesheet" href="styles/article.css">
+    
+    <!-- Уникальные эффекты для страницы измерений -->
+    <style>
+        /* Фон страницы */
+        body::before {
+            background-image: url('images/world-bg.png');
+        }
+        
+        /* ===== ПОРТАЛЫ ===== */
+        .portal {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0;
+            animation: portalPulse var(--duration) ease-in-out infinite;
+            animation-delay: var(--delay);
+        }
+        
+        .portal::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60%;
+            height: 60%;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--inner-color) 0%, transparent 70%);
+            animation: portalCore var(--duration) ease-in-out infinite reverse;
+            animation-delay: var(--delay);
+        }
+        
+        .portal.circle {
+            border: 2px solid var(--border-color);
+            box-shadow: 
+                0 0 20px var(--glow-color),
+                0 0 40px var(--glow-color),
+                inset 0 0 30px var(--inner-glow);
+        }
+        
+        .portal.diamond {
+            border-radius: 0;
+            transform: rotate(45deg);
+            border: 2px solid var(--border-color);
+            box-shadow: 
+                0 0 15px var(--glow-color),
+                0 0 30px var(--glow-color),
+                inset 0 0 20px var(--inner-glow);
+        }
+        
+        .portal.hexagon {
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+            background: linear-gradient(135deg, var(--bg-color-1), var(--bg-color-2));
+            box-shadow: 0 0 25px var(--glow-color);
+        }
+        
+        @keyframes portalPulse {
+            0%, 100% {
+                opacity: 0;
+                transform: scale(0.8) rotate(0deg);
+            }
+            20% {
+                opacity: var(--max-opacity);
+                transform: scale(1) rotate(0deg);
+            }
+            80% {
+                opacity: var(--max-opacity);
+                transform: scale(1.05) rotate(var(--rotation));
+            }
+            100% {
+                opacity: 0;
+                transform: scale(0.9) rotate(var(--rotation));
+            }
+        }
+        
+        @keyframes portalCore {
+            0%, 100% {
+                opacity: 0.2;
+                transform: translate(-50%, -50%) scale(0.9);
+            }
+            50% {
+                opacity: 0.6;
+                transform: translate(-50%, -50%) scale(1.1);
+            }
+        }
+        
+        /* ===== ЧАСТИЦЫ ИЗМЕРЕНИЙ ===== */
+        .dimension-particle {
+            position: absolute;
+            width: var(--size);
+            height: var(--size);
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0;
+            background: var(--particle-color);
+            box-shadow: 0 0 10px var(--particle-color);
+            animation: particleDrift var(--duration) linear infinite;
+            animation-delay: var(--delay);
+        }
+        
+        @keyframes particleDrift {
+            0% {
+                opacity: 0;
+                transform: translate(0, 0) scale(0);
+            }
+            10% {
+                opacity: 0.7;
+                transform: translate(0, 0) scale(1);
+            }
+            90% {
+                opacity: 0.5;
+                transform: translate(var(--drift-x), var(--drift-y)) scale(0.8);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(var(--drift-x), var(--drift-y)) scale(0);
+            }
+        }
+        
+        /* ===== СИМВОЛЫ ИЗМЕРЕНИЙ ===== */
+        .dimension-symbol {
+            position: absolute;
+            font-size: var(--size);
+            color: var(--symbol-color);
+            pointer-events: none;
+            opacity: 0;
+            text-shadow: 
+                0 0 10px var(--symbol-color),
+                0 0 20px var(--symbol-glow);
+            animation: symbolFloat var(--duration) ease-in-out infinite;
+            animation-delay: var(--delay);
+        }
+        
+        @keyframes symbolFloat {
+            0%, 100% {
+                opacity: 0;
+                transform: translateY(0) rotate(0deg);
+            }
+            25% {
+                opacity: var(--max-opacity);
+                transform: translateY(-10px) rotate(5deg);
+            }
+            75% {
+                opacity: var(--max-opacity);
+                transform: translateY(10px) rotate(-5deg);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== КОНТЕЙНЕР ЭФФЕКТОВ ===== -->
+    <div class="effects-container" id="effects"></div>
+
+    <!-- ===== ЗАГРУЖАЕМЫЕ КОМПОНЕНТЫ ===== -->
+    <div id="menu-container"></div>
+    <div class="menu-overlay" id="menuOverlay"></div>
+    <div id="guide-container"></div>
+    <div id="header-container"></div>
+    <div id="tabs-container"></div>
+
+    <!-- ===== КОНТЕНТ ===== -->
+    <div class="content-container">
+        <div class="content-wrapper">
+            
+            <!-- Декорации -->
+            <div class="corner-decoration corner-top-left"></div>
+            <div class="corner-decoration corner-top-right"></div>
+            <div class="corner-decoration corner-bottom-left"></div>
+            <div class="corner-decoration corner-bottom-right"></div>
+            
+            <div class="page-lines">
+                <div class="page-line"></div>
+                <div class="page-line"></div>
+                <div class="page-line"></div>
+                <div class="page-line"></div>
+                <div class="page-line"></div>
+                <div class="page-line"></div>
+            </div>
+            
+            <!-- Боковые закладки (генерируются JS) -->
+            <div id="bookmarks-container"></div>
+            
+            <!-- ===== КОНТЕНТ РАЗДЕЛОВ ===== -->
+            
+            <!-- НЕМАТЕРИАЛЬНЫЕ ИЗМЕРЕНИЯ -->
+            <div class="tab-content active" id="immaterial">
+                <h2>Нематериальные измерения</h2>
+                <p>Нематериальные измерения — это слои реальности, существующие за пределами физического мира. Они не подчиняются законам материи и времени, какими их знают обитатели Куба. Здесь мысль становится формой, а желание — силой.</p>
+                <div class="section-divider">✧ ◇ ✧</div>
+                <p>Попасть в нематериальные измерения можно лишь отделив сознание от тела — через глубокую медитацию, особые ритуалы или в момент между жизнью и смертью. Немногие возвращаются с ясными воспоминаниями о том, что видели там.</p>
+            </div>
+            
+            <div class="tab-content" id="pearl-city">
+                <h2>Жемчужный град</h2>
+                <p>Жемчужный град — величественное измерение, где обитают души умерших праведников и древние духи-хранители. Его башни и шпили сотканы из чистейшего света, а улицы вымощены застывшими мечтами.</p>
+                <div class="section-divider">✧ ◇ ✧</div>
+                <p>Говорят, что каждый, кто попадает в Жемчужный град, слышит музыку — неземную мелодию, в которой сплетаются все когда-либо созданные песни. Время здесь не имеет власти, и мгновение может длиться вечность.</p>
+            </div>
+            
+            <div class="tab-content" id="fleur">
+                <h2>Флёр</h2>
+                <p>Флёр — тонкая завеса между материальным и духовным мирами. Это не столько место, сколько состояние — граница, которую пересекают все души в момент перехода.</p>
+                <div class="section-divider">✧ ◇ ✧</div>
+                <p>Маги, способные видеть Флёр, описывают его как туманную пелену с мерцающими огоньками — следами проходящих душ. Некоторые существа обитают непосредственно во Флёре, питаясь эмоциями тех, кто пересекает границу.</p>
+            </div>
+            
+            <div class="tab-content" id="tarutta">
+                <h2>Тарутта</h2>
+                <p>Тарутта — измерение снов и кошмаров. Когда разумные существа засыпают, их сознание скользит по поверхности Тарутты, черпая образы и сюжеты для сновидений.</p>
+                <div class="section-divider">✧ ◇ ✧</div>
+                <p>Глубины Тарутты населены Ткачами Снов — древними сущностями, создающими сценарии для ночных видений. Некоторые маги научились осознанно погружаться в Тарутту и даже влиять на сны других существ.</p>
+            </div>
+            
+            <!-- МАТЕРИАЛЬНЫЕ ИЗМЕРЕНИЯ -->
+            <div class="tab-content" id="material">
+                <h2>Материальные измерения</h2>
+                <p>Материальные измерения — это слои реальности, подчиняющиеся физическим законам, пусть и отличным от законов основного мира. Здесь существует материя, время течёт (хотя порой странным образом), и живые существа могут находиться телесно.</p>
+                <div class="section-divider">✧ ◇ ✧</div>
+                <p>Переход в материальные измерения возможен через естественные разломы, порталы или с помощью особых артефактов. Многие путешественники исследовали эти миры и вернулись с удивительными историями.</p>
+            </div>
+            
+            <div class="tab-content" id="interfleur">
+                <h2>Межфлёрье</h2>
+                <p>Межфлёрье — пространство между слоями Флёра, где материальное и нематериальное переплетаются в причудливом танце. Здесь можно встретить как живых существ, так и духов, и граница между ними размывается.</p>
+                <div class="section-divider">✧ ◇ ✧</div>
+                <p>Путешественники описывают Межфлёрье как бескрайнюю равнину под небом, которое постоянно меняет цвет. Расстояния здесь обманчивы — то, что кажется близким, может оказаться недостижимо далёким.</p>
+            </div>
+            
+            <div class="tab-content" id="edge-glow">
+                <h2>Краегранное сияние</h2>
+                <p>Краегранное сияние — измерение, существующее на самых рёбрах Куба, где встречаются грани. Это узкое пространство наполнено ослепительным светом, который, по легендам, является отражением изначального огня творения.</p>
+                <div class="section-divider">✧ ◇ ✧</div>
+                <p>Немногие могут выдержать пребывание в Краегранном сиянии — его свет выжигает тени и секреты, обнажая истинную суть всех вещей. Некоторые ордена используют кратковременное погружение в Сияние как испытание для посвящённых.</p>
+            </div>
+            
+            <div class="tab-content" id="fog">
+                <h2>Туман</h2>
+                <p>Туман — обширное измерение, заполненное густой белой мглой. Здесь нет ни верха, ни низа, ни сторон света. Путники часто теряются в Тумане навсегда, блуждая в бесконечной белизне.</p>
+                <div class="section-divider">✧ ◇ ✧</div>
+                <p>Однако Туман не пуст — в нём обитают странные существа, адаптировавшиеся к жизни без ориентиров. Также в Тумане можно найти «острова» — фрагменты других миров, затянутые в эту белую бездну.</p>
+            </div>
+            
+            <div class="tab-content" id="time-fog">
+                <h2>Временны́е туманы</h2>
+                <p>Временны́е туманы — особые области внутри Тумана, где время ведёт себя непредсказуемо. Путник может провести здесь час и выйти через столетие, или наоборот — прожить годы, а в основном мире пройдёт лишь миг.</p>
+                <div class="section-divider">✧ ◇ ✧</div>
+                <p>Маги времени иногда намеренно ищут Временны́е туманы для своих экспериментов, хотя это крайне опасно. Известны случаи, когда исследователи возвращались постаревшими на десятилетия или, напротив, помолодевшими — но потерявшими память.</p>
+            </div>
+            
+            <div class="tab-content" id="shontel">
+                <h2>Шонтэл</h2>
+                <p>Шонтэл — измерение вечных бурь. Здесь бушуют ураганы невообразимой силы, молнии бьют непрестанно, а ветра способны разорвать на части неосторожного путника.</p>
+                <div class="section-divider">✧ ◇ ✧</div>
+                <p>Несмотря на опасность, Шонтэл богат особой энергией, которую маги называют «грозовой эссенцией». Эта субстанция используется в создании мощнейших артефактов, и потому находятся смельчаки, рискующие добывать её.</p>
+            </div>
+            
+            <div class="tab-content" id="limit">
+                <h2>Предел</h2>
+                <p>Предел — не измерение в полном смысле, но граница, окружающая каждого Великого Тролля. Это невидимый барьер, не пропускающий большинство видов магии и скрывающий кубы от внешних наблюдателей.</p>
+                <div class="section-divider">✧ ◇ ✧</div>
+                <p>Природа Предела остаётся загадкой. Одни считают его защитным механизмом самих троллей, другие — побочным эффектом их существования. Известно лишь, что пересечь Предел физически невозможно без гибели.</p>
+            </div>
+            
+            <!-- СОКРЫТЫЕ ИЗМЕРЕНИЯ -->
+            <div class="tab-content" id="hidden">
+                <h2>Сокрытые измерения</h2>
+                <p>Сокрытые измерения — это миры, о которых известно крайне мало. Они скрыты от обычного восприятия, и даже опытные маги лишь догадываются об их существовании. Информация о них обрывочна и зачастую противоречива.</p>
+                <div class="section-divider">✧ ◇ ✧</div>
+                <p>Доступ к сокрытым измерениям требует особых знаний или артефактов, многие из которых утеряны. Те, кто побывал там, редко говорят о своём опыте — то ли не помнят, то ли не смеют.</p>
+            </div>
+            
+            <div class="tab-content" id="beyond-fleur">
+                <h2>Зафлёрье</h2>
+                <p>Зафлёрье — то, что находится за самой дальней границей Флёра. Это измерение абсолютной тишины и покоя, где даже мысли замирают. Души, достигшие Зафлёрья, обретают окончательный покой.</p>
+                <div class="section-divider">✧ ◇ ✧</div>
+                <p>Некоторые мистики утверждают, что Зафлёрье — это и есть истинная смерть, полное растворение в небытии. Другие верят, что там начинается новый цикл существования, недоступный нашему пониманию.</p>
+            </div>
+            
+            <div class="tab-content" id="fureni-lidasme">
+                <h2>Фурени и Лидасме</h2>
+                <p>Фурени и Лидасме — парные измерения, существующие в вечном противостоянии. Фурени — царство хаоса и бесконечного изменения, где ничто не сохраняет форму дольше мгновения.</p>
+                <div class="section-divider">✧ ◇ ✧</div>
+                <p>Лидасме, напротив — мир абсолютного порядка и застывшего совершенства. Там ничто никогда не меняется, и само время остановилось. Говорят, что баланс между этими измерениями поддерживает стабильность всего мироздания.</p>
+            </div>
+            
+            <div class="tab-content" id="ranish-yumak">
+                <h2>Раниш, Юмак</h2>
+                <p>Раниш и Юмак — измерения, о которых сохранились лишь имена. Древние тексты упоминают их в контексте «изначальных миров», существовавших ещё до пробуждения Величайших существ.</p>
+                <div class="section-divider">✧ ◇ ✧</div>
+                <p>Некоторые учёные полагают, что Раниш и Юмак — это не отдельные измерения, а состояния самой Вселенной в момент её рождения. Другие ищут врата в эти миры, веря, что там хранятся ответы на все загадки бытия.</p>
+            </div>
+            
+        </div>
+    </div>
+
+    <!-- ===== ФУТЕР ===== -->
+    <div id="footer-container"></div>
+
+<!-- ===== СКРИПТЫ ===== -->
+<script src="scripts/protection.js"></script>
+<script src="scripts/common.js"></script>
+<script src="scripts/article.js"></script>
+
+<script>
+    // ===== КОНФИГУРАЦИЯ СТАТЬИ =====
+    initArticle({
+        sectionTitle: 'МИР',
+        backLink: 'encyclopedia.html',
+        
+        tabs: [
+            { name: 'О ВСЕЛЕННОЙ', href: 'world-universe.html' },
+            { name: 'О КУБЕ', href: 'world-cube.html' },
+            { name: 'ОБ ИЗМЕРЕНИЯХ', href: 'world-dimensions.html', active: true },
+            { name: 'О СМЕРТИ', href: 'world-death.html' },
+            { name: 'О БОГАХ', href: 'world-gods.html' },
+            { name: 'О ДРАКОНАХ', href: 'world-dragons.html' },
+            { name: 'О МАГИИ', href: 'world-magic.html' }
+        ],
+        
+        bookmarks: [
+            { 
+                id: 'immaterial', 
+                label: 'Нематериальные\nизмерения', 
+                isMain: true,
+                children: [
+                    { id: 'pearl-city', label: 'Жемчужный град' },
+                    { id: 'fleur', label: 'Флёр' },
+                    { id: 'tarutta', label: 'Тарутта' }
+                ]
+            },
+            { 
+                id: 'material', 
+                label: 'Материальные\nизмерения',
+                children: [
+                    { id: 'interfleur', label: 'Межфлёрье' },
+                    { id: 'edge-glow', label: 'Краегранное сияние' },
+                    { id: 'fog', label: 'Туман' },
+                    { id: 'time-fog', label: 'Временны́е туманы' },
+                    { id: 'shontel', label: 'Шонтэл' },
+                    { id: 'limit', label: 'Предел' }
+                ]
+            },
+            { 
+                id: 'hidden', 
+                label: 'Сокрытые\nизмерения',
+                children: [
+                    { id: 'beyond-fleur', label: 'Зафлёрье' },
+                    { id: 'fureni-lidasme', label: 'Фурени и Лидасме' },
+                    { id: 'ranish-yumak', label: 'Раниш, Юмак' }
+                ]
+            }
+        ],
+        
+        guideTitle: 'Измерения',
+        onReady: initDimensionEffects
+    });
+    
+    // ===== ЗАГРУЗКА МЕНЮ И ФУТЕРА =====
+    initPage({
+        header: 'includes/header-article.html'
+    });
+    
+// ===== ЭФФЕКТЫ ИЗМЕРЕНИЙ =====
+function initDimensionEffects() {
+    const effects = document.getElementById('effects');
+    if (!effects) return;
+    
+    // Проверяем, мобильное ли устройство
+    const isMobile = window.matchMedia('(pointer: coarse)').matches;
+    
+    // Цветовые палитры для порталов
+    const portalColors = [
+        { border: '#b388ff', glow: 'rgba(179, 136, 255, 0.4)', inner: 'rgba(234, 128, 252, 0.2)', innerGlow: 'rgba(179, 136, 255, 0.15)' },
+        { border: '#80deea', glow: 'rgba(128, 222, 234, 0.4)', inner: 'rgba(77, 182, 172, 0.2)', innerGlow: 'rgba(128, 222, 234, 0.15)' },
+        { border: '#ce93d8', glow: 'rgba(206, 147, 216, 0.4)', inner: 'rgba(186, 104, 200, 0.2)', innerGlow: 'rgba(206, 147, 216, 0.15)' }
+    ];
+    
+    // Больше ромбов и шестиугольников, меньше кругов
+    const portalTypes = ['diamond', 'diamond', 'hexagon', 'hexagon', 'hexagon', 'circle'];
+    
+    // Создаём порталы
+    for (let i = 0; i < 6; i++) {
+        const portal = document.createElement('div');
+        const type = portalTypes[Math.floor(Math.random() * portalTypes.length)];
+        const colors = portalColors[Math.floor(Math.random() * portalColors.length)];
+        
+        // Размер: на десктопе до 66% viewport, на мобильном до 33%
+        const minSize = 50;
+        const maxSizePercent = isMobile ? 0.33 : 0.66;
+        const maxSize = Math.min(window.innerWidth, window.innerHeight) * maxSizePercent;
+        const size = minSize + Math.random() * (maxSize - minSize);
+        
+        // Нормализованный размер
+        const sizeRatio = (size - minSize) / (maxSize - minSize);
+        
+        portal.className = `portal ${type}`;
+        portal.style.width = size + 'px';
+        portal.style.height = size + 'px';
+        portal.style.left = Math.random() * 85 + 'vw';
+        portal.style.top = Math.random() * 85 + 'vh';
+        
+        // Большие порталы: медленнее, прозрачнее
+        const baseDuration = 15 + sizeRatio * 30;
+        portal.style.setProperty('--duration', baseDuration + 's');
+        portal.style.setProperty('--delay', (Math.random() * 20) + 's');
+        
+        // Прозрачность
+        const maxOpacity = 0.45 - sizeRatio * 0.3;
+        portal.style.setProperty('--max-opacity', maxOpacity);
+        
+        // Вращение
+        const rotation = (12 - sizeRatio * 8) * (Math.random() > 0.5 ? 1 : -1);
+        portal.style.setProperty('--rotation', rotation + 'deg');
+        
+        portal.style.setProperty('--border-color', colors.border);
+        portal.style.setProperty('--glow-color', colors.glow);
+        portal.style.setProperty('--inner-color', colors.inner);
+        portal.style.setProperty('--inner-glow', colors.innerGlow);
+        portal.style.setProperty('--bg-color-1', colors.inner);
+        portal.style.setProperty('--bg-color-2', 'transparent');
+        
+        effects.appendChild(portal);
+    }
+    
+    // Частицы
+    const particleColors = ['#b388ff', '#ea80fc', '#80deea', '#ce93d8'];
+    
+    for (let i = 0; i < 25; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'dimension-particle';
+        
+        const size = 2 + Math.random() * 5;
+        particle.style.setProperty('--size', size + 'px');
+        particle.style.left = getEdgeBiasedX() + 'vw';;
+        particle.style.top = Math.random() * 100 + 'vh';
+        
+        particle.style.setProperty('--duration', (8 + Math.random() * 12) + 's');
+        particle.style.setProperty('--delay', (Math.random() * 15) + 's');
+        particle.style.setProperty('--drift-x', (Math.random() - 0.5) * 120 + 'px');
+        particle.style.setProperty('--drift-y', (Math.random() - 0.5) * 120 + 'px');
+        particle.style.setProperty('--particle-color', particleColors[Math.floor(Math.random() * particleColors.length)]);
+        
+        effects.appendChild(particle);
+    }
+    
+    // Символы
+    const symbols = ['◇', '◈', '✧', '⬡', '○', '◎', '✦', '⟡'];
+    const symbolColors = ['#b388ff', '#ea80fc', '#80deea', '#ce93d8'];
+    
+    for (let i = 0; i < 12; i++) {
+        const symbol = document.createElement('div');
+        symbol.className = 'dimension-symbol';
+        symbol.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        
+        const color = symbolColors[Math.floor(Math.random() * symbolColors.length)];
+        
+        symbol.style.left = getEdgeBiasedX() + 'vw';
+        symbol.style.top = Math.random() * 100 + 'vh';
+        symbol.style.setProperty('--size', (1.2 + Math.random() * 1) + 'em');
+        symbol.style.setProperty('--duration', (8 + Math.random() * 10) + 's');
+        symbol.style.setProperty('--delay', (Math.random() * 12) + 's');
+        symbol.style.setProperty('--max-opacity', 0.25 + Math.random() * 0.25);
+        symbol.style.setProperty('--symbol-color', color);
+        symbol.style.setProperty('--symbol-glow', color);
+        
+        effects.appendChild(symbol);
+    }
+}
+</script>
+
+</body>
+</html>

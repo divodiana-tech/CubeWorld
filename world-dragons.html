@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мир³ — О Драконах</title>
+    
+    <!-- Шрифты и иконки -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Spectral:wght@400;500&family=Cinzel+Decorative:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
+    <!-- Общие стили -->
+    <link rel="stylesheet" href="styles/common.css">
+    <link rel="stylesheet" href="styles/article.css">
+    
+    <!-- Уникальные эффекты для страницы драконов -->
+    <style>
+        /* Фон страницы */
+        body::before {
+            background-image: url('images/world-bg.png');
+        }
+        
+        
+        /* ===== ОГНЕННЫЕ ИСКРЫ ===== */
+        .ember {
+            position: fixed;
+            left: var(--start-left);
+            width: var(--size);
+            height: var(--size);
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0;
+            z-index: 2;
+            background: var(--ember-color);
+            box-shadow: 
+                0 0 10px var(--ember-color),
+                0 0 20px var(--ember-glow);
+            animation: emberRise var(--duration) ease-out infinite;
+            animation-delay: var(--delay);
+        }
+        
+        @keyframes emberRise {
+            0% {
+                opacity: 0;
+                transform: translateY(0) translateX(0) scale(1);
+            }
+            10% {
+                opacity: 0.9;
+            }
+            50% {
+                opacity: 0.7;
+                transform: translateY(calc(var(--rise-height) * 0.5)) translateX(calc(var(--drift-x) * 0.5)) scale(0.8);
+            }
+            80% {
+                opacity: 0.3;
+                transform: translateY(calc(var(--rise-height) * 0.85)) translateX(calc(var(--drift-x) * 0.85)) scale(0.4);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(var(--rise-height)) translateX(var(--drift-x)) scale(0.1);
+            }
+        }
+        
+        /* ===== ДЫМКА ===== */
+        .smoke {
+            position: fixed;
+            left: var(--start-left);
+            width: var(--size);
+            height: var(--size);
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0;
+            z-index: 2;
+            background: radial-gradient(circle, var(--smoke-color) 0%, transparent 70%);
+            filter: blur(8px);
+            animation: smokeRise var(--duration) ease-out infinite;
+            animation-delay: var(--delay);
+        }
+        
+        @keyframes smokeRise {
+            0% {
+                opacity: 0;
+                transform: translateY(0) scale(0.5);
+            }
+            20% {
+                opacity: var(--max-opacity);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(var(--rise-height)) translateX(var(--drift-x)) scale(2);
+            }
+        }
+        
+        /* ===== ФИОЛЕТОВЫЙ ОГОНЬ ===== */
+        .flame {
+            position: fixed;
+            left: var(--start-left);
+            pointer-events: none;
+            opacity: 0;
+            z-index: 2;
+            width: var(--size);
+            height: calc(var(--size) * 1.5);
+            background: linear-gradient(
+                to top,
+                transparent 0%,
+                var(--flame-core) 20%,
+                var(--flame-mid) 50%,
+                var(--flame-outer) 80%,
+                transparent 100%
+            );
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            filter: blur(3px);
+            animation: flameDance var(--duration) ease-in-out infinite;
+            animation-delay: var(--delay);
+        }
+        
+        .flame::before {
+            content: '';
+            position: absolute;
+            bottom: 10%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60%;
+            height: 70%;
+            background: radial-gradient(
+                ellipse at center bottom,
+                var(--flame-core) 0%,
+                var(--flame-mid) 40%,
+                transparent 70%
+            );
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            filter: blur(2px);
+        }
+        
+        @keyframes flameDance {
+            0%, 100% {
+                opacity: 0;
+                transform: scaleX(1) scaleY(1) rotate(0deg);
+            }
+            10% {
+                opacity: var(--max-opacity);
+            }
+            25% {
+                transform: scaleX(1.1) scaleY(0.95) rotate(-2deg);
+            }
+            50% {
+                transform: scaleX(0.9) scaleY(1.1) rotate(2deg);
+            }
+            75% {
+                transform: scaleX(1.05) scaleY(0.98) rotate(-1deg);
+            }
+            90% {
+                opacity: var(--max-opacity);
+            }
+        }
+        
+        /* Блик огня */
+        .flame-glow {
+            position: fixed;
+            left: calc(var(--start-left) - var(--size) / 2);
+            pointer-events: none;
+            width: calc(var(--size) * 2);
+            height: calc(var(--size) * 2);
+            border-radius: 50%;
+            z-index: 1;
+            background: radial-gradient(
+                circle,
+                var(--glow-color) 0%,
+                transparent 70%
+            );
+            filter: blur(15px);
+            opacity: 0;
+            animation: glowPulse var(--duration) ease-in-out infinite;
+            animation-delay: var(--delay);
+        }
+        
+        @keyframes glowPulse {
+            0%, 100% {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            20% {
+                opacity: var(--max-opacity);
+                transform: scale(1);
+            }
+            80% {
+                opacity: var(--max-opacity);
+                transform: scale(1.1);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== КОНТЕЙНЕР ЭФФЕКТОВ ===== -->
+    <div class="effects-container" id="effects"></div>
+
+    <!-- ===== ЗАГРУЖАЕМЫЕ КОМПОНЕНТЫ ===== -->
+    <div id="menu-container"></div>
+    <div class="menu-overlay" id="menuOverlay"></div>
+    <div id="guide-container"></div>
+    <div id="header-container"></div>
+    <div id="tabs-container"></div>
+
+    <!-- ===== КОНТЕНТ ===== -->
+    <div class="content-container">
+        <div class="content-wrapper">
+            
+            <!-- Декорации -->
+            <div class="corner-decoration corner-top-left"></div>
+            <div class="corner-decoration corner-top-right"></div>
+            <div class="corner-decoration corner-bottom-left"></div>
+            <div class="corner-decoration corner-bottom-right"></div>
+            
+            <div class="page-lines">
+                <div class="page-line"></div>
+                <div class="page-line"></div>
+                <div class="page-line"></div>
+                <div class="page-line"></div>
+                <div class="page-line"></div>
+                <div class="page-line"></div>
+            </div>
+            
+            <!-- Боковые закладки (генерируются JS) -->
+            <div id="bookmarks-container"></div>
+            
+            <!-- ===== КОНТЕНТ РАЗДЕЛОВ ===== -->
+            
+            <div class="tab-content active" id="main">
+                <h2>О Драконах</h2>
+            <p>В жерле вулкана Ласпор располагается вход в мир драконов – Шонтэл. Шонтэл населен двум типами драконов: высшими, строящими гнёзда на летающих островах, и низшими, гнездующимися в пещерах.</p>
+            <p>Драконы вместе с ласпорцами живут возле Порогов – пропускных пунктов между гранями. Пороги разделены Краегранным Сиянием, пропускающим лишь людов, чистых душой. Поскольку в спокойном состоянии люды носят в себе по крайней мере нескольких демонов, им необходимо пройти через дыхание дракона, чтобы очиститься и получить возможность войти в КС. </p>    
+            <div class="section-divider">◈ ◇ ◈</div>
+            <p>Дыхание дракона (как высшего, так и низшего) не только очищает тела людов от демонов, но и значительно снижает иммунитет и магические силы люда. В период восстановления больной будет уязвим к инфекциям и проклятьям, а также ухудшится восприимчивость к каменной и природной магии. Период восстановления сокращается при использовании иммуномодулирующей магии (родонит, лазурит) и изумрудных залов.</p>
+        </div>
+            
+            <div class="tab-content" id="higher">
+                <h2>Высшие драконы</h2>
+                <p>В Верхнем Шонтэле гнездятся высшие драконы: гигантские ящерицы, покрытые крупной чешуёй, имеющие массивные кожистые крылья. Тела массивные, на передних и задних лапах имеются длинные когти, приспособленные для лазания. Имеется два основных глаза и еще два дополнительных по обе стороны от них. Установлено, что верхние драконы используют полёт не только как вариант передвижения, но и как способ получения удовольствия.</p>
+            </div>
+            
+            <div class="tab-content" id="lower">
+                <h2>Низшие драконы</h2>
+            <p>У низших драконов нет нижних лап, верхние же имеют длинные когти для удобного цепляния за каменистые поверхности; тела тёмные, скользкие, с длинным сильным хвостом, чешуя отсутствует. Также не имеют глаз, однако обладают сильнейшим обонянием и способны к эхолокации. Крылья рудиментарны, внешне подобны крыльям мух, складываются под хитиновую пластину. Низшие драконы предпочитают жизнь в темных узких пространствах, и гномьи шахты подходят им как нельзя лучше.</p>    
+            </div>
+            
+        </div>
+    </div>
+
+    <!-- ===== ФУТЕР ===== -->
+    <div id="footer-container"></div>
+
+<!-- ===== СКРИПТЫ ===== -->
+<script src="scripts/protection.js"></script>
+<script src="scripts/common.js"></script>
+<script src="scripts/article.js"></script>
+
+<script>
+    // ===== КОНФИГУРАЦИЯ СТАТЬИ =====
+    initArticle({
+        sectionTitle: 'МИР',
+        backLink: 'encyclopedia.html',
+        
+        tabs: [
+            { name: 'О ВСЕЛЕННОЙ', href: 'world-universe.html' },
+            { name: 'О КУБЕ', href: 'world-cube.html' },
+            { name: 'ОБ ИЗМЕРЕНИЯХ', href: 'world-dimensions.html' },
+            { name: 'О СМЕРТИ', href: 'world-death.html' },
+            { name: 'О БОГАХ', href: 'world-gods.html' },
+            { name: 'О ДРАКОНАХ', href: 'world-dragons.html', active: true },
+            { name: 'О МАГИИ', href: 'world-magic.html' }
+        ],
+        
+        bookmarks: [
+            { 
+                id: 'main', 
+                label: 'О Драконах', 
+                isMain: true,
+                children: [
+                    { id: 'higher', label: 'Высшие драконы' },
+                    { id: 'lower', label: 'Низшие драконы' }
+                ]
+            }
+        ],
+        
+        guideTitle: 'Драконы',
+        onReady: initDragonEffects
+    });
+    
+    // ===== ЗАГРУЗКА МЕНЮ И ФУТЕРА =====
+    initPage({
+        header: 'includes/header-article.html'
+    });
+    
+    // ===== ЭФФЕКТЫ ДРАКОНОВ =====
+    function initDragonEffects() {
+        const effects = document.getElementById('effects');
+        if (!effects) return;
+        
+        const isMobile = window.matchMedia('(pointer: coarse)').matches;
+        
+        // Массивы для хранения огненных элементов
+        const fireElements = [];
+        
+       
+        // ========================================
+        // ФИОЛЕТОВЫЙ ОГОНЬ — у нижнего края
+        // ========================================
+        
+        const flameCount = isMobile ? 8 : 15;
+        
+        for (let i = 0; i < flameCount; i++) {
+            const flame = document.createElement('div');
+            flame.className = 'flame';
+            
+            const size = 80 + Math.random() * 120;
+            const baseBottom = -30 + Math.random() * 40; // Базовое положение от низа viewport
+            
+            flame.style.setProperty('--size', size + 'px');
+            flame.style.setProperty('--start-left', Math.random() * 100 + 'vw');
+            flame.dataset.baseBottom = baseBottom; // Сохраняем базовое положение
+            flame.style.bottom = baseBottom + 'px';
+            
+            flame.style.setProperty('--flame-core', 'rgba(255, 255, 255, 0.9)');
+            flame.style.setProperty('--flame-mid', 'rgba(186, 85, 211, 0.7)');
+            flame.style.setProperty('--flame-outer', 'rgba(138, 43, 226, 0.4)');
+            
+            const duration = (3 + Math.random() * 4) + 's';
+            flame.style.setProperty('--duration', duration);
+            flame.style.setProperty('--delay', (Math.random() * 8) + 's');
+            flame.style.setProperty('--max-opacity', 0.5 + Math.random() * 0.3);
+            
+            effects.appendChild(flame);
+            fireElements.push(flame);
+            
+            // Свечение
+            const glow = document.createElement('div');
+            glow.className = 'flame-glow';
+            
+            glow.style.setProperty('--size', size + 'px');
+            glow.style.setProperty('--start-left', flame.style.getPropertyValue('--start-left'));
+            glow.dataset.baseBottom = baseBottom;
+            glow.style.bottom = baseBottom + 'px';
+            glow.style.setProperty('--glow-color', 'rgba(138, 43, 226, 0.3)');
+            glow.style.setProperty('--duration', duration);
+            glow.style.setProperty('--delay', flame.style.getPropertyValue('--delay'));
+            glow.style.setProperty('--max-opacity', '0.4');
+            
+            effects.appendChild(glow);
+            fireElements.push(glow);
+        }
+        
+        // ========================================
+        // ИСКРЫ
+        // ========================================
+        
+        const emberColors = [
+            { color: '#da70d6', glow: 'rgba(218, 112, 214, 0.6)' },
+            { color: '#ba55d3', glow: 'rgba(186, 85, 211, 0.6)' },
+            { color: '#9932cc', glow: 'rgba(153, 50, 204, 0.6)' },
+            { color: '#ff69b4', glow: 'rgba(255, 105, 180, 0.6)' }
+        ];
+        const emberCount = isMobile ? 18 : 30;
+        
+        for (let i = 0; i < emberCount; i++) {
+            const ember = document.createElement('div');
+            ember.className = 'ember';
+            
+            const colors = emberColors[Math.floor(Math.random() * emberColors.length)];
+            const size = 2 + Math.random() * 5;
+            const baseBottom = -20 + Math.random() * 30;
+            
+            ember.style.setProperty('--size', size + 'px');
+            ember.style.setProperty('--start-left', getEdgeBiasedX() + 'vw');
+            ember.dataset.baseBottom = baseBottom;
+            ember.style.bottom = baseBottom + 'px';
+            
+            ember.style.setProperty('--ember-color', colors.color);
+            ember.style.setProperty('--ember-glow', colors.glow);
+            
+            ember.style.setProperty('--duration', (6 + Math.random() * 10) + 's');
+            ember.style.setProperty('--delay', (Math.random() * 15) + 's');
+            
+            ember.style.setProperty('--rise-height', (-300 - Math.random() * 400) + 'px');
+            ember.style.setProperty('--drift-x', ((Math.random() - 0.5) * 80) + 'px');
+            
+            effects.appendChild(ember);
+            fireElements.push(ember);
+        }
+        
+        // ========================================
+        // ДЫМКА
+        // ========================================
+        
+        const smokeCount = isMobile ? 5 : 10;
+        
+        for (let i = 0; i < smokeCount; i++) {
+            const smoke = document.createElement('div');
+            smoke.className = 'smoke';
+            
+            const size = 60 + Math.random() * 120;
+            const baseBottom = -25 + Math.random() * 35;
+            
+            smoke.style.setProperty('--size', size + 'px');
+            smoke.style.setProperty('--start-left', Math.random() * 100 + 'vw');
+            smoke.dataset.baseBottom = baseBottom;
+            smoke.style.bottom = baseBottom + 'px';
+            
+            smoke.style.setProperty('--smoke-color', 'rgba(75, 0, 130, 0.25)');
+            
+            smoke.style.setProperty('--duration', (15 + Math.random() * 20) + 's');
+            smoke.style.setProperty('--delay', (Math.random() * 20) + 's');
+            smoke.style.setProperty('--max-opacity', 0.15 + Math.random() * 0.1);
+            
+            smoke.style.setProperty('--rise-height', (-250 - Math.random() * 250) + 'px');
+            smoke.style.setProperty('--drift-x', ((Math.random() - 0.5) * 120) + 'px');
+            
+            effects.appendChild(smoke);
+            fireElements.push(smoke);
+        }
+        
+        // ========================================
+        // ОТСЛЕЖИВАНИЕ ФУТЕРА — огонь упирается в него
+        // ========================================
+        
+        function updateFirePosition() {
+            const footer = document.querySelector('footer');
+            if (!footer) return;
+            
+            const footerRect = footer.getBoundingClientRect();
+            const viewportHeight = window.innerHeight;
+            
+            // Насколько футер виден в viewport (от 0 до высоты футера)
+            const footerVisibleHeight = Math.max(0, viewportHeight - footerRect.top);
+            
+            // Обновляем позицию каждого огненного элемента
+            fireElements.forEach(el => {
+                const baseBottom = parseFloat(el.dataset.baseBottom) || 0;
+                // Поднимаем элемент на высоту видимой части футера
+                el.style.bottom = (baseBottom + footerVisibleHeight) + 'px';
+            });
+        }
+        
+        // Слушаем скролл и ресайз
+        window.addEventListener('scroll', updateFirePosition, { passive: true });
+        window.addEventListener('resize', updateFirePosition, { passive: true });
+        
+        // Первоначальный вызов (с небольшой задержкой для загрузки футера)
+        setTimeout(updateFirePosition, 500);
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мир³ — О Богах</title>
+    
+    <!-- Шрифты и иконки -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Spectral:wght@400;500&family=Cinzel+Decorative:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
+    <!-- Общие стили -->
+    <link rel="stylesheet" href="styles/common.css">
+    <link rel="stylesheet" href="styles/article.css">
+    
+    <!-- Уникальные эффекты для страницы богов -->
+    <style>
+        /* Фон страницы */
+        body::before {
+            background-image: url('images/world-bg.png');
+        }
+        
+        /* ===== БОЖЕСТВЕННЫЕ ЛУЧИ СВЕРХУ ===== */
+        .divine-ray {
+            position: fixed;
+            top: -20%;
+            pointer-events: none;
+            width: var(--width);
+            height: 120vh;
+            opacity: 0;
+            z-index: 1;
+            background: linear-gradient(
+                to bottom,
+                rgba(255, 215, 0, 0.3) 0%,
+                rgba(255, 215, 0, 0.15) 30%,
+                rgba(255, 215, 0, 0.05) 60%,
+                transparent 100%
+            );
+            transform-origin: top center;
+            animation: rayPulse var(--duration) ease-in-out infinite;
+            animation-delay: var(--delay);
+            filter: blur(2px);
+        }
+        
+        @keyframes rayPulse {
+            0%, 100% {
+                opacity: 0;
+                transform: translateX(var(--start-x)) rotate(var(--angle)) scaleY(0.9);
+            }
+            50% {
+                opacity: var(--max-opacity);
+                transform: translateX(var(--start-x)) rotate(var(--angle)) scaleY(1);
+            }
+        }
+        
+        /* ===== ЗОЛОТЫЕ ЧАСТИЦЫ (падают медленно сверху) ===== */
+        .divine-particle {
+            position: fixed;
+            top: calc(var(--start-top) * 1px);
+            left: var(--start-left);
+            width: var(--size);
+            height: var(--size);
+            pointer-events: none;
+            opacity: 0;
+            z-index: 2;
+            background: radial-gradient(
+                circle,
+                rgba(255, 215, 0, 0.9) 0%,
+                rgba(255, 223, 0, 0.6) 50%,
+                transparent 100%
+            );
+            border-radius: 50%;
+            box-shadow: 
+                0 0 8px rgba(255, 215, 0, 0.8),
+                0 0 15px rgba(255, 215, 0, 0.4);
+            animation: particleFall var(--duration) linear infinite;
+            animation-delay: var(--delay);
+        }
+        
+        @keyframes particleFall {
+            0% {
+                opacity: 0;
+                transform: translateY(0) translateX(0) rotate(0deg);
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.3;
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(var(--fall-distance)) translateX(var(--drift-x)) rotate(360deg);
+            }
+        }
+        
+        /* ===== СВЕТЯЩИЕСЯ СФЕРЫ (кружатся медленно) ===== */
+        .divine-orb {
+            position: fixed;
+            pointer-events: none;
+            width: var(--size);
+            height: var(--size);
+            border-radius: 50%;
+            opacity: 0;
+            z-index: 2;
+            background: radial-gradient(
+                circle,
+                var(--orb-core) 0%,
+                var(--orb-mid) 40%,
+                transparent 70%
+            );
+            box-shadow: 
+                0 0 20px var(--orb-glow),
+                inset 0 0 15px var(--orb-inner);
+            animation: orbFloat var(--duration) ease-in-out infinite;
+            animation-delay: var(--delay);
+            filter: blur(1px);
+        }
+        
+        @keyframes orbFloat {
+            0%, 100% {
+                opacity: 0;
+                transform: translate(var(--start-x), var(--start-y)) scale(0.8);
+            }
+            10% {
+                opacity: var(--max-opacity);
+            }
+            50% {
+                transform: translate(var(--mid-x), var(--mid-y)) scale(1);
+            }
+            90% {
+                opacity: var(--max-opacity);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(var(--end-x), var(--end-y)) scale(0.8);
+            }
+        }
+        
+/* ===== РАВНОМЕРНОЕ СВЕЧЕНИЕ СВЕРХУ ===== */
+.divine-glow {
+    position: fixed;
+    top: 30;
+    left: 0;
+    width: 100%;
+    height: 70vh;
+    pointer-events: none;
+    opacity: 0;
+    z-index: 60;
+    background: linear-gradient(
+        to bottom,
+        rgba(255, 215, 0, 0.25) 0%,
+        rgba(255, 223, 100, 0.15) 20%,
+        rgba(255, 255, 200, 0.08) 40%,
+        rgba(255, 255, 255, 0.03) 60%,
+        transparent 100%
+    );
+    filter: blur(30px);
+    animation: glowPulse 10s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+    0%, 100% {
+        opacity: 0.4;
+    }
+    50% {
+        opacity: 0.7;
+    }
+}
+        
+        /* ===== БЛЕСТЯЩИЕ ЗВЁЗДОЧКИ (мерцают) ===== */
+        .divine-sparkle {
+            position: fixed;
+            pointer-events: none;
+            width: var(--size);
+            height: var(--size);
+            opacity: 0;
+            z-index: 2;
+            background: radial-gradient(
+                circle,
+                rgba(255, 255, 255, 1) 0%,
+                rgba(255, 215, 0, 0.8) 30%,
+                transparent 70%
+            );
+            clip-path: polygon(
+                50% 0%, 61% 35%, 98% 35%, 68% 57%,
+                79% 91%, 50% 70%, 21% 91%, 32% 57%,
+                2% 35%, 39% 35%
+            );
+            animation: sparkle var(--duration) ease-in-out infinite;
+            animation-delay: var(--delay);
+        }
+        
+        @keyframes sparkle {
+            0%, 100% {
+                opacity: 0;
+                transform: translate(var(--x), var(--y)) scale(0) rotate(0deg);
+            }
+            50% {
+                opacity: 1;
+                transform: translate(var(--x), var(--y)) scale(1) rotate(180deg);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== КОНТЕЙНЕР ЭФФЕКТОВ ===== -->
+    <div class="effects-container" id="effects"></div>
+
+    <!-- ===== ЗАГРУЖАЕМЫЕ КОМПОНЕНТЫ ===== -->
+    <div id="menu-container"></div>
+    <div class="menu-overlay" id="menuOverlay"></div>
+    <div id="guide-container"></div>
+    <div id="header-container"></div>
+    <div id="tabs-container"></div>
+
+    <!-- ===== КОНТЕНТ ===== -->
+    <div class="content-container">
+        <div class="content-wrapper">
+            
+            <!-- Декорации -->
+            <div class="corner-decoration corner-top-left"></div>
+            <div class="corner-decoration corner-top-right"></div>
+            <div class="corner-decoration corner-bottom-left"></div>
+            <div class="corner-decoration corner-bottom-right"></div>
+            
+            <div class="page-lines">
+                <div class="page-line"></div>
+                <div class="page-line"></div>
+                <div class="page-line"></div>
+                <div class="page-line"></div>
+                <div class="page-line"></div>
+                <div class="page-line"></div>
+            </div>
+            
+            <!-- Боковые закладки (генерируются JS) -->
+            <div id="bookmarks-container"></div>
+            
+            <!-- ===== КОНТЕНТ РАЗДЕЛОВ ===== -->
+            
+            <div class="tab-content active" id="main">
+                <h2>О Богах</h2>
+                <p>Существование богов для кубян отнюдь не философский вопрос, а доподлинно установленный факт. Жемчужный град располагается к Кубу достаточно близко, чтобы эльфы могли слышать богов, а ласпорцы – видеть.</p>
+                <p>Чем именно являются боги, неизвестно. Выйти с ними на прямой контакт и пообщаться ученым не удалось. Считается, что Пантеон восьмерых - группа высших существ, питающихся чувством религиозной веры. Возможно, вера в богов делает их сильнее, а возможно, банально “радует”. Так или иначе, восемь великих существ наблюдают за кубянами и реагируют на изменения уровня их религиозности.</p>
+<div class="section-divider">◈ ◇ ◈</div>
+                <p>Так, довольные боги направляют на кубян благословения, а разгневанные - проклятья. Благословения и проклятья насылаются как на отдельных людов, так и на группы разного размера (сообщество, город, континент). </p>
+                <p>Благословения проявляются как особые свойства, которые временно даруются люду или его окружению и приносят пользу, повышают качество жизни или считаются эстетически прекрасными. Проклятья, в свою очередь, могут не только на время испортить жизнь люду, доставляя неудобства и раздражая, но и прямо или косвенно привести к его смерти.</p>
+<div class="section-divider">◈ ◇ ◈</div>
+                <p>На иконах и картинах боги чаще всего антропоморфны, хотя порой художники пытаются изобразить богов в виде абстрактного понятия. Ласпорцы, способные видеть Жемчужный град, описывают богов как прекрасную силу и разрушительную красоту. Очеловеченных богов обычно рисуют с острыми ушами, поскольку считается, что эльфы были созданы по божественному образу и подобию.</p>
+                <p>Разумеется, внешность, имена, символы и стихию богов придумали кубяне. Разделение богов по “специальностям” скорее условное, пускай и имеет под собой основание. Установлено, что у каждого Бога есть предпочитаемые виды благословений и проклятий. Кроме того, каждый бог поощряет определенные молитвы, ритуалы и действия и, к тому же, чаще благословляет представителей определенной расы. Так, бог земли Альмар чаще благословляет гномов, а богиня воды Вахилия – Сайриинов.</p>
+                <p>Теологи до сих пор работают над вопросом, какие именно действия приводят к благословениям и проклятьям, но пока у кубян есть только теории и предположения.</p>
+          <div class="section-divider">◈ ◇ ◈</div>
+           <h3>Боги Куба</h3>
+<!-- Таблица богов -->
+<div class="gods-table-container">
+    <table class="gods-table">
+        <thead>
+            <tr>
+                <th class="th-school">Школа</th>
+                <th>Имя бога</th>
+                <th>Символ</th>
+                <th>Сила бога</th>
+                <th>Благословленная раса</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- 1. Морвин — высший -->
+            <tr class="god-row" data-god="morvin">
+                <td class="god-school school-order">⚖️</td>
+                <td class="god-name">Морвин</td>
+                <td class="god-symbol">
+                    <div class="symbol-wrapper symbol-morvin">
+                        <img src="images/symbols/symbol-morvin.png" alt="Символ Морвина">
+                    </div>
+                </td>
+                <td class="god-power">Бог смерти и порядка</td>
+                <td class="god-race">Ласпорцы</td>
+            </tr>
+            
+            <!-- 2. Семми -->
+            <tr class="god-row" data-god="semmi">
+                <td class="god-school school-chaos">💥</td>
+                <td class="god-name">Семми</td>
+                <td class="god-symbol">
+                    <div class="symbol-wrapper symbol-semmi">
+                        <img src="images/symbols/symbol-semmi.png" alt="Символ Семми">
+                    </div>
+                </td>
+                <td class="god-power">Богиня жизни и хаоса</td>
+                <td class="god-race">Вампиры</td>
+            </tr>
+            
+            <!-- 3. Альмар -->
+            <tr class="god-row" data-god="almar">
+                <td class="god-school school-order">⚖️</td>
+                <td class="god-name">Альмар</td>
+                <td class="god-symbol">
+                    <div class="symbol-wrapper symbol-almar">
+                        <img src="images/symbols/symbol-almar.png" alt="Символ Альмара">
+                    </div>
+                </td>
+                <td class="god-power">Бог земли и плодородия</td>
+                <td class="god-race">Гномы</td>
+            </tr>
+            
+            <!-- 4. Ханталий -->
+            <tr class="god-row" data-god="hantaliy">
+                <td class="god-school school-neutral">🌀</td>
+                <td class="god-name">Ханталий</td>
+                <td class="god-symbol">
+                    <div class="symbol-wrapper symbol-hantaliy">
+                        <img src="images/symbols/symbol-hantaliy.png" alt="Символ Ханталия">
+                    </div>
+                </td>
+                <td class="god-power">Бог фауны и эволюции</td>
+                <td class="god-race">Веррасы</td>
+            </tr>
+            
+            <!-- 5. Корешия -->
+            <tr class="god-row" data-god="koreshiya">
+                <td class="god-school school-neutral">🌀</td>
+                <td class="god-name">Корешия</td>
+                <td class="god-symbol">
+                    <div class="symbol-wrapper symbol-koreshiya">
+                        <img src="images/symbols/symbol-koreshiya.png" alt="Символ Корешии">
+                    </div>
+                </td>
+                <td class="god-power">Богиня флоры и цветения</td>
+                <td class="god-race">Эльфы</td>
+            </tr>
+            
+            <!-- 6. Вахилия -->
+            <tr class="god-row" data-god="vahiliya">
+                <td class="god-school school-chaos">💥</td>
+                <td class="god-name">Вахилия</td>
+                <td class="god-symbol">
+                    <div class="symbol-wrapper symbol-vahiliya">
+                        <img src="images/symbols/symbol-vahiliya.png" alt="Символ Вахилии">
+                    </div>
+                </td>
+                <td class="god-power">Богиня воды и шторма</td>
+                <td class="god-race">Сайрины</td>
+            </tr>
+            
+            <!-- 7. Борнил -->
+            <tr class="god-row" data-god="bornil">
+                <td class="god-school school-order">⚖️</td>
+                <td class="god-name">Борнил</td>
+                <td class="god-symbol">
+                    <div class="symbol-wrapper symbol-bornil">
+                        <img src="images/symbols/symbol-bornil.png" alt="Символ Борнила">
+                    </div>
+                </td>
+                <td class="god-power">Бог воздуха и бури</td>
+                <td class="god-race">Человеки</td>
+            </tr>
+            
+            <!-- 8. Сэйджо — низший -->
+            <tr class="god-row" data-god="seijo">
+                <td class="god-school school-chaos">💥</td>
+                <td class="god-name">Сэйджо</td>
+                <td class="god-symbol">
+                    <div class="symbol-wrapper symbol-seijo">
+                        <img src="images/symbols/symbol-seijo.png" alt="Символ Сэйджо">
+                    </div>
+                </td>
+                <td class="god-power">Богиня огня и энергии</td>
+                <td class="god-race">Джинны</td>
+            </tr>
+        </tbody>
+    </table>
+    
+    <!-- Легенда под таблицей -->
+    <div class="gods-table-legend">
+        <span class="legend-title">Божественная философия:</span>
+        <span class="legend-item legend-order">⚖️ Порядок</span>
+        <span class="legend-item legend-chaos">💥 Хаос</span>
+        <span class="legend-item legend-neutral">🌀 Нейтралитет</span>
+    </div>
+</div>
+</div>
+          
+             
+            <div class="tab-content" id="religiousness">
+                <h2>Об Уровне Религиозности</h2>
+               <p>Теологи и священнослужители наблюдают за силой религиозности в обществе и контролируют её на среднем уровне. Несмотря на то, что большое количество религиозных праздников и молитв “радуют” богов и, как следствие, приводят к благословениям, в то же время это приводит к повышению так называемого Показателя Привычного Уровня Религиозности. При высоких значениях ППУР боги начинают воспринимать любое снижение религиозности как еретичество и безбожие и наказывают общество проклятиями.</p>
+<div class="section-divider">◈ ◇ ◈</div>
+               <p>Так в культах и религиозных сообществах люды, посвящающие практически все своё время молитвам, поначалу получают благословения с высокой частотой, однако со временем ППУР растёт, благословения появляются реже, в то время как одна пропущенная молитва может стать причиной проклятья.</p>
+               <p>Напротив, атеисты вынуждены жить с проклятиями, которые благодаря низкому ППУР не являются калечащими и смертельными. В таком случае единичного признания существования бога может хватить для получения благословения.</p>
+               <p>На уровень веры влияют отнюдь не только молитвы и религиозные обряды, но и обычные ежедневные действия людов. Установить, какие действия влияют на благосклонность богов, не представляется возможным. Из-за этого причина получения благословения или проклятья может так и остаться загадкой, пока действие божественной магии не завершится.</p>
+<div class="section-divider">◈ ◇ ◈</div>
+               <p>Проклятия и благословения, наложенные несколькими богами в одно и то же время, могут как конфликтовать и перебивать друг друга, так и сочетаться, превращаясь в совершенно новую форму.</p>
+               <p>Волшебный камень жемчуг, являясь символом веры, усиливает религиозность люда в глазах бога. Считается, что молитвы страждущих слышатся богам лучше, если были произнесены с зачарованием жемчуга.</p>
+                            </div>
+            
+            <div class="tab-content" id="pantheon">
+                <h2>О пантеоне Восьмерых</h2>
+                <p>На сегодняшний день Античные ученые не располагают данными о морфофизиологических особенностях богов, однако большинство теологов склоняются к теории психологического людоподобия. Благодаря теологам и ласпорцам известно, что среди богов существует вертикальная и горизонтальная иерархия. Каждый бог имеет собственное мнение относительно других богов, что может быть использовано кубянами в молитвах.</p>
+                <p>Лидером богов на данный момент является Морвин, продвигающий первичность идеи Порядка. Именно Морвин восседает на троне Жемчужного града и выбирает путь, по которому движется мир. Антилидером является Сэмми и идея Хаоса. До сих пор не было замечено стремления Сэмми к полному главенству над богами, что дает людству надежду на относительно спокойное будущее.</p>
+<div class="section-divider">◈ ◇ ◈</div>
+                <p>Подавляющее большинство религиозных сообществ и организаций придерживаются одной их двух школ.  Школа Порядка    проповедует закономерность и последовательность, логику и законы, согласно которым существует Вселенная. Школа Хаоса проповедует спонтанность и случайность, эмоциональность и движение, благодаря которым мир выходит из стагнации и меняется. Школы, как и боги, существуют не в противостоянии, но в единении двух великих идей.</p>
+                <p>Далее рассмотрим отдельно каждого бога и его предполагаемые особенности. </p>
+                        </div>
+            
+            <div class="tab-content" id="morvin">
+                <h2>Морвин</h2>
+                
+
+            </div>
+            
+            <div class="tab-content" id="semmy">
+                <h2>Сэмми</h2>
+               
+            
+            </div>
+            
+            <div class="tab-content" id="bornil">
+                <h2>Борнил</h2>
+                         
+            </div>
+            
+            <div class="tab-content" id="vahiliya">
+                <h2>Вахилия</h2>
+                <p>Вахилия — богиня мудрости, знаний и магии. Её почитают учёные, маги и все, кто стремится постичь тайны мироздания.</p>
+                <p>Вахилия ценит любопытство и стремление к истине. Она не наказывает за ошибки, но награждает тех, кто учится на них. Невежество и отказ от познания — единственные грехи в её глазах.</p>
+                <p>Храмы Вахилии больше напоминают библиотеки и лаборатории. Её жрецы — учёные и философы, хранящие древние знания и обучающие новые поколения.</p>
+                <p>Символ Вахилии — раскрытая книга с сияющей звездой над ней. Её священные цвета — синий и серебряный, олицетворяющие ясность мысли и безграничность знания.</p>
+            </div>
+            
+            <div class="tab-content" id="koreshiya">
+                <h2>Корешия</h2>
+             
+            
+            </div>
+            
+            <div class="tab-content" id="hantaliy">
+                <h2>Ханталий</h2>
+            
+                
+            
+            </div>
+            
+            <div class="tab-content" id="almar">
+                <h2>Альмар</h2>
+            
+           
+            </div>
+            
+            <div class="tab-content" id="sejo">
+                <h2>Сейджо</h2>
+        
+                
+           
+            </div>
+            
+        </div>
+    </div>
+
+    <!-- ===== ФУТЕР ===== -->
+    <div id="footer-container"></div>
+
+<!-- ===== СКРИПТЫ ===== -->
+<script src="scripts/protection.js"></script>
+<script src="scripts/common.js"></script>
+<script src="scripts/article.js"></script>
+
+<script>
+    // ===== КОНФИГУРАЦИЯ СТАТЬИ =====
+    initArticle({
+        sectionTitle: 'МИР',
+        backLink: 'encyclopedia.html',
+        
+        tabs: [
+            { name: 'О ВСЕЛЕННОЙ', href: 'world-universe.html' },
+            { name: 'О КУБЕ', href: 'world-cube.html' },
+            { name: 'ОБ ИЗМЕРЕНИЯХ', href: 'world-dimensions.html' },
+            { name: 'О СМЕРТИ', href: 'world-death.html' },
+            { name: 'О БОГАХ', href: 'world-gods.html', active: true },
+            { name: 'О ДРАКОНАХ', href: 'world-dragons.html' },
+            { name: 'О МАГИИ', href: 'world-magic.html' }
+        ],
+        
+        bookmarks: [
+            { 
+                id: 'main', 
+                label: 'О Богах', 
+                isMain: true
+            },
+            {
+                id: 'religiousness',
+                label: 'Об Уровне\nРелигиозности'
+            },
+            { 
+                id: 'pantheon', 
+                label: 'О пантеоне\nВосьмерых',
+                children: [
+                    { id: 'morvin', label: 'Морвин' },
+                    { id: 'semmy', label: 'Сэмми' },
+                    { id: 'bornil', label: 'Борнил' },
+                    { id: 'vahiliya', label: 'Вахилия' },
+                    { id: 'koreshiya', label: 'Корешия' },
+                    { id: 'hantaliy', label: 'Ханталий' },
+                    { id: 'almar', label: 'Альмар' },
+                    { id: 'sejo', label: 'Сейджо' }
+                ]
+            }
+        ],
+        
+        guideTitle: 'Боги',
+        onReady: initGodsEffects
+    });
+    
+    // ===== ЗАГРУЗКА МЕНЮ И ФУТЕРА =====
+    initPage({
+        header: 'includes/header-article.html'
+    });
+    
+    // ===== ЭФФЕКТЫ БОГОВ =====
+    function initGodsEffects() {
+        const effects = document.getElementById('effects');
+        if (!effects) return;
+        
+        const isMobile = window.matchMedia('(pointer: coarse)').matches;
+        
+        // ========================================
+        // МЯГКОЕ СВЕЧЕНИЕ СВЕРХУ
+        // ========================================
+        
+        const glow = document.createElement('div');
+        glow.className = 'divine-glow';
+        effects.appendChild(glow);
+        
+
+        // ========================================
+        // ЗОЛОТЫЕ ЧАСТИЦЫ (падают медленно)
+        // ========================================
+        
+        const particleCount = isMobile ? 15 : 25;
+        
+        for (let i = 0; i < particleCount; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'divine-particle';
+            
+            // Размер: 3-8px
+            const size = 3 + Math.random() * 5;
+            particle.style.setProperty('--size', size + 'px');
+            
+            // Стартовая позиция
+            particle.style.setProperty('--start-left', getEdgeBiasedX() + 'vw');
+            particle.style.setProperty('--start-top', -50 - Math.random() * 50);
+            
+            // Дистанция падения
+            particle.style.setProperty('--fall-distance', (100 + Math.random() * 80) + 'vh');
+            particle.style.setProperty('--drift-x', ((Math.random() - 0.5) * 60) + 'px');
+            
+            // Длительность: очень медленно
+            particle.style.setProperty('--duration', (15 + Math.random() * 20) + 's');
+            particle.style.setProperty('--delay', (Math.random() * 25) + 's');
+            
+            effects.appendChild(particle);
+        }
+        
+        // ========================================
+        // СВЕТЯЩИЕСЯ СФЕРЫ (медленно кружатся)
+        // ========================================
+        
+        const orbColors = [
+            { 
+                core: 'rgba(255, 215, 0, 0.8)', 
+                mid: 'rgba(255, 215, 0, 0.4)', 
+                glow: 'rgba(255, 215, 0, 0.6)',
+                inner: 'rgba(255, 255, 255, 0.3)'
+            },
+            { 
+                core: 'rgba(255, 255, 255, 0.9)', 
+                mid: 'rgba(255, 255, 255, 0.5)', 
+                glow: 'rgba(255, 255, 255, 0.7)',
+                inner: 'rgba(255, 215, 0, 0.4)'
+            },
+            { 
+                core: 'rgba(173, 216, 230, 0.8)', 
+                mid: 'rgba(173, 216, 230, 0.4)', 
+                glow: 'rgba(173, 216, 230, 0.6)',
+                inner: 'rgba(255, 255, 255, 0.3)'
+            }
+        ];
+        
+        const orbCount = isMobile ? 3 : 5;
+        
+        for (let i = 0; i < orbCount; i++) {
+            const orb = document.createElement('div');
+            orb.className = 'divine-orb';
+            
+            const colors = orbColors[Math.floor(Math.random() * orbColors.length)];
+            
+            // Размер: 40-100px
+            const size = 20 + Math.random() * 60;
+            orb.style.setProperty('--size', size + 'px');
+            
+            // Траектория движения (круговая или эллиптическая)
+            const centerX = 30 + Math.random() * 40;
+            const centerY = 20 + Math.random() * 40;
+            const radiusX = 15 + Math.random() * 25;
+            const radiusY = 10 + Math.random() * 20;
+            const angle1 = Math.random() * 360;
+            const angle2 = (angle1 + 180) % 360;
+            
+            const startX = centerX + radiusX * Math.cos(angle1 * Math.PI / 180);
+            const startY = centerY + radiusY * Math.sin(angle1 * Math.PI / 180);
+            const midX = centerX + radiusX * Math.cos((angle1 + 90) * Math.PI / 180);
+            const midY = centerY + radiusY * Math.sin((angle1 + 90) * Math.PI / 180);
+            const endX = centerX + radiusX * Math.cos(angle2 * Math.PI / 180);
+            const endY = centerY + radiusY * Math.sin(angle2 * Math.PI / 180);
+            
+            orb.style.setProperty('--start-x', startX + 'vw');
+            orb.style.setProperty('--start-y', startY + 'vh');
+            orb.style.setProperty('--mid-x', midX + 'vw');
+            orb.style.setProperty('--mid-y', midY + 'vh');
+            orb.style.setProperty('--end-x', endX + 'vw');
+            orb.style.setProperty('--end-y', endY + 'vh');
+            
+            // Применяем цвета
+            orb.style.setProperty('--orb-core', colors.core);
+            orb.style.setProperty('--orb-mid', colors.mid);
+            orb.style.setProperty('--orb-glow', colors.glow);
+            orb.style.setProperty('--orb-inner', colors.inner);
+            
+        // Длительность: ОЧЕНЬ медленное плавание (35-75 секунд)
+orb.style.setProperty('--duration', (35 + Math.random() * 40) + 's');
+            orb.style.setProperty('--delay', (Math.random() * 30) + 's');
+            orb.style.setProperty('--max-opacity', 0.4 + Math.random() * 0.3);
+            
+            effects.appendChild(orb);
+        }
+        
+        // ========================================
+        // ЗВЁЗДОЧКИ (мерцают)
+        // ========================================
+        
+        const sparkleCount = isMobile ? 8 : 15;
+        
+        for (let i = 0; i < sparkleCount; i++) {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'divine-sparkle';
+            
+            // Размер: 8-20px
+            const size = 8 + Math.random() * 12;
+            sparkle.style.setProperty('--size', size + 'px');
+            
+            // Позиция
+            sparkle.style.setProperty('--x', getEdgeBiasedX() + 'vw');
+            sparkle.style.setProperty('--y', Math.random() * 70 + 'vh');
+            
+            // Длительность мерцания
+            sparkle.style.setProperty('--duration', (2 + Math.random() * 4) + 's');
+            sparkle.style.setProperty('--delay', (Math.random() * 8) + 's');
+            
+            effects.appendChild(sparkle);
+        }
+    }
+</script>
+
+</body>
+</html>

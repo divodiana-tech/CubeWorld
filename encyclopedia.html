@@ -8,28 +8,13 @@
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Spectral:wght@400;500&family=Cinzel+Decorative:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     
+    <!-- ОБЩИЕ СТИЛИ -->
+    <link rel="stylesheet" href="styles/common.css">
+<link rel="stylesheet" href="styles/article.css">
+    
+    <!-- УНИКАЛЬНЫЕ СТИЛИ ЭНЦИКЛОПЕДИИ -->
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-body {
-    font-family: 'Spectral', Georgia, serif;
-    min-height: 100vh;
-    background: linear-gradient(135deg, #1a1a2e, #2d1b4e, #1a1a2e);
-    color: #eee;
-    line-height: 1.7;
-    -webkit-user-select: none;
-    -moz-user-select: none;
-    -ms-user-select: none;
-    user-select: none;
-    display: flex;
-    flex-direction: column;
-}
-        
-        /* ===== ФОНОВОЕ ИЗОБРАЖЕНИЕ НА ВСЮ СТРАНИЦУ ===== */
+        /* ===== ФОНОВОЕ ИЗОБРАЖЕНИЕ ===== */
         body::before {
             content: '';
             position: fixed;
@@ -46,249 +31,34 @@ body {
             opacity: 0.4;
         }
         
-        /* ===== ПЛАВАЮЩЕЕ МЕНЮ (СПРАВА) ===== */
-        .menu-toggle {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            width: 50px;
-            height: 50px;
-            background: linear-gradient(145deg, #2d1b4e, #4a2c7a);
-            border: 2px solid #6b4c9a;
-            border-radius: 10px;
-            cursor: pointer;
-            z-index: 1000;
+        /* ===== ОСНОВНОЙ КОНТЕНТ ===== */
+        main {
+            flex: 1;
             display: flex;
-            flex-direction: column;
             justify-content: center;
             align-items: center;
-            gap: 5px;
-            transition: all 0.3s ease;
-        }
-        
-        .menu-toggle:hover {
-            border-color: #b388ff;
-            box-shadow: 0 0 20px rgba(179, 136, 255, 0.4);
-        }
-        
-        .menu-toggle span {
-            width: 25px;
-            height: 3px;
-            background: #b388ff;
-            border-radius: 2px;
-            transition: all 0.3s ease;
-        }
-        
-        .side-menu {
-            position: fixed;
-            top: 0;
-            right: -320px;
-            width: 300px;
-            height: 100vh;
-            background: linear-gradient(180deg, #1a1a2e, #2d1b4e);
-            border-left: 2px solid #6b4c9a;
-            z-index: 1001;
-            transition: right 0.4s ease;
-            overflow-y: auto;
-        }
-        
-        .side-menu.active {
-            right: 0;
-        }
-        
-        .menu-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 20px;
-            border-bottom: 1px solid #6b4c9a;
-            font-family: 'Cinzel Decorative', serif;
-            font-size: 1.3em;
-            color: #b388ff;
-        }
-        
-        .menu-close {
-            background: none;
-            border: none;
-            color: #b388ff;
-            font-size: 1.5em;
-            cursor: pointer;
-            transition: color 0.3s ease;
-        }
-        
-        .menu-close:hover {
-            color: #ea80fc;
-        }
-        
-        .menu-search {
-            padding: 15px 20px;
             position: relative;
+            z-index: 1;
+            padding: 120px 0;
         }
         
-        .menu-search input {
-            width: 100%;
-            padding: 12px 15px;
-            background: rgba(107, 76, 154, 0.3);
-            border: 1px solid #6b4c9a;
-            border-radius: 8px;
-            color: #eee;
-            font-size: 1em;
-        }
-        
-        .menu-search input::placeholder {
-            color: #8a7aa8;
-        }
-        
-        .menu-search input:disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
-        }
-        
-        .menu-section {
-            padding: 10px 0;
-            border-bottom: 1px solid rgba(107, 76, 154, 0.5);
-        }
-        
-        .menu-item {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 15px 20px;
-            color: #e0c3ff;
-            text-decoration: none;
-            font-family: 'Spectral', serif;
-            font-size: 1.1em;
-            transition: all 0.3s ease;
-        }
-        
-        .menu-item:hover:not(.disabled) {
-            background: rgba(179, 136, 255, 0.2);
-            color: #fff;
-            padding-left: 25px;
-        }
-        
-        .menu-item.disabled {
-            opacity: 0.5;
-            cursor: not-allowed;
-        }
-        
-        .menu-item.active {
-            background: rgba(179, 136, 255, 0.3);
-            border-left: 3px solid #b388ff;
-        }
-        
-        .coming-soon {
-            font-size: 0.7em;
-            background: #6b4c9a;
-            padding: 3px 8px;
-            border-radius: 10px;
-            color: #c9b3ff;
-        }
-        
-        .menu-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.6);
-            z-index: 999;
-            opacity: 0;
-            visibility: hidden;
-            transition: all 0.4s ease;
-        }
-        
-        .menu-overlay.active {
-            opacity: 1;
-            visibility: visible;
-        }
-        
-        /* ===== ШАПКА ===== */
-        header {
-            background: linear-gradient(135deg, #2d1b4e, #4a2c7a, #2d1b4e);
-            padding: 20px 20px 40px;
-            text-align: center;
-            box-shadow: 0 5px 30px rgba(179, 136, 255, 0.3);
-            position: relative;
-            z-index: 2;
-        }
-        
-        .site-title {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 1.8em;
-            font-weight: 700;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            background: linear-gradient(90deg, #b388ff, #ea80fc, #ffffff, #ea80fc, #b388ff);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            margin-bottom: 15px;
-        }
-        
-        .page-title-bar {
-            background: linear-gradient(135deg, #1a1a2e, #2d1b4e, #1a1a2e);
-            border-top: 3px solid #b388ff;
-            border-bottom: 3px solid #b388ff;
-            padding: 15px 20px;
-            margin: 0 -20px -40px;
-        }
-        
-        h1 {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 4em;
-            font-weight: 700;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            background: linear-gradient(90deg, #b388ff, #ea80fc, #ffffff, #ea80fc, #b388ff);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        
-        .back-link {
+        /* ===== КНИЖНАЯ ЛЕНТА ===== */
+        .bookshelf {
             position: absolute;
-            left: 20px;
-            top: 20px;
-            color: #b388ff;
-            text-decoration: none;
-            font-size: 1.5em;
-            transition: color 0.3s ease;
-            z-index: 3;
+            left: 0;
+            right: 0;
+            height: 180px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: linear-gradient(180deg, #0a0a0a, #2a2a2a, #0a0a0a);
+            box-shadow: 
+                0 -10px 30px rgba(0, 0, 0, 0.5),
+                0 10px 30px rgba(0, 0, 0, 0.5);
+            border-top: 3px solid #463f1b;
+            border-bottom: 3px solid #463f1b;
+            z-index: 1;
+            overflow: visible;
         }
-        
-        .back-link:hover {
-            color: #ea80fc;
-        }
-        
-/* ===== ОСНОВНОЙ КОНТЕНТ ===== */
-main {
-    margin: 120px 0 0 0;
-    padding: 60px 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: calc(100vh - 300px);
-    position: relative;
-    z-index: 1;
-}
-        
-/* ===== КНИЖНАЯ ЛЕНТА ===== */
-.bookshelf {
-    position: absolute;
-    left: 0;
-    right: 0;
-    height: 150px; /* Базовая высота, JS её пересчитает */
-    top: 50%;
-    transform: translateY(-50%);
-    background: linear-gradient(180deg, #0a0a0a, #2a2a2a, #0a0a0a);
-    box-shadow: 
-        0 -10px 30px rgba(0, 0, 0, 0.5),
-        0 10px 30px rgba(0, 0, 0, 0.5);
-    border-top: 3px solid #463f1bfd;
-    border-bottom: 3px solid #463f1bfd;
-    z-index: 1;
-}
         
         /* Контейнеры для звёзд */
         .stars-top,
@@ -296,37 +66,37 @@ main {
             position: absolute;
             left: 0;
             right: 0;
-            height: 20px;
-            overflow: hidden;
+            height: 30px;
+            overflow: visible;
             display: flex;
             justify-content: space-around;
             align-items: center;
         }
-        
+
         .stars-top {
             top: 12px;
         }
-        
+
         .stars-bottom {
             bottom: 12px;
         }
         
-/* Отдельная звёздочка */
-.star {
-    color: #ffd700;
-    font-size: 1.8em; /* Увеличила для компьютера */
-    opacity: 0;
-    animation: twinkle var(--duration) ease-in-out infinite;
-    animation-delay: var(--delay);
-}
+        /* Отдельная звёздочка */
+        .star {
+            color: #ffd700;
+            font-size: 1.5em;
+            opacity: 0;
+            animation: twinkle var(--duration) ease-in-out infinite;
+            animation-delay: var(--delay);
+            line-height: 1;
+            display: inline-block;
+        }
 
-/* Некоторые звёзды не мигают */
-.star.no-twinkle {
-    animation: none;
-    opacity: 0.5;
-}
+        .star.no-twinkle {
+            animation: none;
+            opacity: 0.5;
+        }
         
-        /* Анимация мигания */
         @keyframes twinkle {
             0%, 100% {
                 opacity: 0;
@@ -358,7 +128,7 @@ main {
         }
         
         .book img {
-            width: 360px;
+            width: 280px;
             height: auto;
             filter: 
                 drop-shadow(0 5px 10px rgba(0, 0, 0, 0.5))
@@ -367,7 +137,6 @@ main {
             transition: filter 0.4s ease;
         }
         
-        /* Фиолетовое свечение — Мир */
         .book-world:hover img {
             filter: 
                 drop-shadow(5px 10px 20px rgba(0, 0, 0, 0.6))
@@ -375,7 +144,6 @@ main {
                 drop-shadow(0 0 60px rgba(138, 43, 226, 0.5));
         }
         
-        /* Голубое свечение — Расы */
         .book-races:hover img {
             filter: 
                 drop-shadow(5px 10px 20px rgba(0, 0, 0, 0.6))
@@ -383,7 +151,6 @@ main {
                 drop-shadow(0 0 60px rgba(0, 150, 255, 0.5));
         }
         
-        /* Красное свечение — Грани */
         .book-geo:hover img {
             filter: 
                 drop-shadow(5px 10px 20px rgba(0, 0, 0, 0.6))
@@ -391,298 +158,105 @@ main {
                 drop-shadow(0 0 60px rgba(200, 50, 50, 0.5));
         }
         
-/* ===== ФУТЕР ===== */
-footer {
-    background: linear-gradient(135deg, #1a1a2e, #2d1b4e);
-    border-top: 2px solid #6b4c9a;
-    padding: 40px 20px;
-    text-align: center;
-    margin-top: auto;
-    position: relative;
-    z-index: 2;
-}
-        
-        .social-links {
-            margin-bottom: 20px;
+        /* ===== АДАПТИВНОСТЬ ===== */
+        @media (max-width: 1200px) {
+            .book img {
+                width: 240px;
+            }
+            
+            .books-container {
+                gap: 40px;
+            }
         }
-        
-        .social-links a {
-            color: #b388ff;
-            text-decoration: none;
-            font-size: 2em;
-            margin: 0 20px;
-            transition: color 0.3s ease, transform 0.3s ease;
-            display: inline-block;
+
+        @media (max-width: 900px) {
+            .book img {
+                width: 200px;
+            }
+            
+            .books-container {
+                gap: 30px;
+            }
+            
+            .bookshelf {
+                height: 160px;
+            }
         }
-        
-        .social-links a:hover {
-            color: #ea80fc;
-            transform: scale(1.3);
+
+        @media (max-width: 1024px) and (orientation: portrait) {
+            main {
+                padding: 30px 0;
+            }
+            
+            .books-container {
+                flex-direction: column;
+                gap: 50px;
+            }
+            
+            .book img {
+                width: 220px;
+            }
+            
+            .bookshelf {
+                position: absolute;
+                width: 120px;
+                height: 100%;
+                top: 0;
+                bottom: 0;
+                left: 50%;
+                transform: translateX(-50%);
+                border-top: none;
+                border-bottom: none;
+                border-left: 3px solid #463f1b;
+                border-right: 3px solid #463f1b;
+            }
+            
+            .stars-top,
+            .stars-bottom {
+                width: 30px;
+                height: 100%;
+                flex-direction: column;
+                top: 0;
+                bottom: 0;
+            }
+            
+            .stars-top {
+                left: 15px;
+            }
+            
+            .stars-bottom {
+                right: 15px;
+                left: auto;
+            }
         }
-        
-        .copyright {
-            color: #7a6a9a;
-            font-size: 0.9em;
-            font-family: 'Cormorant Garamond', serif;
-            letter-spacing: 0.1em;
+
+        @media (max-width: 1024px) and (orientation: landscape) {
+            main {
+                padding: 20px 0;
+            }
+            
+            .bookshelf {
+                height: 140px;
+            }
+            
+            .books-container {
+                gap: 30px;
+            }
+            
+            .book img {
+                width: 180px;
+            }
         }
-        
-/* ===== АДАПТИВНОСТЬ ===== */
-
-/* Планшеты */
-@media (max-width: 1200px) {
-    .book img {
-        width: 280px;
-    }
-    
-    .books-container {
-        gap: 40px;
-    }
-}
-
-/* Маленькие планшеты */
-@media (max-width: 900px) {
-    .book img {
-        width: 200px;
-    }
-    
-    .books-container {
-        gap: 25px;
-    }
-    
-    h1 {
-        font-size: 3em;
-    }
-    
-    .site-title {
-        font-size: 1.4em;
-    }
-}
-
-/* ===== МОБИЛЬНЫЕ И ПЛАНШЕТЫ: ВЕРТИКАЛЬНАЯ ОРИЕНТАЦИЯ ===== */
-@media (max-width: 1024px) and (orientation: portrait) {
-    main {
-        min-height: 100vh;
-        padding: 40px 0;
-        margin: 0;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-    }
-    
-    .books-container {
-        flex-direction: column;
-        gap: 40px;
-        position: relative;
-        z-index: 2;
-    }
-    
-    .book img {
-        width: 200px;
-    }
-    
-    /* Вертикальная лента */
-    .bookshelf {
-        position: absolute;
-        width: 100px;
-        height: 100%;
-        top: 0;
-        bottom: 0;
-        left: 50%;
-        right: auto;
-        transform: translateX(-50%);
-        border-top: none;
-        border-bottom: none;
-        border-left: 3px solid #4a2c7a;
-        border-right: 3px solid #4a2c7a;
-    }
-    
-    /* Звёздочки по вертикали */
-    .stars-top,
-    .stars-bottom {
-        width: 20px;
-        height: 100%;
-        flex-direction: column;
-        left: auto;
-        right: auto;
-        top: 0;
-        bottom: 0;
-    }
-    
-    .stars-top {
-        left: 10px;
-    }
-    
-    .stars-bottom {
-        right: 10px;
-        left: auto;
-    }
-    
-    .star {
-        font-size: 1.3em;
-    }
-    
-    h1 {
-        font-size: 2.5em;
-    }
-    
-    .site-title {
-        font-size: 1.2em;
-    }
-    
-    .back-link {
-        font-size: 1.2em;
-        left: 15px;
-    }
-    
-    .menu-toggle {
-        top: 15px;
-        right: 15px;
-        width: 45px;
-        height: 45px;
-    }
-    
-    footer {
-        margin-top: 0;
-    }
-}
-
-/* ===== МОБИЛЬНЫЕ И ПЛАНШЕТЫ: ГОРИЗОНТАЛЬНАЯ ОРИЕНТАЦИЯ ===== */
-@media (max-width: 1024px) and (orientation: landscape) {
-    main {
-        min-height: calc(100vh - 200px);
-        padding: 30px 0;
-        margin: 80px 0 0 0;
-    }
-    
-    /* Горизонтальная лента (как на ПК) */
-    .bookshelf {
-        position: absolute;
-        left: 0;
-        right: 0;
-        width: 100%;
-        height: 150px;
-        top: 50%;
-        transform: translateY(-50%);
-        border-top: 3px solid #463f1bfd;
-        border-bottom: 3px solid #463f1bfd;
-        border-left: none;
-        border-right: none;
-    }
-    
-    .books-container {
-        flex-direction: row;
-        gap: 30px;
-    }
-    
-    .book img {
-        width: 180px;
-    }
-    
-    /* Звёздочки горизонтально */
-    .stars-top,
-    .stars-bottom {
-        width: auto;
-        height: 20px;
-        flex-direction: row;
-        left: 0;
-        right: 0;
-        top: auto;
-        bottom: auto;
-    }
-    
-    .stars-top {
-        top: 12px;
-    }
-    
-    .stars-bottom {
-        bottom: 12px;
-    }
-    
-    .star {
-        font-size: 1.5em;
-    }
-    
-    h1 {
-        font-size: 2em;
-    }
-    
-    .site-title {
-        font-size: 1em;
-    }
-    
-    header {
-        padding: 15px 20px 30px;
-    }
-    
-    .page-title-bar {
-        padding: 10px 20px;
-        margin: 0 -20px -30px;
-    }
-    
-    footer {
-        padding: 20px;
-    }
-    
-    .social-links a {
-        font-size: 1.5em;
-        margin: 0 15px;
-    }
-}
-
     </style>
 </head>
 <body>
-    <!-- Кнопка открытия меню (СПРАВА) -->
-    <div class="menu-toggle" id="menuToggle">
-        <span></span>
-        <span></span>
-        <span></span>
-    </div>
-
-    <!-- Плавающее меню (СПРАВА) -->
-    <nav class="side-menu" id="sideMenu">
-        <div class="menu-header">
-            <span>🌀 Портал</span>
-            <button class="menu-close" id="menuClose">✕</button>
-        </div>
-        
-        <div class="menu-search">
-            <input type="text" placeholder="🔍 Поиск..." disabled>
-            <span class="coming-soon">скоро</span>
-        </div>
-        
-        <div class="menu-section">
-            <a href="index.html" class="menu-item">🏠 Главная</a>
-            <a href="encyclopedia.html" class="menu-item active">📚 Лор</a>
-            <a href="nri.html" class="menu-item">🎲 НРИ</a>
-            <a href="books.html" class="menu-item">📖 Рукописи</a>
-            <a href="shop.html" class="menu-item">🏪 Лавка</a>
-        </div>
-        
-        <div class="menu-section">
-            <a href="#" class="menu-item disabled">🎲 Генераторы <span class="coming-soon">скоро</span></a>
-            <a href="#" class="menu-item disabled">🎨 Галерея <span class="coming-soon">скоро</span></a>
-            <a href="#" class="menu-item disabled">❓ Викторина <span class="coming-soon">скоро</span></a>
-        </div>
-        
-        <div class="menu-section">
-            <a href="#" class="menu-item disabled">👤 Войти <span class="coming-soon">скоро</span></a>
-        </div>
-    </nav>
-
-    <!-- Затемнение фона -->
+    
+    <!-- Загружаемое меню -->
+    <div id="menu-container"></div>
     <div class="menu-overlay" id="menuOverlay"></div>
 
-    <header>
-        <a href="index.html" class="back-link">
-            <i class="fa-solid fa-arrow-left"></i>
-        </a>
-        <p class="site-title">Куб: Великий Тролль</p>
-        <div class="page-title-bar">
-            <h1>ЛОР</h1>
-        </div>
-    </header>
+    <!-- Загружаемая шапка -->
+    <div id="header-container"></div>
     
     <main>
         <div class="bookshelf">
@@ -691,69 +265,46 @@ footer {
         </div>
         
         <div class="books-container">
-            <!-- Книга 1: Мир -->
             <a href="world-universe.html" class="book book-world">
                 <img src="images/book-world.png" alt="Мир">
             </a>
             
-            <!-- Книга 2: Расы -->
             <a href="races.html" class="book book-races">
                 <img src="images/book-races.png" alt="Расы">
             </a>
             
-            <!-- Книга 3: Грани -->
             <a href="geo.html" class="book book-geo">
                 <img src="images/book-geo.png" alt="Грани">
             </a>
         </div>
     </main>
     
-    <footer>
-        <div class="social-links">
-            <a href="https://vk.com/твой_ник" target="_blank" title="ВКонтакте">
-                <i class="fa-brands fa-vk"></i>
-            </a>
-            <a href="https://t.me/твой_ник" target="_blank" title="Telegram">
-                <i class="fa-brands fa-telegram"></i>
-            </a>
-            <a href="https://instagram.com/твой_ник" target="_blank" title="Instagram">
-                <i class="fa-brands fa-instagram"></i>
-            </a>
-            <a href="https://youtube.com/@твой_канал" target="_blank" title="YouTube">
-                <i class="fa-brands fa-youtube"></i>
-            </a>
-        </div>
-        <p class="copyright">© 2025 Великий Тролль КУБ. Все права защищены.</p>
-    </footer>
+    <!-- Загружаемый футер -->
+    <div id="footer-container"></div>
     
+    <!-- ОБЩИЕ СКРИПТЫ -->
+    <script src="scripts/protection.js"></script>
+    <script src="scripts/common.js"></script>
+    
+    <!-- ЭФФЕКТЫ СТРАНИЦЫ ЭНЦИКЛОПЕДИИ -->
     <script>
-        // Запрет копирования
-        document.addEventListener('copy', e => e.preventDefault());
-        document.addEventListener('contextmenu', e => e.preventDefault());
-        document.addEventListener('selectstart', e => e.preventDefault());
-        
-        // Плавающее меню
-        const menuToggle = document.getElementById('menuToggle');
-        const sideMenu = document.getElementById('sideMenu');
-        const menuClose = document.getElementById('menuClose');
-        const menuOverlay = document.getElementById('menuOverlay');
-
-        menuToggle.addEventListener('click', () => {
-            sideMenu.classList.add('active');
-            menuOverlay.classList.add('active');
-        });
-
-        menuClose.addEventListener('click', () => {
-            sideMenu.classList.remove('active');
-            menuOverlay.classList.remove('active');
-        });
-
-        menuOverlay.addEventListener('click', () => {
-            sideMenu.classList.remove('active');
-            menuOverlay.classList.remove('active');
+        initPage({
+            header: 'includes/header-encyclopedia.html',
+            onReady: function() {
+                initStars();
+            }
         });
         
-        // Создаём мигающие звёзды
+        function initStars() {
+            const starsTop = document.getElementById('starsTop');
+            const starsBottom = document.getElementById('starsBottom');
+            
+            if (starsTop && starsBottom) {
+                createStars(starsTop, 50);
+                createStars(starsBottom, 50);
+            }
+        }
+        
         function createStars(container, count) {
             for (let i = 0; i < count; i++) {
                 const star = document.createElement('span');
@@ -763,23 +314,12 @@ footer {
                 if (Math.random() < 0.2) {
                     star.classList.add('no-twinkle');
                 } else {
-                    const delay = Math.random() * 5;
-                    star.style.setProperty('--delay', delay + 's');
-                    
-                    const duration = 2 + Math.random() * 2;
-                    star.style.setProperty('--duration', duration + 's');
+                    star.style.setProperty('--delay', (Math.random() * 5) + 's');
+                    star.style.setProperty('--duration', (2 + Math.random() * 2) + 's');
                 }
                 
                 container.appendChild(star);
             }
-        }
-        
-        const starsTop = document.getElementById('starsTop');
-        const starsBottom = document.getElementById('starsBottom');
-        
-        if (starsTop && starsBottom) {
-            createStars(starsTop, 50);
-            createStars(starsBottom, 50);
         }
     </script>
 </body>

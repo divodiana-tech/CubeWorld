@@ -5,58 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Мир³ — О Магии</title>
     
+    <!-- Шрифты и иконки -->
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Spectral:wght@400;500&family=Cinzel+Decorative:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     
+    <!-- Общие стили -->
+    <link rel="stylesheet" href="styles/common.css">
+    <link rel="stylesheet" href="styles/article.css">
+    
+    <!-- Уникальные эффекты для страницы магии -->
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body {
-            font-family: 'Spectral', Georgia, serif;
-            min-height: 100vh;
-            background: linear-gradient(135deg, #0a0a15, #1a1a2e, #0a0a15);
-            color: #eee;
-            line-height: 1.7;
-            display: flex;
-            flex-direction: column;
-            -webkit-user-select: none;
-            -moz-user-select: none;
-            user-select: none;
-            overflow-x: hidden;
-        }
-        
-        /* Фоновое изображение */
+        /* Фон страницы */
         body::before {
-            content: '';
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
             background-image: url('images/world-bg.png');
-            background-size: cover;
-            background-position: center;
-            pointer-events: none;
-            z-index: 0;
-            opacity: 0.3;
         }
         
-        /* ===== МАГИЧЕСКИЕ СИМВОЛЫ ===== */
-        .magic-container {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 1;
-            overflow: hidden;
-        }
-        
+        /* ===== МАГИЧЕСКИЕ РУНЫ ===== */
         .rune {
             position: absolute;
             font-size: 2.5em;
@@ -92,15 +56,11 @@
         }
         
         @keyframes runeFloat {
-            0%, 100% {
-                translate: 0 0;
-            }
-            50% {
-                translate: var(--drift-x) var(--drift-y);
-            }
+            0%, 100% { translate: 0 0; }
+            50% { translate: var(--drift-x) var(--drift-y); }
         }
         
-        /* Магические искры */
+        /* ===== ИСКРЫ ===== */
         .spark {
             position: fixed;
             width: 4px;
@@ -131,902 +91,30 @@
                 transform: translate(var(--spark-x), var(--spark-y)) scale(0);
             }
         }
-        
-        /* ===== ШАПКА ===== */
-        header {
-            background: linear-gradient(135deg, #2d1b4e, #4a2c7a, #2d1b4e);
-            padding: 20px 20px 40px;
-            text-align: center;
-            box-shadow: 0 5px 30px rgba(179, 136, 255, 0.3);
-            position: relative;
-            z-index: 10;
-        }
-        
-        .site-title {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 1.8em;
-            font-weight: 700;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            background: linear-gradient(90deg, #b388ff, #ea80fc, #ffffff, #ea80fc, #b388ff);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            margin-bottom: 15px;
-        }
-        
-        .page-title-bar {
-            background: linear-gradient(135deg, #1a1a2e, #2d1b4e, #1a1a2e);
-            border-top: 3px solid #b388ff;
-            border-bottom: 3px solid #b388ff;
-            padding: 15px 20px;
-            margin: 0 -20px -40px;
-        }
-        
-        h1 {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 3.5em;
-            font-weight: 700;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            background: linear-gradient(90deg, #b388ff, #ea80fc, #ffffff, #ea80fc, #b388ff);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        
-        .back-link {
-            position: absolute;
-            left: 20px;
-            top: 20px;
-            color: #b388ff;
-            text-decoration: none;
-            font-size: 1.5em;
-            transition: color 0.3s ease;
-            z-index: 3;
-        }
-        
-        .back-link:hover {
-            color: #ea80fc;
-        }
-        
-        /* ===== ПЛАВАЮЩЕЕ МЕНЮ ===== */
-        .menu-toggle {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            width: 50px;
-            height: 50px;
-            background: linear-gradient(145deg, #2d1b4e, #4a2c7a);
-            border: 2px solid #6b4c9a;
-            border-radius: 10px;
-            cursor: pointer;
-            z-index: 1000;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            gap: 5px;
-            transition: all 0.3s ease;
-        }
-        
-        .menu-toggle:hover {
-            border-color: #b388ff;
-            box-shadow: 0 0 20px rgba(179, 136, 255, 0.4);
-        }
-        
-        .menu-toggle span {
-            width: 25px;
-            height: 3px;
-            background: #b388ff;
-            border-radius: 2px;
-        }
-        
-        .side-menu {
-            position: fixed;
-            top: 0;
-            right: -320px;
-            width: 300px;
-            height: 100vh;
-            background: linear-gradient(180deg, #1a1a2e, #2d1b4e);
-            border-left: 2px solid #6b4c9a;
-            z-index: 1001;
-            transition: right 0.4s ease;
-            overflow-y: auto;
-        }
-        
-        .side-menu.active {
-            right: 0;
-        }
-        
-        .menu-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 20px;
-            border-bottom: 1px solid #6b4c9a;
-            font-family: 'Cinzel Decorative', serif;
-            font-size: 1.3em;
-            color: #b388ff;
-        }
-        
-        .menu-close {
-            background: none;
-            border: none;
-            color: #b388ff;
-            font-size: 1.5em;
-            cursor: pointer;
-        }
-        
-        .menu-section {
-            padding: 10px 0;
-            border-bottom: 1px solid rgba(107, 76, 154, 0.5);
-        }
-        
-        .menu-item {
-            display: flex;
-            align-items: center;
-            padding: 15px 20px;
-            color: #e0c3ff;
-            text-decoration: none;
-            font-family: 'Spectral', serif;
-            font-size: 1.1em;
-            transition: all 0.3s ease;
-        }
-        
-        .menu-item:hover {
-            background: rgba(179, 136, 255, 0.2);
-            padding-left: 25px;
-        }
-        
-        .menu-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.6);
-            z-index: 999;
-            opacity: 0;
-            visibility: hidden;
-            transition: all 0.4s ease;
-        }
-        
-        .menu-overlay.active {
-            opacity: 1;
-            visibility: visible;
-        }
-        
-        /* ===== ВЕРХНИЕ ВКЛАДКИ ===== */
-        .main-tabs {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 15px;
-            padding: 30px 20px;
-            background: transparent;
-            position: relative;
-            z-index: 5;
-        }
-        
-        .main-tab {
-            padding: 16px 28px;
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 1.15em;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: #8a7aa8;
-            background: linear-gradient(180deg, #2d1b4e, #1a1a2e);
-            border: 2px solid #6b4c9a;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            text-decoration: none;
-            display: inline-block;
-            position: relative;
-            overflow: hidden;
-        }
-        
-        /* Металлический блеск */
-        .main-tab::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 60%;
-            height: 100%;
-            background: linear-gradient(
-                90deg,
-                transparent,
-                rgba(255, 255, 255, 0.1),
-                rgba(255, 255, 255, 0.4),
-                rgba(255, 255, 255, 0.1),
-                transparent
-            );
-            transform: skewX(-25deg);
-            transition: none;
-        }
-        
-        .main-tab:hover::before {
-            left: 150%;
-            transition: left 0.6s ease;
-        }
-        
-        .main-tab:hover {
-            color: #b388ff;
-            border-color: #b388ff;
-            box-shadow: 0 0 20px rgba(179, 136, 255, 0.3);
-            transform: translateY(-2px);
-        }
-        
-        .main-tab.active {
-            color: #fff;
-            background: linear-gradient(180deg, #4a2c7a, #2d1b4e);
-            border-color: #b388ff;
-            box-shadow: 
-                0 0 25px rgba(179, 136, 255, 0.5),
-                inset 0 0 20px rgba(179, 136, 255, 0.1);
-        }
-        
-        /* ===== КОНТЕЙНЕР КОНТЕНТА ===== */
-        .content-container {
-            flex: 1;
-            display: flex;
-            justify-content: center;
-            padding: 20px 40px 60px;
-            position: relative;
-            z-index: 5;
-        }
-        
-        .content-wrapper {
-            position: relative;
-            width: 75%;
-            padding: 50px 60px;
-            padding-left: 50px;
-            background: linear-gradient(135deg, rgba(26, 26, 46, 0.95), rgba(45, 27, 78, 0.9));
-            border: 2px solid #6b4c9a;
-            border-radius: 15px;
-            box-shadow: 
-                0 0 40px rgba(179, 136, 255, 0.3),
-                0 0 80px rgba(138, 43, 226, 0.15),
-                inset 0 0 40px rgba(179, 136, 255, 0.05);
-            min-height: 680px;
-        }
-        
-        /* ===== УГЛОВЫЕ УЗОРЫ ===== */
-        .corner-decoration {
-            position: absolute;
-            width: 50px;
-            height: 50px;
-            opacity: 0.4;
-            pointer-events: none;
-        }
-        
-        .corner-decoration::before,
-        .corner-decoration::after {
-            content: '';
-            position: absolute;
-            background: #b388ff;
-        }
-        
-        .corner-decoration::before {
-            height: 2px;
-            width: 100%;
-        }
-        
-        .corner-decoration::after {
-            width: 2px;
-            height: 100%;
-        }
-        
-        .corner-top-left { top: 12px; left: 30px; }
-        .corner-top-left::before { top: 0; left: 0; }
-        .corner-top-left::after { top: 0; left: 0; }
-        
-        .corner-top-right { top: 12px; right: 12px; }
-        .corner-top-right::before { top: 0; right: 0; }
-        .corner-top-right::after { top: 0; right: 0; }
-        
-        .corner-bottom-left { bottom: 12px; left: 30px; }
-        .corner-bottom-left::before { bottom: 0; left: 0; }
-        .corner-bottom-left::after { bottom: 0; left: 0; }
-        
-        .corner-bottom-right { bottom: 12px; right: 12px; }
-        .corner-bottom-right::before { bottom: 0; right: 0; }
-        .corner-bottom-right::after { bottom: 0; right: 0; }
-        
-        /* ===== ВЕРТИКАЛЬНЫЕ ПОЛОСКИ-СТРАНИЦЫ ===== */
-        .page-lines {
-            position: absolute;
-            top: 0;
-            bottom: 0;
-            width: 19px;
-            display: flex;
-            flex-direction: row;
-            align-items: stretch;
-            gap: 2px;
-            overflow: hidden;
-            left: 0;
-            border-radius: 15px 0 0 15px;
-        }
-        
-        .page-line {
-            height: 100%;
-            flex-shrink: 0;
-        }
-        
-        .page-line:nth-child(1) { width: 3px; background: #7d6e8d; opacity: 0.7; }
-        .page-line:nth-child(2) { width: 3px; background: #7d6e8d; opacity: 0.5; }
-        .page-line:nth-child(3) { width: 3px; background: #6a5b7a; opacity: 0.6; }
-        .page-line:nth-child(4) { width: 3px; background: #a792bd; opacity: 0.4; }
-        .page-line:nth-child(5) { width: 3px; background: #b9a3d1; opacity: 0.5; }
-        .page-line:nth-child(6) { width: 4px; background: #c7aee2; opacity: 0.6; }
-        
-        /* ===== БОКОВЫЕ ЗАКЛАДКИ ===== */
-        .side-bookmarks {
-            position: absolute;
-            left: 0;
-            top: 50px;
-            transform: translateX(calc(-100% + 10px));
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-        
-        .bookmark {
-            display: block;
-            padding: 18px 24px;
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 1.15em;
-            font-weight: 600;
-            line-height: 1.3;
-            color: #8a7aa8;
-            background: linear-gradient(90deg, #2d1b4e, #3d2b5e);
-            border: 2px solid #6b4c9a;
-            border-right: 2px solid #4a2c6a;
-            border-radius: 15px 0 0 15px;
-            cursor: pointer;
-            white-space: pre-line;
-            text-align: center;
-            width: auto;
-            transition: all 0.3s ease;
-        }
-        
-        .bookmark:hover {
-            color: #b388ff;
-            background: linear-gradient(90deg, #3d2b5e, #4a3570);
-            border-color: #9a7acc;
-            box-shadow: 0 0 20px rgba(179, 136, 255, 0.3);
-            transform: scale(1.05);
-        }
-        
-        .bookmark.active {
-            color: #fff;
-            background: linear-gradient(90deg, #4a2c7a, #5a3c8a);
-            border-color: #b388ff;
-            border-right: 2px solid #b388ff;
-            box-shadow: 
-                0 0 25px rgba(179, 136, 255, 0.4),
-                -8px 0 20px rgba(179, 136, 255, 0.2);
-            transform: translateX(9px);
-        }
-        
-        .bookmark.main-bookmark {
-            padding: 20px 26px;
-            font-size: 1.25em;
-            margin-bottom: 10px;
-            background: linear-gradient(90deg, #3d2b5e, #4d3b6e);
-        }
-        
-        /* ===== КОНТЕНТ ===== */
-        .tab-content {
-            display: none;
-        }
-        
-        .tab-content.active {
-            display: block;
-            animation: fadeIn 0.4s ease;
-        }
-        
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(15px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        
-        .content-wrapper h2 {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 2.2em;
-            color: #b388ff;
-            margin-bottom: 25px;
-            padding-bottom: 15px;
-            border-bottom: 2px solid #6b4c9a;
-            text-shadow: 0 0 20px rgba(179, 136, 255, 0.3);
-        }
-        
-        .content-wrapper p {
-            margin-bottom: 12px;
-            color: #d0c0e8;
-            font-size: 1.1em;
-            text-align: justify;
-            text-indent: 2em;
-        }
-        
-        /* Буквица */
-        .content-wrapper p:first-of-type::first-letter {
-            font-size: 1.6em;
-            font-family: 'Cormorant Garamond', serif;
-            font-weight: 700;
-            color: #b388ff;
-            text-shadow: 0 0 10px rgba(179, 136, 255, 0.5);
-        }
-        
-        .content-wrapper ul {
-            margin: 20px 0;
-            padding-left: 20px;
-            list-style: none;
-        }
-        
-        .content-wrapper li {
-            margin-bottom: 15px;
-            color: #d0c0e8;
-            font-size: 1.1em;
-            padding-left: 25px;
-            position: relative;
-            text-indent: 0;
-        }
-        
-        .content-wrapper li::before {
-            content: '◈';
-            position: absolute;
-            left: 0;
-            color: #b388ff;
-            font-size: 0.8em;
-        }
-        
-        .content-wrapper li strong {
-            color: #ea80fc;
-            font-weight: 600;
-        }
-        
-        .section-divider {
-            text-align: center;
-            margin: 15px 0;
-            color: #6b4c9a;
-            font-size: 1.2em;
-            letter-spacing: 0.5em;
-        }
-        
-        /* ===== ФУТЕР ===== */
-        footer {
-            background: linear-gradient(135deg, #1a1a2e, #2d1b4e);
-            border-top: 2px solid #6b4c9a;
-            padding: 40px 20px;
-            text-align: center;
-            position: relative;
-            z-index: 10;
-            margin-top: auto;
-        }
-        
-        .social-links {
-            margin-bottom: 20px;
-        }
-        
-        .social-links a {
-            color: #b388ff;
-            text-decoration: none;
-            font-size: 2em;
-            margin: 0 20px;
-            transition: color 0.3s ease, transform 0.3s ease;
-            display: inline-block;
-        }
-        
-        .social-links a:hover {
-            color: #ea80fc;
-            transform: scale(1.3);
-        }
-        
-        .copyright {
-            color: #7a6a9a;
-            font-size: 0.9em;
-            font-family: 'Cormorant Garamond', serif;
-            letter-spacing: 0.1em;
-        }
-        
-        /* ===== АДАПТИВНОСТЬ ===== */
-
-        /* Планшет */
-        @media (pointer: coarse) and (min-width: 601px) {
-            .main-tabs {
-                gap: 10px;
-                padding: 20px 15px;
-            }
-            
-            .main-tab {
-                padding: 12px 18px;
-                font-size: 1em;
-            }
-            
-            .content-container {
-                padding: 20px 15px 50px;
-                min-height: auto;
-            }
-            
-            .content-wrapper {
-                width: 85%;
-                padding: 40px 35px;
-                border-radius: 12px;
-                max-height: none;
-                overflow-y: visible;
-                min-height: auto;
-            }
-            
-            .side-bookmarks {
-                display: none;
-            }
-            
-            .page-lines {
-                display: none;
-            }
-            
-            h1 {
-                font-size: 2.5em;
-            }
-            
-            .content-wrapper h2 {
-                font-size: 1.8em;
-                margin-bottom: 20px;
-                padding-bottom: 12px;
-            }
-            
-            .content-wrapper p {
-                font-size: 1.1em;
-                line-height: 1.85;
-                margin-bottom: 18px;
-                text-indent: 1.5em;
-            }
-            
-            .content-wrapper li {
-                font-size: 1.05em;
-                line-height: 1.75;
-                margin-bottom: 14px;
-            }
-            
-            .section-divider {
-                margin: 25px 0;
-            }
-        }
-
-        /* Телефон вертикально */
-        @media (pointer: coarse) and (max-width: 600px) and (orientation: portrait) {
-            header {
-                padding: 15px 15px 30px;
-            }
-            
-            .site-title {
-                font-size: 1.3em;
-            }
-            
-            h1 {
-                font-size: 2em;
-            }
-            
-            .page-title-bar {
-                padding: 10px 15px;
-                margin: 0 -15px -30px;
-            }
-            
-            .back-link {
-                font-size: 1.2em;
-                left: 15px;
-            }
-            
-            .main-tabs {
-                justify-content: flex-start;
-                flex-wrap: nowrap;
-                overflow-x: auto;
-                gap: 10px;
-                padding: 15px;
-                -webkit-overflow-scrolling: touch;
-                scrollbar-width: none;
-            }
-            
-            .main-tabs::-webkit-scrollbar {
-                display: none;
-            }
-            
-            .main-tab {
-                padding: 12px 20px;
-                font-size: 0.95em;
-                flex-shrink: 0;
-            }
-            
-            .content-container {
-                padding: 15px 10px 40px;
-                min-height: auto;
-            }
-            
-            .content-wrapper {
-                width: 95%;
-                padding: 30px 25px;
-                border-radius: 10px;
-                max-height: none;
-                overflow-y: visible;
-                min-height: auto;
-            }
-            
-            .side-bookmarks {
-                display: none;
-            }
-            
-            .page-lines {
-                display: none;
-            }
-            
-            .corner-decoration {
-                width: 30px;
-                height: 30px;
-            }
-            
-            .content-wrapper h2 {
-                font-size: 1.5em;
-                margin-bottom: 18px;
-                padding-bottom: 12px;
-            }
-            
-            .content-wrapper p {
-                font-size: 1.05em;
-                line-height: 1.8;
-                text-indent: 1.2em;
-                margin-bottom: 16px;
-            }
-            
-            .content-wrapper li {
-                font-size: 1em;
-                line-height: 1.7;
-                margin-bottom: 12px;
-            }
-            
-            .section-divider {
-                margin: 20px 0;
-                font-size: 1em;
-            }
-            
-            footer {
-                padding: 25px 15px;
-            }
-            
-            .social-links a {
-                font-size: 1.6em;
-                margin: 0 12px;
-            }
-            
-            .menu-toggle {
-                width: 45px;
-                height: 45px;
-                top: 12px;
-                right: 12px;
-            }
-        }
-
-        /* Телефон горизонтально */
-        @media (pointer: coarse) and (orientation: landscape) and (max-width: 900px) {
-            .content-wrapper {
-                width: 90%;
-                padding: 30px 35px;
-                padding-left: 70px;
-                min-height: auto;
-            }
-            
-            .main-tab {
-                padding: 10px 16px;
-                font-size: 0.95em;
-            }
-            
-            h1 {
-                font-size: 2.2em;
-            }
-        }
-/* Полоски и закладки видны на больших экранах */
-@media (min-width: 1024px) {
-    .page-lines {
-        display: flex !important;
-    }
-    
-    .side-bookmarks {
-        display: flex !important;
-    }
-}
-
-        /* ===== КНОПКА ПУТЕВОДИТЕЛЯ ===== */
-        .guide-toggle {
-            display: none;
-        }
-
-        @media (pointer: coarse) {
-            .guide-toggle {
-                display: flex;
-                position: fixed;
-                left: 0;
-                top: 50%;
-                transform: translateY(-50%);
-                width: 35px;
-                height: 80px;
-                background: linear-gradient(180deg, #4a2c7a, #2d1b4e);
-                border: 2px solid #6b4c9a;
-                border-left: none;
-                border-radius: 0 12px 12px 0;
-                cursor: pointer;
-                z-index: 98;
-                align-items: center;
-                justify-content: center;
-                color: #b388ff;
-                font-size: 1.2em;
-                transition: all 0.3s ease;
-                box-shadow: 3px 0 15px rgba(0, 0, 0, 0.3);
-            }
-            
-            .guide-toggle:hover {
-                width: 45px;
-                background: linear-gradient(180deg, #5a3c8a, #3d2b5e);
-                box-shadow: 5px 0 20px rgba(179, 136, 255, 0.3);
-            }
-            
-            .guide-toggle i {
-                transition: transform 0.3s ease;
-            }
-            
-            .guide-toggle.active i {
-                transform: rotate(180deg);
-            }
-        }
-
-        /* ===== ВЫЕЗЖАЮЩЕЕ МЕНЮ-ПУТЕВОДИТЕЛЬ ===== */
-        .guide-menu {
-            display: none;
-        }
-
-        @media (pointer: coarse) {
-            .guide-menu {
-                display: block;
-                position: fixed;
-                left: -280px;
-                top: 50%;
-                transform: translateY(-50%);
-                width: 260px;
-                background: linear-gradient(135deg, rgba(26, 26, 46, 0.98), rgba(45, 27, 78, 0.95));
-                border: 2px solid #6b4c9a;
-                border-left: none;
-                border-radius: 0 15px 15px 0;
-                padding: 25px 20px;
-                z-index: 100;
-                transition: left 0.4s ease;
-                box-shadow: 5px 0 30px rgba(0, 0, 0, 0.5);
-            }
-            
-            .guide-menu.active {
-                left: 0;
-            }
-            
-            .guide-menu h3 {
-                font-family: 'Cormorant Garamond', serif;
-                font-size: 1.3em;
-                color: #b388ff;
-                margin-bottom: 20px;
-                padding-bottom: 10px;
-                border-bottom: 1px solid #6b4c9a;
-                text-align: center;
-            }
-            
-            .guide-menu .guide-item {
-                display: block;
-                width: 100%;
-                padding: 12px 16px;
-                margin-bottom: 6px;
-                font-family: 'Cormorant Garamond', serif;
-                font-size: 1em;
-                color: #d0c0e8;
-                background: linear-gradient(90deg, #2d1b4e, #3d2b5e);
-                border: 1px solid #6b4c9a;
-                border-radius: 8px;
-                cursor: pointer;
-                text-align: left;
-                transition: all 0.3s ease;
-            }
-            
-            .guide-menu .guide-item:hover {
-                background: linear-gradient(90deg, #3d2b5e, #4d3b6e);
-                color: #fff;
-                border-color: #9a7acc;
-            }
-            
-            .guide-menu .guide-item.active {
-                background: linear-gradient(90deg, #4a2c7a, #5a3c8a);
-                color: #fff;
-                border-color: #b388ff;
-                box-shadow: 0 0 15px rgba(179, 136, 255, 0.3);
-            }
-        }
     </style>
 </head>
 <body>
 
-    <!-- Магические символы -->
-    <div class="magic-container" id="magic"></div>
+    <!-- ===== КОНТЕЙНЕР ЭФФЕКТОВ ===== -->
+    <div class="effects-container" id="effects"></div>
 
-    <!-- Кнопка меню -->
-    <div class="menu-toggle" id="menuToggle">
-        <span></span>
-        <span></span>
-        <span></span>
-    </div>
-
-    <!-- Боковое меню -->
-    <nav class="side-menu" id="sideMenu">
-        <div class="menu-header">
-            <span>🌀 Портал</span>
-            <button class="menu-close" id="menuClose">✕</button>
-        </div>
-        <div class="menu-section">
-            <a href="index.html" class="menu-item">🏠 Главная</a>
-            <a href="encyclopedia.html" class="menu-item">📚 Лор</a>
-            <a href="nri.html" class="menu-item">🎲 НРИ</a>
-            <a href="books.html" class="menu-item">📖 Рукописи</a>
-            <a href="shop.html" class="menu-item">🏪 Лавка</a>
-        </div>
-    </nav>
+    <!-- ===== ЗАГРУЖАЕМЫЕ КОМПОНЕНТЫ ===== -->
+    <div id="menu-container"></div>
     <div class="menu-overlay" id="menuOverlay"></div>
+    <div id="guide-container"></div>
+    <div id="header-container"></div>
+    <div id="tabs-container"></div>
 
-    <!-- Кнопка путеводителя -->
-    <button class="guide-toggle" id="guideToggle">
-        <i class="fa-solid fa-chevron-right"></i>
-    </button>
-
-    <!-- Выезжающее меню-путеводитель -->
-    <div class="guide-menu" id="guideMenu">
-        <h3>Узнай больше!</h3>
-        <button class="guide-item active" data-sub="main">О магии</button>
-        <button class="guide-item" data-sub="stone">О каменной магии</button>
-        <button class="guide-item" data-sub="nature">О природной магии</button>
-        <button class="guide-item" data-sub="cube">О магии Куба</button>
-        <button class="guide-item" data-sub="sorcery">О волшебстве</button>
-        <button class="guide-item" data-sub="divine">О божественной магии</button>
-        <button class="guide-item" data-sub="tools">О приспособлениях</button>
-    </div>
-
-    <!-- Шапка -->
-    <header>
-        <a href="encyclopedia.html" class="back-link">
-            <i class="fa-solid fa-arrow-left"></i>
-        </a>
-        <p class="site-title">Куб: Великий Тролль</p>
-        <div class="page-title-bar">
-            <h1>МИР</h1>
-        </div>
-    </header>
-    
-    <!-- Верхние вкладки -->
-    <nav class="main-tabs">
-        <a href="world-universe.html" class="main-tab">О ВСЕЛЕННОЙ</a>
-        <a href="world-cube.html" class="main-tab">О КУБЕ</a>
-        <a href="world-dimensions.html" class="main-tab">ОБ ИЗМЕРЕНИЯХ</a>
-        <a href="world-death.html" class="main-tab">О СМЕРТИ</a>
-        <a href="world-gods.html" class="main-tab">О БОГАХ</a>
-        <a href="world-dragons.html" class="main-tab">О ДРАКОНАХ</a>
-        <a href="world-magic.html" class="main-tab active">О МАГИИ</a>
-    </nav>
-    
-    <!-- Контент -->
+    <!-- ===== КОНТЕНТ ===== -->
     <div class="content-container">
         <div class="content-wrapper">
             
-            <!-- Угловые декорации -->
+            <!-- Декорации -->
             <div class="corner-decoration corner-top-left"></div>
             <div class="corner-decoration corner-top-right"></div>
             <div class="corner-decoration corner-bottom-left"></div>
             <div class="corner-decoration corner-bottom-right"></div>
             
-            <!-- Вертикальные полоски-страницы -->
             <div class="page-lines">
                 <div class="page-line"></div>
                 <div class="page-line"></div>
@@ -1036,22 +124,11 @@
                 <div class="page-line"></div>
             </div>
             
-            <!-- Боковые закладки -->
-            <div class="side-bookmarks">
-                <button class="bookmark main-bookmark active" data-sub="main">О магии</button>
-                <button class="bookmark" data-sub="stone">О каменной
-магии</button>
-                <button class="bookmark" data-sub="nature">О природной
-магии</button>
-                <button class="bookmark" data-sub="cube">О магии
-Куба</button>
-                <button class="bookmark" data-sub="sorcery">О волшебстве</button>
-                <button class="bookmark" data-sub="divine">О божественной
-магии</button>
-                <button class="bookmark" data-sub="tools">О приспособлениях</button>
-            </div>
+            <!-- Боковые закладки (генерируются JS) -->
+            <div id="bookmarks-container"></div>
             
-            <!-- Основной текст раздела -->
+            <!-- ===== КОНТЕНТ РАЗДЕЛОВ ===== -->
+            
             <div class="tab-content active" id="main">
                 <h2>О магии</h2>
                 <p>Магия пронизывает всё мироздание, являясь одной из фундаментальных сил Вселенной. Она течёт сквозь измерения, связывает миры и наделяет избранных существ способностью изменять реальность силой воли.</p>
@@ -1061,15 +138,317 @@
                 <p>Предел — магический барьер, окружающий великих троллей — не пропускает большинство видов магии. Это одна из величайших загадок мироздания, которую учёные пытаются разгадать на протяжении тысячелетий.</p>
             </div>
             
-            <!-- Подраздел: О каменной магии -->
             <div class="tab-content" id="stone">
                 <h2>О каменной магии</h2>
                 <p>Каменная магия — древнейшая форма магического искусства, уходящая корнями к самому Величайшему Троллю Каруору. Практикующие эту магию черпают силу из земли, камней и минералов.</p>
                 <div class="section-divider">✧ ✦ ✧</div>
                 <p>Мастера каменной магии способны формировать горные породы, создавать защитные барьеры из чистого кварца и даже пробуждать древних каменных стражей. Однако эта магия медленна и требует глубокой связи с землёй.</p>
+            <div class="gems-table-container">
+    <table class="gems-table">
+        <thead>
+            <tr>
+                <th>Камень</th>
+                <th>Вид</th>
+                <th>Внешность</th>
+                <th>Свойства</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr class="gem-row" data-gem="agate">
+                <td class="gem-name">Агат</td>
+                <td>
+                    <div class="gem-image-wrapper gem-agate">
+                        <img src="images/gemstones/agate.png" alt="Агат">
+                    </div>
+                </td>
+                <td class="gem-appearance">Бордово-красные полосы, светлый или тёмный</td>
+                <td class="gem-properties">Универсальное противоядие. Слабее лимфы вервольфов, не защищает от сильных магических ядов.</td>
+            </tr>
+            <tr class="gem-row" data-gem="azurite">
+                <td class="gem-name">Азурит</td>
+                <td>
+                    <div class="gem-image-wrapper gem-azurite">
+                        <img src="images/gemstones/azurite.png" alt="Азурит">
+                    </div>
+                </td>
+                <td class="gem-appearance">Тёмно-синий</td>
+                <td class="gem-properties">Анестетик, заглушает боль. Входит в состав больничных коек и припарок.</td>
+            </tr>
+            <tr class="gem-row" data-gem="aquamarine">
+                <td class="gem-name">Аквамарин</td>
+                <td>
+                    <div class="gem-image-wrapper gem-aquamarine">
+                        <img src="images/gemstones/aquamarine.png" alt="Аквамарин">
+                    </div>
+                </td>
+                <td class="gem-appearance">Голубой, лазурный</td>
+                <td class="gem-properties">Темнеет при приближении бури. Используется в метеорологии.</td>
+            </tr>
+            <tr class="gem-row" data-gem="alabaster">
+                <td class="gem-name">Алебастр</td>
+                <td>
+                    <div class="gem-image-wrapper gem-alabaster">
+                        <img src="images/gemstones/alabaster.png" alt="Алебастр">
+                    </div>
+                </td>
+                <td class="gem-appearance">Белый, похож на гипс</td>
+                <td class="gem-properties">«Земляной камень». Способствует плодородности земли и росту растений.</td>
+            </tr>
+            <tr class="gem-row" data-gem="diamond">
+                <td class="gem-name">Алмаз</td>
+                <td>
+                    <div class="gem-image-wrapper gem-diamond">
+                        <img src="images/gemstones/diamond.png" alt="Алмаз">
+                    </div>
+                </td>
+                <td class="gem-appearance">Прозрачный, многогранный</td>
+                <td class="gem-properties">Снотворное, седативное, успокаивающее. Помогает преодолеть стресс.</td>
+            </tr>
+            <tr class="gem-row" data-gem="amethyst">
+                <td class="gem-name">Аметист</td>
+                <td>
+                    <div class="gem-image-wrapper gem-amethyst">
+                        <img src="images/gemstones/amethyst.png" alt="Аметист">
+                    </div>
+                </td>
+                <td class="gem-appearance">Фиолетовый</td>
+                <td class="gem-properties">Снимает похмелье и укачивание. Противорвотное, помогает при отравлениях.</td>
+            </tr>
+            <tr class="gem-row" data-gem="apatite">
+                <td class="gem-name">Апатит</td>
+                <td>
+                    <div class="gem-image-wrapper gem-apatite">
+                        <img src="images/gemstones/apatite.png" alt="Апатит">
+                    </div>
+                </td>
+                <td class="gem-appearance">Голубой со светлыми прожилками</td>
+                <td class="gem-properties">Провоцирует видения и вещие сны. Компонент тумановеда.</td>
+            </tr>
+            <tr class="gem-row" data-gem="turquoise">
+                <td class="gem-name">Бирюза</td>
+                <td>
+                    <div class="gem-image-wrapper gem-turquoise">
+                        <img src="images/gemstones/turquoise.png" alt="Бирюза">
+                    </div>
+                </td>
+                <td class="gem-appearance">Ярко-голубой с чёрными прожилками</td>
+                <td class="gem-properties">Ускоряет лечение ран, провоцирует деление клеток.</td>
+            </tr>
+            <tr class="gem-row" data-gem="hematite">
+                <td class="gem-name">Гематит</td>
+                <td>
+                    <div class="gem-image-wrapper gem-hematite">
+                        <img src="images/gemstones/hematite.png" alt="Гематит">
+                    </div>
+                </td>
+                <td class="gem-appearance">Чёрный с красным или золотым отливом</td>
+                <td class="gem-properties">Кроветворное действие. Стимулирует образование крови.</td>
+            </tr>
+            <tr class="gem-row" data-gem="hyacinth">
+                <td class="gem-name">Гиацинт</td>
+                <td>
+                    <div class="gem-image-wrapper gem-hyacinth">
+                        <img src="images/gemstones/hyacinth.png" alt="Гиацинт">
+                    </div>
+                </td>
+                <td class="gem-appearance">Блестящий красно-коричневый</td>
+                <td class="gem-properties">Желтеет при чувстве вины носителя. Иногда используется как детектор лжи.</td>
+            </tr>
+            <tr class="gem-row" data-gem="garnet">
+                <td class="gem-name">Гранат</td>
+                <td>
+                    <div class="gem-image-wrapper gem-garnet">
+                        <img src="images/gemstones/garnet.png" alt="Гранат">
+                    </div>
+                </td>
+                <td class="gem-appearance">Вишнёвый</td>
+                <td class="gem-properties">Взгляд в межфлёрье, связь с призраками. Важный компонент воскрешения.</td>
+            </tr>
+            <tr class="gem-row" data-gem="pearl">
+                <td class="gem-name">Жемчуг</td>
+                <td>
+                    <div class="gem-image-wrapper gem-pearl">
+                        <img src="images/gemstones/pearl.png" alt="Жемчуг">
+                    </div>
+                </td>
+                <td class="gem-appearance">Круглый, серебристо-белый</td>
+                <td class="gem-properties">«Пот тролля». Позволяет эльфам слышать богов. Снимает проклятия.</td>
+            </tr>
+            <tr class="gem-row" data-gem="serpentine">
+                <td class="gem-name">Змеевик</td>
+                <td>
+                    <div class="gem-image-wrapper gem-serpentine">
+                        <img src="images/gemstones/serpentine.png" alt="Змеевик">
+                    </div>
+                </td>
+                <td class="gem-appearance">Тёмно-зелёный с чёрными прожилками</td>
+                <td class="gem-properties">Усиливает действие других камней. Аккумулятор магической энергии.</td>
+            </tr>
+            <tr class="gem-row" data-gem="emerald">
+                <td class="gem-name">Изумруд</td>
+                <td>
+                    <div class="gem-image-wrapper gem-emerald">
+                        <img src="images/gemstones/emerald.png" alt="Изумруд">
+                    </div>
+                </td>
+                <td class="gem-appearance">Ярко-зелёный</td>
+                <td class="gem-properties">Поглощает магию. Изумрудные клетки снимают проклятия. Компонент воскрешения.</td>
+            </tr>
+            <tr class="gem-row" data-gem="lazurite">
+                <td class="gem-name">Лазурит</td>
+                <td>
+                    <div class="gem-image-wrapper gem-lazurite">
+                        <img src="images/gemstones/lazurite.png" alt="Лазурит">
+                    </div>
+                </td>
+                <td class="gem-appearance">Ярко-синий с фиолетовым отливом</td>
+                <td class="gem-properties">Очищает разум, бодрит, тонизирует. Улучшает память и концентрацию. Редкий.</td>
+            </tr>
+            <tr class="gem-row" data-gem="malachite">
+                <td class="gem-name">Малахит</td>
+                <td>
+                    <div class="gem-image-wrapper gem-malachite">
+                        <img src="images/gemstones/malachite.png" alt="Малахит">
+                    </div>
+                </td>
+                <td class="gem-appearance">Ярко-зелёный с чёрными узорами</td>
+                <td class="gem-properties">Отвод глаз, незаметность. Усиливает шёпот демонов при длительном ношении.</td>
+            </tr>
+            <tr class="gem-row" data-gem="nephrite">
+                <td class="gem-name">Нефрит</td>
+                <td>
+                    <div class="gem-image-wrapper gem-nephrite">
+                        <img src="images/gemstones/nephrite.png" alt="Нефрит">
+                    </div>
+                </td>
+                <td class="gem-appearance">Мутный зелёный</td>
+                <td class="gem-properties">Замедляет старение. Очень редкий, запрещён к продаже на поверхность.</td>
+            </tr>
+            <tr class="gem-row" data-gem="obsidian">
+                <td class="gem-name">Обсидиан</td>
+                <td>
+                    <div class="gem-image-wrapper gem-obsidian">
+                        <img src="images/gemstones/obsidian.png" alt="Обсидиан">
+                    </div>
+                </td>
+                <td class="gem-appearance">Чёрный с серыми вкраплениями</td>
+                <td class="gem-properties">Защита от телепатии и вторжения в разум. Лечит психические заболевания.</td>
+            </tr>
+            <tr class="gem-row" data-gem="onyx">
+                <td class="gem-name">Оникс</td>
+                <td>
+                    <div class="gem-image-wrapper gem-onyx">
+                        <img src="images/gemstones/onyx.png" alt="Оникс">
+                    </div>
+                </td>
+                <td class="gem-appearance">Чёрный, гладкий</td>
+                <td class="gem-properties">НЕ ИСПОЛЬЗУЕТСЯ. Вызывает озверение, превращает люда в животное.</td>
+            </tr>
+            <tr class="gem-row" data-gem="rhodonite">
+                <td class="gem-name">Родонит</td>
+                <td>
+                    <div class="gem-image-wrapper gem-rhodonite">
+                        <img src="images/gemstones/rhodonite.png" alt="Родонит">
+                    </div>
+                </td>
+                <td class="gem-appearance">Розовых оттенков</td>
+                <td class="gem-properties">Лечит инфекции, улучшает иммунитет, сбивает температуру.</td>
+            </tr>
+            <tr class="gem-row" data-gem="ruby">
+                <td class="gem-name">Рубин</td>
+                <td>
+                    <div class="gem-image-wrapper gem-ruby">
+                        <img src="images/gemstones/ruby.png" alt="Рубин">
+                    </div>
+                </td>
+                <td class="gem-appearance">Ярко-красный</td>
+                <td class="gem-properties">«Огненный камень». Поддерживает пламя, излучает тепло. Для печей и фонарей.</td>
+            </tr>
+            <tr class="gem-row" data-gem="sapphire">
+                <td class="gem-name">Сапфир</td>
+                <td>
+                    <div class="gem-image-wrapper gem-sapphire">
+                        <img src="images/gemstones/sapphire.png" alt="Сапфир">
+                    </div>
+                </td>
+                <td class="gem-appearance">Яркий тёмно-синий</td>
+                <td class="gem-properties">Увеличивает физическую силу. Может увеличить вес объекта.</td>
+            </tr>
+            <tr class="gem-row" data-gem="carnelian">
+                <td class="gem-name">Сердолик</td>
+                <td>
+                    <div class="gem-image-wrapper gem-carnelian">
+                        <img src="images/gemstones/carnelian.png" alt="Сердолик">
+                    </div>
+                </td>
+                <td class="gem-appearance">Красно-оранжевый</td>
+                <td class="gem-properties">Слабое приворотное. Повышает потенцию, помогает при бесплодии. Дарят молодожёнам.</td>
+            </tr>
+            <tr class="gem-row" data-gem="tanzanite">
+                <td class="gem-name">Танзанит</td>
+                <td>
+                    <div class="gem-image-wrapper gem-tanzanite">
+                        <img src="images/gemstones/tanzanite.png" alt="Танзанит">
+                    </div>
+                </td>
+                <td class="gem-appearance">Тёмно-синий с голубым отливом</td>
+                <td class="gem-properties">«Воздушный камень». Охлаждает, создаёт воздушную подушку. С топазом — лёд.</td>
+            </tr>
+            <tr class="gem-row" data-gem="topaz">
+                <td class="gem-name">Топаз</td>
+                <td>
+                    <div class="gem-image-wrapper gem-topaz">
+                        <img src="images/gemstones/topaz.png" alt="Топаз">
+                    </div>
+                </td>
+                <td class="gem-appearance">Блестящий голубой</td>
+                <td class="gem-properties">«Водный камень». Очищает воду, усиливает зелья, циркулирует воду.</td>
+            </tr>
+            <tr class="gem-row" data-gem="tourmaline">
+                <td class="gem-name">Турмалин</td>
+                <td>
+                    <div class="gem-image-wrapper gem-tourmaline">
+                        <img src="images/gemstones/tourmaline.png" alt="Турмалин">
+                    </div>
+                </td>
+                <td class="gem-appearance">Чёрно-зелёный, розовый на изломе</td>
+                <td class="gem-properties">Молниеотвод, источник электричества. Магнитизм, используется в компасах.</td>
+            </tr>
+            <tr class="gem-row" data-gem="uvarovite">
+                <td class="gem-name">Уваровит</td>
+                <td>
+                    <div class="gem-image-wrapper gem-uvarovite">
+                        <img src="images/gemstones/uvarovite.png" alt="Уваровит">
+                    </div>
+                </td>
+                <td class="gem-appearance">Ярко-зелёный, как трава</td>
+                <td class="gem-properties">Лечит переломы, помогает телу восстанавливаться после травм.</td>
+            </tr>
+            <tr class="gem-row" data-gem="citrine">
+                <td class="gem-name">Цитрин</td>
+                <td>
+                    <div class="gem-image-wrapper gem-citrine">
+                        <img src="images/gemstones/citrine.png" alt="Цитрин">
+                    </div>
+                </td>
+                <td class="gem-appearance">Предположительно жёлтый</td>
+                <td class="gem-properties">Гипотетический. Антикаменные свойства, меняет эффекты камней. Не найден.</td>
+            </tr>
+            <tr class="gem-row" data-gem="euclase">
+                <td class="gem-name">Эвклаз</td>
+                <td>
+                    <div class="gem-image-wrapper gem-euclase">
+                        <img src="images/gemstones/euclase.png" alt="Эвклаз">
+                    </div>
+                </td>
+                <td class="gem-appearance">Светлый голубоватый</td>
+                <td class="gem-properties">Универсальный переводчик. Записывает и передаёт информацию между носителями.</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
             </div>
             
-            <!-- Подраздел: О природной магии -->
             <div class="tab-content" id="nature">
                 <h2>О природной магии</h2>
                 <p>Природная магия основана на связи с живым миром — растениями, животными и стихиями. Её практикуют друиды, шаманы и хранители рощ.</p>
@@ -1077,7 +456,6 @@
                 <p>В отличие от других школ, природная магия не подчиняет силы мироздания, а сотрудничает с ними. Практикующие просят, а не приказывают, и природа отвечает тем, кто относится к ней с уважением.</p>
             </div>
             
-            <!-- Подраздел: О магии Куба -->
             <div class="tab-content" id="cube">
                 <h2>О магии Куба</h2>
                 <p>Магия Куба — самая могущественная и опасная форма магического искусства. Она черпает силу непосредственно из граней Великого Куба и позволяет манипулировать самой тканью реальности.</p>
@@ -1085,7 +463,6 @@
                 <p>Лишь единицы способны овладеть этой магией, и ещё меньше тех, кто выжил после её применения. Говорят, что каждое использование магии Куба оставляет след на душе практикующего.</p>
             </div>
             
-            <!-- Подраздел: О волшебстве -->
             <div class="tab-content" id="sorcery">
                 <h2>О волшебстве</h2>
                 <p>Волшебство — народное название бытовой магии, доступной обычным жителям Куба. Это простые заклинания для повседневных нужд: зажечь огонь, очистить воду, отпугнуть вредителей.</p>
@@ -1093,7 +470,6 @@
                 <p>Хотя волшебство считается «низшей» формой магии среди академических магов, оно играет важнейшую роль в жизни простого народа. Деревенские ведуньи и знахари передают секреты волшебства из поколения в поколение.</p>
             </div>
             
-            <!-- Подраздел: О божественной магии -->
             <div class="tab-content" id="divine">
                 <h2>О божественной магии</h2>
                 <p>Божественная магия даруется богами своим верным служителям. В отличие от других форм магии, она не требует изучения — достаточно веры и благословения божества.</p>
@@ -1101,7 +477,6 @@
                 <p>Жрецы и паладины различных культов используют божественную магию для исцеления, защиты и — когда необходимо — для кары. Сила заклинаний напрямую зависит от крепости веры и благосклонности бога.</p>
             </div>
             
-            <!-- Подраздел: О приспособлениях -->
             <div class="tab-content" id="tools">
                 <h2>О приспособлениях</h2>
                 <p>Магические приспособления — это артефакты, жезлы, посохи и другие предметы, усиливающие или направляющие магическую энергию. Они могут быть как простыми фокусирующими инструментами, так и могущественными реликвиями.</p>
@@ -1111,154 +486,91 @@
             
         </div>
     </div>
+
+    <!-- ===== ФУТЕР ===== -->
+    <div id="footer-container"></div>
+
+<!-- ===== СКРИПТЫ ===== -->
+<script src="scripts/protection.js"></script>
+<script src="scripts/common.js"></script>
+<script src="scripts/article.js"></script>
+
+<script>
+    // ===== КОНФИГУРАЦИЯ СТАТЬИ =====
+    initArticle({
+        sectionTitle: 'МИР',
+        backLink: 'encyclopedia.html',
+        
+        tabs: [
+            { name: 'О ВСЕЛЕННОЙ', href: 'world-universe.html' },
+            { name: 'О КУБЕ', href: 'world-cube.html' },
+            { name: 'ОБ ИЗМЕРЕНИЯХ', href: 'world-dimensions.html' },
+            { name: 'О СМЕРТИ', href: 'world-death.html' },
+            { name: 'О БОГАХ', href: 'world-gods.html' },
+            { name: 'О ДРАКОНАХ', href: 'world-dragons.html' },
+            { name: 'О МАГИИ', href: 'world-magic.html', active: true }
+        ],
+        
+        bookmarks: [
+            { id: 'main', label: 'О магии', isMain: true },
+            { id: 'stone', label: 'О каменной\nмагии' },
+            { id: 'nature', label: 'О природной\nмагии' },
+            { id: 'cube', label: 'О магии\nКуба' },
+            { id: 'sorcery', label: 'О волшебстве' },
+            { id: 'divine', label: 'О божественной\nмагии' },
+            { id: 'tools', label: 'О приспособлениях' }
+        ],
+        
+        guideTitle: 'Узнай больше!',
+        onReady: initMagicEffects
+    });
     
-    <!-- Футер -->
-    <footer>
-        <div class="social-links">
-            <a href="#" title="ВКонтакте"><i class="fa-brands fa-vk"></i></a>
-            <a href="#" title="Telegram"><i class="fa-brands fa-telegram"></i></a>
-            <a href="#" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
-        </div>
-        <p class="copyright">© 2025 Великий Тролль КУБ. Все права защищены.</p>
-    </footer>
+    // ===== ЗАГРУЗКА МЕНЮ И ФУТЕРА =====
+    initPage({
+        header: 'includes/header-article.html'
+    });
     
-    <script>
-        // ===== БОКОВЫЕ ЗАКЛАДКИ =====
-        const bookmarks = document.querySelectorAll('.bookmark');
-        const allContent = document.querySelectorAll('.tab-content');
+    // ===== МАГИЧЕСКИЕ ЭФФЕКТЫ =====
+    function initMagicEffects() {
+        const effects = document.getElementById('effects');
+        if (!effects) return;
         
-        bookmarks.forEach(bookmark => {
-            bookmark.addEventListener('click', () => {
-                const targetId = bookmark.dataset.sub;
-                
-                bookmarks.forEach(b => b.classList.remove('active'));
-                bookmark.classList.add('active');
-                
-                allContent.forEach(c => c.classList.remove('active'));
-                document.getElementById(targetId).classList.add('active');
-            });
-        });
-        
-        // ===== МЕНЮ =====
-        const menuToggle = document.getElementById('menuToggle');
-        const sideMenu = document.getElementById('sideMenu');
-        const menuClose = document.getElementById('menuClose');
-        const menuOverlay = document.getElementById('menuOverlay');
-
-        menuToggle.addEventListener('click', () => {
-            sideMenu.classList.add('active');
-            menuOverlay.classList.add('active');
-        });
-
-        menuClose.addEventListener('click', () => {
-            sideMenu.classList.remove('active');
-            menuOverlay.classList.remove('active');
-        });
-
-        menuOverlay.addEventListener('click', () => {
-            sideMenu.classList.remove('active');
-            menuOverlay.classList.remove('active');
-        });
-        
-        // ===== СОЗДАНИЕ МАГИЧЕСКИХ СИМВОЛОВ =====
-        const magic = document.getElementById('magic');
         const runeSymbols = ['ᚠ', 'ᚢ', 'ᚦ', 'ᚨ', 'ᚱ', 'ᚲ', 'ᚷ', 'ᚹ', 'ᚺ', 'ᚾ', 'ᛁ', 'ᛃ', 'ᛇ', 'ᛈ', 'ᛉ', 'ᛊ', 'ᛏ', 'ᛒ', 'ᛖ', 'ᛗ', 'ᛚ', 'ᛜ', 'ᛞ', 'ᛟ', '✧', '⚝', '✦', '◈', '❋', '✴', '⟡', '⌬'];
         
-        function createRune() {
+        for (let i = 0; i < 80; i++) {
             const rune = document.createElement('div');
             rune.className = 'rune';
             rune.textContent = runeSymbols[Math.floor(Math.random() * runeSymbols.length)];
-            
-            rune.style.left = Math.random() * 100 + 'vw';
+            rune.style.left = getEdgeBiasedX() + 'vw';;
             rune.style.top = Math.random() * 100 + 'vh';
             
-            const duration = 4 + Math.random() * 6;
-            const delay = Math.random() * 8;
-            rune.style.setProperty('--duration', duration + 's');
-            rune.style.setProperty('--delay', delay + 's');
+            rune.style.setProperty('--duration', (4 + Math.random() * 6) + 's');
+            rune.style.setProperty('--delay', (Math.random() * 8) + 's');
+            rune.style.setProperty('--drift', (30 + Math.random() * 30) + 's');
+            rune.style.setProperty('--drift-x', ((Math.random() - 0.5) * 80) + 'px');
+            rune.style.setProperty('--drift-y', ((Math.random() - 0.5) * 80) + 'px');
             
-            const driftTime = 30 + Math.random() * 30;
-            const driftX = (Math.random() - 0.5) * 80;
-            const driftY = (Math.random() - 0.5) * 80;
-            rune.style.setProperty('--drift', driftTime + 's');
-            rune.style.setProperty('--drift-x', driftX + 'px');
-            rune.style.setProperty('--drift-y', driftY + 'px');
+            if (Math.random() > 0.9) rune.classList.add('bright');
+            else if (Math.random() < 0.3) rune.classList.add('dim');
             
-            const rand = Math.random();
-            if (rand > 0.9) {
-                rune.classList.add('bright');
-            } else if (rand < 0.3) {
-                rune.classList.add('dim');
-            }
-            
-            magic.appendChild(rune);
-        }
-        
-        function createSpark() {
-            const spark = document.createElement('div');
-            spark.className = 'spark';
-            
-            spark.style.left = Math.random() * 100 + 'vw';
-            spark.style.top = Math.random() * 100 + 'vh';
-            
-            const duration = 2 + Math.random() * 3;
-            const delay = Math.random() * 10;
-            spark.style.setProperty('--duration', duration + 's');
-            spark.style.setProperty('--delay', delay + 's');
-            
-            const sparkX = (Math.random() - 0.5) * 100;
-            const sparkY = (Math.random() - 0.5) * 100;
-            spark.style.setProperty('--spark-x', sparkX + 'px');
-            spark.style.setProperty('--spark-y', sparkY + 'px');
-            
-            magic.appendChild(spark);
-        }
-        
-        for (let i = 0; i < 80; i++) {
-            createRune();
+            effects.appendChild(rune);
         }
         
         for (let i = 0; i < 40; i++) {
-            createSpark();
-        }
-        
-        // ===== ПУТЕВОДИТЕЛЬ =====
-        const guideToggle = document.getElementById('guideToggle');
-        const guideMenu = document.getElementById('guideMenu');
-        const guideItems = document.querySelectorAll('.guide-item');
-
-        if (guideToggle && guideMenu) {
-            guideToggle.addEventListener('click', () => {
-                guideToggle.classList.toggle('active');
-                guideMenu.classList.toggle('active');
-            });
+            const spark = document.createElement('div');
+            spark.className = 'spark';
+            spark.style.left = getEdgeBiasedX() + 'vw';;
+            spark.style.top = Math.random() * 100 + 'vh';
             
-            guideItems.forEach(item => {
-                item.addEventListener('click', () => {
-                    const targetId = item.dataset.sub;
-                    
-                    guideItems.forEach(i => i.classList.remove('active'));
-                    item.classList.add('active');
-                    
-                    allContent.forEach(c => c.classList.remove('active'));
-                    document.getElementById(targetId).classList.add('active');
-                    
-                    bookmarks.forEach(b => b.classList.remove('active'));
-                    const matchingBookmark = document.querySelector(`.bookmark[data-sub="${targetId}"]`);
-                    if (matchingBookmark) {
-                        matchingBookmark.classList.add('active');
-                    }
-                    
-                    guideToggle.classList.remove('active');
-                    guideMenu.classList.remove('active');
-                });
-            });
+            spark.style.setProperty('--duration', (2 + Math.random() * 3) + 's');
+            spark.style.setProperty('--delay', (Math.random() * 10) + 's');
+            spark.style.setProperty('--spark-x', ((Math.random() - 0.5) * 100) + 'px');
+            spark.style.setProperty('--spark-y', ((Math.random() - 0.5) * 100) + 'px');
+            
+            effects.appendChild(spark);
         }
-        
-        // Запрет копирования
-        document.addEventListener('copy', e => e.preventDefault());
-        document.addEventListener('contextmenu', e => e.preventDefault());
-    </script>
+    }
+</script>
 
 </body>
 </html>

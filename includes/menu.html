@@ -1,0 +1,134 @@
+<!-- Кнопка меню -->
+<div class="menu-toggle" id="menuToggle">
+    <span></span>
+    <span></span>
+    <span></span>
+</div>
+
+<!-- Оверлей -->
+<div class="menu-overlay" id="menuOverlay"></div>
+
+<!-- Боковое меню -->
+<nav class="side-menu" id="sideMenu">
+    <div class="menu-header">
+        <span>🌀 Портал</span>
+        <button class="menu-close" id="menuClose">✕</button>
+    </div>
+
+    <div class="menu-search">
+        <input type="text" placeholder="🔍 Поиск..." disabled>
+        <span class="coming-soon">скоро</span>
+    </div>
+
+    <div class="menu-section">
+        <a href="index.html" class="menu-item">🏠 Главная</a>
+        
+        <!-- ЛОР с подменю -->
+        <div class="menu-branch">
+            <div class="menu-item has-submenu">
+                <a href="encyclopedia.html" class="menu-link">🐉 Лор</a>
+                <button class="branch-arrow" data-branch="lore">▸</button>
+            </div>
+            <div class="branch-content" id="branch-lore">
+                               
+                <!-- МИР с подменю -->
+                <div class="menu-subbranch">
+                    <div class="menu-subitem has-submenu">
+                        <a href="world-universe.html" class="menu-link">🌍 Мир</a>
+                        <button class="branch-arrow" data-branch="world">▸</button>
+                    </div>
+                    <div class="branch-content" id="branch-world">
+                        
+                        <!-- Страницы — вкладки генерируются автоматически -->
+                        <div class="menu-subbranch">
+                            <div class="menu-leaf-item has-submenu" data-page="world-universe.html">
+                                <a href="world-universe.html" class="menu-link">✨ О Вселенной</a>
+                                <button class="branch-arrow" data-branch="universe">▸</button>
+                            </div>
+                            <div class="branch-content" id="branch-universe"></div>
+                        </div>
+                        
+                        <div class="menu-subbranch">
+                            <div class="menu-leaf-item has-submenu" data-page="world-cube.html">
+                                <a href="world-cube.html" class="menu-link">🧊 О Кубе</a>
+                                <button class="branch-arrow" data-branch="cube">▸</button>
+                            </div>
+                            <div class="branch-content" id="branch-cube"></div>
+                        </div>
+                        
+                        <div class="menu-subbranch">
+                            <div class="menu-leaf-item has-submenu" data-page="world-dimensions.html">
+                                <a href="world-dimensions.html" class="menu-link">💠 Об измерениях</a>
+                                <button class="branch-arrow" data-branch="dimensions">▸</button>
+                            </div>
+                            <div class="branch-content" id="branch-dimensions"></div>
+                        </div>
+                        
+                        <div class="menu-subbranch">
+                            <div class="menu-leaf-item has-submenu" data-page="world-death.html">
+                                <a href="world-death.html" class="menu-link">💀 О Смерти</a>
+                                <button class="branch-arrow" data-branch="death">▸</button>
+                            </div>
+                            <div class="branch-content" id="branch-death"></div>
+                        </div>
+                        
+                        <div class="menu-subbranch">
+                            <div class="menu-leaf-item has-submenu" data-page="world-gods.html">
+                                <a href="world-gods.html" class="menu-link">⚡ О Богах</a>
+                                <button class="branch-arrow" data-branch="gods">▸</button>
+                            </div>
+                            <div class="branch-content" id="branch-gods"></div>
+                        </div>
+                        
+                        <div class="menu-subbranch">
+                            <div class="menu-leaf-item has-submenu" data-page="world-dragons.html">
+                                <a href="world-dragons.html" class="menu-link">🐲 О драконах</a>
+                                <button class="branch-arrow" data-branch="dragons">▸</button>
+                            </div>
+                            <div class="branch-content" id="branch-dragons"></div>
+                        </div>
+                        
+                        <div class="menu-subbranch">
+                            <div class="menu-leaf-item has-submenu" data-page="world-magic.html">
+                                <a href="world-magic.html" class="menu-link">🔮 О магии</a>
+                                <button class="branch-arrow" data-branch="magic">▸</button>
+                            </div>
+                            <div class="branch-content" id="branch-magic"></div>
+                        </div>
+                        
+                    </div>
+                </div>
+                
+                <!-- РАСЫ -->
+                <div class="menu-subbranch">
+                    <div class="menu-subitem disabled">
+                        <span class="menu-link-disabled">👥 Расы</span>
+                        <span class="coming-soon">скоро</span>
+                    </div>
+                </div>
+                
+                <!-- ГРАНИ -->
+                <div class="menu-subbranch">
+                    <div class="menu-subitem disabled">
+                        <span class="menu-link-disabled">🗺️ Грани</span>
+                        <span class="coming-soon">скоро</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <a href="nri.html" class="menu-item">🧙 НРИ</a>
+        <a href="books.html" class="menu-item">📜 Свитки</a>
+        <a href="shop.html" class="menu-item">🎁 Лавка</a>
+    </div>
+
+    <div class="menu-section">
+        <a href="#" class="menu-item disabled">🎲 Генераторы <span class="coming-soon">скоро</span></a>
+        <a href="#" class="menu-item disabled">🎨 Галерея <span class="coming-soon">скоро</span></a>
+        <a href="#" class="menu-item disabled">❓ Викторина <span class="coming-soon">скоро</span></a>
+    </div>
+
+    <div class="menu-section">
+        <a href="#" class="menu-item disabled">👤 Войти <span class="coming-soon">скоро</span></a>
+    </div>
+</nav>

@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мир³ — О Смерти</title>
+    
+    <!-- Шрифты и иконки -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Spectral:wght@400;500&family=Cinzel+Decorative:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
+    <!-- Общие стили -->
+    <link rel="stylesheet" href="styles/common.css">
+    <link rel="stylesheet" href="styles/article.css">
+    
+    <!-- Уникальные эффекты для страницы смерти -->
+<style>
+    /* Фон страницы */
+    body::before {
+        background-image: url('images/world-bg.png');
+    }
+    
+/* ===== КРАСНАЯ ПОДЛОЖКА ===== */
+.red-base {
+    position: fixed;
+    left: 0;
+    width: 100%;
+    height: 50vh;
+    pointer-events: none;
+    z-index: 2;
+    background: linear-gradient(
+        to top,
+        rgba(120, 20, 30, 0.8) 0%,
+        rgba(80, 15, 25, 0.5) 30%,
+        rgba(50, 10, 20, 0.2) 60%,
+        transparent 100%
+    );
+    filter: blur(5px);
+}
+
+/* ===== ЧЁРНЫЕ ЯЗЫЧКИ ===== */
+.dark-tongue {
+    position: fixed;
+    left: var(--pos-x);
+    pointer-events: none;
+    z-index: 3;
+    width: var(--width);
+    height: var(--height);
+    background: linear-gradient(
+        to top,
+        rgba(5, 0, 10, 0.95) 0%,
+        rgba(15, 5, 25, 0.7) 40%,
+        rgba(25, 10, 35, 0.3) 70%,
+        transparent 100%
+    );
+    filter: blur(6px);
+    border-radius: 50% 50% 0 0;
+    transform-origin: bottom center;
+    animation: tonguePulse var(--duration) ease-in-out infinite;
+    animation-delay: var(--delay);
+}
+
+@keyframes tonguePulse {
+    0%, 100% {
+        opacity: var(--opacity-1);
+        transform: scaleY(var(--scale-1)) scaleX(1);
+    }
+    33% {
+        opacity: var(--opacity-2);
+        transform: scaleY(var(--scale-2)) scaleX(0.97);
+    }
+    66% {
+        opacity: var(--opacity-3);
+        transform: scaleY(var(--scale-3)) scaleX(1.03);
+    }
+}
+    
+    /* ===== ИСКРЫ ===== */
+    .spark {
+        position: fixed;
+        pointer-events: none;
+        opacity: 0;
+        z-index: 3;
+        width: var(--size);
+        height: var(--size);
+        border-radius: 50%;
+        background: var(--spark-color);
+        box-shadow: 
+            0 0 8px var(--spark-glow),
+            0 0 15px var(--spark-glow);
+        animation: sparkRise var(--duration) ease-out infinite;
+        animation-delay: var(--delay);
+    }
+    
+    @keyframes sparkRise {
+        0% {
+            opacity: 0;
+            transform: translateY(0) translateX(0) scale(0.5);
+        }
+        5% {
+            opacity: var(--max-opacity);
+            transform: translateY(calc(var(--rise-height) * 0.05)) translateX(8px) scale(1);
+        }
+        15% {
+            transform: translateY(calc(var(--rise-height) * 0.15)) translateX(-12px) scale(0.95);
+        }
+        25% {
+            transform: translateY(calc(var(--rise-height) * 0.25)) translateX(15px) scale(1.05);
+        }
+        35% {
+            transform: translateY(calc(var(--rise-height) * 0.35)) translateX(-8px) scale(0.9);
+        }
+        45% {
+            transform: translateY(calc(var(--rise-height) * 0.45)) translateX(10px) scale(1);
+        }
+        55% {
+            transform: translateY(calc(var(--rise-height) * 0.55)) translateX(-15px) scale(0.95);
+        }
+        65% {
+            transform: translateY(calc(var(--rise-height) * 0.65)) translateX(6px) scale(0.85);
+        }
+        75% {
+            opacity: var(--max-opacity);
+            transform: translateY(calc(var(--rise-height) * 0.75)) translateX(-5px) scale(0.75);
+        }
+        85% {
+            opacity: 0.5;
+            transform: translateY(calc(var(--rise-height) * 0.85)) translateX(3px) scale(0.6);
+        }
+        95% {
+            opacity: 0.2;
+            transform: translateY(calc(var(--rise-height) * 0.95)) translateX(-2px) scale(0.4);
+        }
+        100% {
+            opacity: 0;
+            transform: translateY(var(--rise-height)) translateX(0) scale(0.2);
+        }
+    }
+    
+    /* ===== ДУШИ ===== */
+    .soul {
+        position: fixed;
+        pointer-events: none;
+        opacity: 0;
+        z-index: 3;
+        width: var(--size);
+        height: var(--size);
+        border-radius: 50%;
+        background: radial-gradient(
+            circle,
+            var(--soul-core) 0%,
+            var(--soul-mid) 40%,
+            transparent 70%
+        );
+        box-shadow: 
+            0 0 15px var(--soul-glow),
+            0 0 30px var(--soul-glow);
+        filter: blur(1px);
+        animation: soulRise var(--duration) ease-in-out infinite;
+        animation-delay: var(--delay);
+    }
+    
+    @keyframes soulRise {
+        0% {
+            opacity: 0;
+            transform: translateY(0) translateX(0) scale(0.3);
+        }
+        5% {
+            opacity: var(--max-opacity);
+            transform: translateY(calc(var(--rise-height) * 0.05)) translateX(10px) scale(1);
+        }
+        15% {
+            transform: translateY(calc(var(--rise-height) * 0.15)) translateX(-15px) scale(1.05);
+        }
+        25% {
+            transform: translateY(calc(var(--rise-height) * 0.25)) translateX(20px) scale(0.95);
+        }
+        35% {
+            transform: translateY(calc(var(--rise-height) * 0.35)) translateX(-10px) scale(1.02);
+        }
+        45% {
+            transform: translateY(calc(var(--rise-height) * 0.45)) translateX(15px) scale(0.98);
+        }
+        55% {
+            transform: translateY(calc(var(--rise-height) * 0.55)) translateX(-20px) scale(1.03);
+        }
+        65% {
+            transform: translateY(calc(var(--rise-height) * 0.65)) translateX(12px) scale(0.97);
+        }
+        75% {
+            transform: translateY(calc(var(--rise-height) * 0.75)) translateX(-8px) scale(1);
+        }
+        85% {
+            opacity: var(--max-opacity);
+            transform: translateY(calc(var(--rise-height) * 0.85)) translateX(5px) scale(0.9);
+        }
+        95% {
+            opacity: 0.3;
+            transform: translateY(calc(var(--rise-height) * 0.95)) translateX(-5px) scale(0.7);
+        }
+        100% {
+            opacity: 0;
+            transform: translateY(var(--rise-height)) translateX(0) scale(0.3);
+        }
+    }
+</style>
+</head>
+<body>
+
+    <!-- ===== КОНТЕЙНЕР ЭФФЕКТОВ ===== -->
+    <div class="effects-container" id="effects"></div>
+
+    <!-- ===== ЗАГРУЖАЕМЫЕ КОМПОНЕНТЫ ===== -->
+    <div id="menu-container"></div>
+    <div class="menu-overlay" id="menuOverlay"></div>
+    <div id="guide-container"></div>
+    <div id="header-container"></div>
+    <div id="tabs-container"></div>
+
+    <!-- ===== КОНТЕНТ ===== -->
+    <div class="content-container">
+        <div class="content-wrapper">
+            
+            <!-- Декорации -->
+            <div class="corner-decoration corner-top-left"></div>
+            <div class="corner-decoration corner-top-right"></div>
+            <div class="corner-decoration corner-bottom-left"></div>
+            <div class="corner-decoration corner-bottom-right"></div>
+            
+            <div class="page-lines">
+                <div class="page-line"></div>
+                <div class="page-line"></div>
+                <div class="page-line"></div>
+                <div class="page-line"></div>
+                <div class="page-line"></div>
+                <div class="page-line"></div>
+            </div>
+            
+            <!-- Боковые закладки (генерируются JS) -->
+            <div id="bookmarks-container"></div>
+            
+            <!-- ===== КОНТЕНТ РАЗДЕЛОВ ===== -->
+            
+            <div class="tab-content active" id="main">
+                <h2>О Цикле Жизни и Смерти</h2>
+           <p>Смерть на Кубе — вполне естественное состояние для людов, которые мыслят и осознают себя. Загробная жизнь проходит в межфлёрье и заканчивается переходом во флёр. Рассмотрим данный вопрос глубже.</p>
+        <div class="section-divider">◈ ◇ ◈</div>
+           <p>Умерев, люд становится призраком и переходит в межфлёрье. Призрак осознаёт себя и свою смерть, обладает внешними и личностными чертами, сохраняет воспоминания. Срок пребывания призрака в межфлёрье ограничен сроком разложения его останков, поэтому гробы часто оборудуют охлаждающими установками из топаза и танзанита. К сожалению, даже обновляемая каменная магия не может противостоять разложению дольше десятка лет. Античные учёные связывают этот эффект с утечкой магии из умершего тела.</p>    
+       <p>Если в первые дни после смерти люд не был воскрешён, он остаётся в межфлёрье. Ближе к шестому-седьмому году призрак начинает терять воспоминания и отличительные черты, эмоции и чувства сильно притупляются. В это время начинается так называемое «таяние», когда призрак забывает, как он выглядел. Процесс обычно начинается с ног, которые постепенно растворяются, затем следуют руки и корпус, а в конце вместо головы остаётся лишь аморфный сгусток энергии - душа. Этот сгусток, избавившийся от чувств и воспоминаний, становится слишком лёгким для межфлёрья и поднимается выше, чтобы занять своё место во флёре. </p>
+       <div class="section-divider">◈ ◇ ◈</div>
+       <p>Флёр — ткань, сотканная из бесчисленных душ, окружающая Куб коконом. Существует теория о загадочном зафлёрье, от которого флёр защищает мир, однако доказательной базы недостаточно, чтобы считать теорию достоверной.</p>
+      <p>На этом жизнь люда как индивида завершается, однако души нередко выходят из флёра в силу некоторых обстоятельств.</p>
+      <p>В отдельных случаях душу, оказавшуюся достаточно близко, насильно запирают в чужом теле, чтобы создать зомби. Во время воскрешения даже у самых квалифицированных некромантов могут возникнуть сложности, но в таком случае зомби появляется непредумышленно и чаще из-за демона. Общий для всего Куба закон не позволяет некромантам создавать зомби специально.</p>
+      <div class="section-divider">◈ ◇ ◈</div>
+      <p>Люды Куба относятся к смерти довольно спокойно. Им проще принять не только собственную смерть, но и родственников, друзей, поскольку с их призраками всё ещё можно контактировать. Многие блага цивилизации подарены кубянам именно деятельностью призраков, и живые люды знают, что после смерти и они послужат на пользу обществу.  </p>
+    </div>
+            
+            <div class="tab-content" id="interfleur">
+                <h2>О Межфлёрье</h2>
+                <p>Межфлёрье — отражение реальности, «изнанка» мира. Фактически, в межфлёрье находятся те же объекты, что и в реальности. Из межфлёрья призрак способен оказывать влияние на Куб. </p>
+                <p>Так, записывая с помощью гранатовой ручки цифры на листке бумаги в межфлёрье, призрак обновляет банковский счет. Спустя короткое время люд в реальном мире сможет взглянуть на аналогичный листок через гранат и увидеть призрачные цифры. </p>
+                <div class="section-divider">◈ ◇ ◈</div>
+                <p>Межфлёрье меняется вслед за реальностью, но с задержкой. Задержка зависит от массы изменяющегося объекта. Так, карандаш, перемещенный в реальном мире, переместится внутри межфлёрья спустя секунду, книга — спустя минуту, диван — спустя час. Объекты, которые переносятся живыми людами, исчезают из межфлёрья и материализуются в том месте, где их оставят. </p>
+                <p>Призрак может перенести призрачный объект внутри межфлёрья, однако он не изменит своего положения в реальности. При взаимодействии люда с таким предметом в реальности он исчезнет из межфлёрья и материализуется в том месте, где люд оставит физический объект.</p>
+
+            </div>
+            
+            <div class="tab-content" id="demons">
+                <h2>О Демонах</h2>
+                <p>Прежде чем говорить о демонах, нужно упомянуть особенности восприятия душ. Они не обладают чувствами как таковыми, не имеют желаний или стремлений, поэтому все упоминания «мыслей» и «действий» души стоит воспринимать скорее как метафору, чем как фактическое описание происходящего. Подобная терминология используется для упрощения восприятия.</p>
+                <p>Несмотря на то, что флёр отделён от физического мира межфлёрьем, души всё ещё могут воспринимать людов. Яркие, сильные эмоции, чувства и ощущения, которые испытывает кто-то в физическом мире, выманивают души из флёра. Метафорически выражаясь, душа, которая некогда была обычным людом, пытается понять, о чём она забыла, и тянется к источнику эмоций. Это можно назвать любопытством, поиском смысла — но, разумеется, только в переносном смысле.</p>
+                <p>Душа, приблизившаяся к люду, поглощённому эмоциями, ищет способ усилить их. Она использует так называемый «шёпот», который проникает в мысли люда и воздействует на него изнутри. И без того яркие чувства усиливаются под действием шёпота. Шепчущая душа называется демоном.</p>
+<div class="section-divider">◈ ◇ ◈</div>
+                <p>Демоны слетаются на эмоции, как мотыльки на огонь. Они окружают люда, могут даже проникнуть внутрь него, и продолжают шептать, чтобы вывести его из себя. Чем более сильные чувства испытывает люд, тем сложнее его разуму контролировать тело, и демоны легче проникают внутрь.</p>
+                <p>Если демон не смог проникнуть в люда, он скитается по Кубу в поисках другой жертвы. Став демоном, душа уже не может вернуться во флёр самостоятельно, однако в этом может помочь драконье дыхание. Ласпорцы используют слово «грусть» для описания совокупности чувств и эмоций демонов. Таким образом, драконье дыхание очищает души от грусти и позволяет им подняться обратно до флёра.</p>
+<div class="section-divider">◈ ◇ ◈</div>
+                <p>Чем дольше демон находится на Кубе, тем более умело он манипулирует мыслями людов. Его шёпот превращает лёгкую печаль в отчаяние, глупую обиду в желание убить, радость в эйфорию. Демоны не делают различий между позитивными и негативными эмоциями, однако люды сами по себе легче поддаются негативным мыслям, чем позитивным, поэтому эйфория диагностируется крайне редко.</p>
+                <p>В последние годы, однако, широко распространилась эйфорийная наркомания — использование демонов для усиления позитивных эмоций.</p>
+<div class="section-divider">◈ ◇ ◈</div>
+                <p>Демонизация в начальной стадии может быть излечена при помощи обычной психотерапии. Чем более запущено заболевание, тем сложнее оно поддаётся не инвазивному лечению. В случае развития демонизации необходимо подвергнуть люда дыханию дракона, после чего больной вынужден некоторое время восстанавливаться.</p>
+                <p>Устойчивы к демонизации ласпорцы, джинны и гномы. Эльфы обычно также мало подвержены демонизации в связи со скудным эмоциональным спектром.</p>
+            </div>
+            
+            <div class="tab-content" id="apocalypse">
+                <h2>Об Апокалипсисе</h2>
+                <p>Последняя стадия демонизации является необратимой. В таком случае происходит разрыв флёра, то есть массовое перемещение душ в физический мир. Демоны проникают в тело люда, захватывают контроль и вытесняют владельца.</p>
+                <p>Если число демонов в одном теле достигает тысячи и более, возможно кооперирование их в единое сознание. Так появляется существо, называемое дьяволом. </p>
+<div class="section-divider">◈ ◇ ◈</div>
+                <p>Тысячи, а иногда и миллионы демонов испытывают одни и те же сильнейшие эмоции и объединяются в одно общее сознание. Дьявол, по сути, состоит из негативных эмоций, многократно усиленных и гиперболизированных. Он агонирует из-за ярчайших чувств. Дьявол деструктивен: он испытывает боль и жаждет сделать больно другим.</p>
+                <p>Пришествие дьявола называют Апокалипсисом. Это кошмар наяву. Дьявол использует магические силы носителя и энергию демонов, чтобы вызвать кровавые реки, огненные смерчи и всеобщее страдание.</p>
+                <p>Убить дьявола можно янтарным мечом, закалённым дыханием дракона. В остальном янтарь абсолютно бесполезен. </p>
+<div class="section-divider">◈ ◇ ◈</div>
+                <p>По одной из самых распространённых теорий о дьяволах, нечто, заставляющее демонов объединиться в одно сознание, приходит из зафлёрья через разрыв. Однако доказательства этому добыть невозможно из-за проблематичности изучения дьяволов.</p>
+            </div>
+            
+            <div class="tab-content" id="necromancy">
+                <h2>О Некромантии</h2>
+               <p>Некромантия на Кубе — многогранная и сложная наука. Некромантами являются квалифицированные специалисты с хирургическими навыками и углубленной общемагической подготовкой. Эта профессия уважаема и востребована.</p>
+               <p>Услуги лицензированного некроманта стоят недёшево. Это обусловлено не только сложностью операции воскрешения, но и стоимостью материалов. К сожалению, обстоятельства вынуждают некоторых кубян обращаться к подпольным некромантам, работающим без лицензии, что редко приводит к позитивному исходу.</p>
+               <div class="section-divider">◈ ◇ ◈</div>
+               <p>Позитивным исходом операции считается закрепление призрака в теле с сохранением памяти и сознания. Негативным — разрыв связи призрака с телом. В таком случае тело часто занимает случайная душа (демон) или (крайне редко) призрак, находящийся на грани превращения в душу. В результате люд превращается в зомби. Если в тело вселилась душа, зомби называется тенью; демон — бесом; призрак — нежитью.</p>
+               <p>При принятии решения призрак должен осознавать риски, связанные с процессом воскрешения. Кроме того, воскрешённые полностью лишаются магических сил, природной магии и божественного благословения. Им регулярно придётся посещать лекарей для обновления каменной магии.</p>
+               <p>После смерти у умершего есть сутки на воскрешение, иначе чего тело будет отторгать призрак. При использовании топазов с танзанитами и замораживающей магии возможно продлить этот срок до трех, реже пяти суток. </p>
+               <p>Тело может выдержать только одно воскрешение. К воскрешению неспособны ласпорцы, эльфы, вампиры и джинны, а также те, кто уже был воскрешён ранее.</p>
+<div class="section-divider">◈ ◇ ◈</div>
+               <p>Процесс воскрешения включает в себя несколько этапов:</p>
+               <p>*Лечение</p>
+               <p>*Подготовка тела</p>
+               <p>*Собственно воскрешение</p>
+               <p>*Реабилитация</p>
+               <p>*Профилактика рецидива</p>
+<div class="section-divider">◈ ◇ ◈</div>
+               <p>1.Прежде, чем приступить к процедуре, некромант должен прекратить воздействие фактора, вызвавшего смерть. Необходимо излечить тело до возвращения в него призрака. Лечение строго индивидуально. Иногда необходимо отсечь или заменить повреждённые ткани, организовать кроветворение или излечить инфекции, снять проклятье. В зависимости от вида повреждения некромант использует общемагические заклинания и вшивает необходимые камни (гематит, уваровит, бирюза, родонит, агат и т.п.) прямо в раны или под кожу.</p>
+
+               <p>2. На втором этапе тело готовят к принятию призрака. Для этого в определённые точки (кончики пальцев рук и ног, плечи, затылок, локти, колени, боковую поверхность бедер) вживляются тонкие короткие стержни, выточенные из граната. По линии позвоночника (от копчика до затылка) вшивается изумрудная нить. Благодаря ним призрак сможет закрепиться в теле.</p>
+
+               <p>3. Этап собственно воскрешения крайне болезненный, поэтому тело должно лежать на столе с азуритом. Несмотря на практически полную анестезию призрак все равно будет чувствовать нечто сродни физической боли из-за сопротивления тела воскрешению. Призрака необходимо запечатать в теле, для этого в такие поверхности как: тыльные стороны ладоней и ступней, виски (либо лоб), живот (по обе стороны от пупка) — вживляются пластины из изумруда. Кроме того, тело обшивается изумрудной нитью. Помимо уже вшитой нити на позвоночнике, также создаются линии от ключиц до локтей и от локтей до запястий, и самая длинная — от подмышечной области до латеральной лодыжки (с обеих сторон тела). Благодаря изумруду призрак запечатывается в теле и не может его покинуть.</p>
+
+               <p>4. Реабилитация проходит в течение нескольких дней под наблюдением некроманта. Сразу после операции воскрешённый учится снова дышать и запускать сердцебиение. Он разово получает назначенную дозу алмаза, азурита и бирюзы и отдыхает около суток. Далее некромант, иногда с помощью другого воскрешённого, учит пациента управлять своим организмом. Первое время воскрешённому придётся сосредотачиваться на своих органах и системах, чтобы заставить их снова работать, как надо. Также призрак обучается держаться за гранат в теле и отталкиваться от изумруда, чтобы двигать и перемещать корпус и конечности. Иногда для более удобной опоры по просьбе воскрешённого некромант вживляет дополнительный гранат или изумруд.</p>
+
+               <p>5. Когда воскрешённый уже более-менее управляется с телом, он проходит последнюю проверку на работу камней, получает змеевик и выписывается. Некромант рекомендует подпитывать камни у лекарей и менять змеевик каждый сезон (т.е. 4 месяца). При отсутствии змеевика подпитку придётся проводить хотя бы раз в месяц.</p>
+<div class="section-divider">◈ ◇ ◈</div>
+               <p>Воскрешённому строго запрещено посещение Изумрудных залов, поэтому им стоит избегать лишних перемещений через Краегранное Сияние. Изумрудные пластины и нити и так подавляют действие других камней, а в Изумрудных залах их действие прекратится вовсе, что может повлечь рецидив смерти.</p>
+               <p>В случае негативного исхода призрак не удерживается в теле и выталкивается во флёр (или в межфлёрье), а его место занимает душа или демон. До операции в клинике с призраком и сопровождающими его родственниками заключается договор, по которому при негативном исходе зомби достаётся некроманту, а семье возвращаются деньги.</p>
+              
+            </div>
+            
+            <div class="tab-content" id="zombies">
+                <h2>О Зомби</h2>
+               <p>Зомби часто используется некромантами в научных целях и медицинских экспериментах, а также в качестве слуг или солдат в борьбе с конкурентами за территорию и влияние.</p>
+      <div class="section-divider">◈ ◇ ◈</div>         
+               <p>1. Зомби, в теле которого живёт душа, пассивный, тихий, безропотно выполняющий приказы некроманта. Задания, связанные с насилием, для него малопонятны. Такой тип зомби называют Тенями.</p>
+
+               <p>2. Зомби, в теле которого живёт демон, агрессивен, взбудоражен, иногда безумен. Может напасть на окружающих, но подчиняется некроманту. Бросается на всё живое и неспособен выполнять монотонную работу. Называются Бесами.</p>
+
+               <p>3. В редких случаях можно встретить призрака, помещенного в чужое тело. Известны случаи воскрешения призраков, которые были близки к состоянию души (т.е жившие после смерти более чем 7 лет). Такие зомби встречаются крайне редко. Способны выполнять более сложные команды, хорошо понимают команды и даже могут говорить простые фразы. Практически не испытывают эмоций. Таких зомби называют Полужилы или Нежить.</p>
+<div class="section-divider">◈ ◇ ◈</div>
+               <p>Зомби не способны поддерживать свое тело в надлежащем состоянии и редко живут дольше одного года. Однако полужилы способны поддерживать жизнь в теле от 5 до 10 лет.  </p>
+                </div>
+            
+        </div>
+    </div>
+
+    <!-- ===== ФУТЕР ===== -->
+    <div id="footer-container"></div>
+
+<!-- ===== СКРИПТЫ ===== -->
+<script src="scripts/protection.js"></script>
+<script src="scripts/common.js"></script>
+<script src="scripts/article.js"></script>
+
+<script>
+    // ===== КОНФИГУРАЦИЯ СТАТЬИ =====
+    initArticle({
+        sectionTitle: 'МИР',
+        backLink: 'encyclopedia.html',
+        
+        tabs: [
+            { name: 'О ВСЕЛЕННОЙ', href: 'world-universe.html' },
+            { name: 'О КУБЕ', href: 'world-cube.html' },
+            { name: 'ОБ ИЗМЕРЕНИЯХ', href: 'world-dimensions.html' },
+            { name: 'О СМЕРТИ', href: 'world-death.html', active: true },
+            { name: 'О БОГАХ', href: 'world-gods.html' },
+            { name: 'О ДРАКОНАХ', href: 'world-dragons.html' },
+            { name: 'О МАГИИ', href: 'world-magic.html' }
+        ],
+        
+        bookmarks: [
+            { 
+                id: 'main', 
+                label: 'О Смерти', 
+                isMain: true
+            },
+            {
+                id: 'interfleur',
+                label: 'О межфлёрье'
+            },
+            {
+                id: 'demons',
+                label: 'О демонах'
+            },
+            {
+                id: 'apocalypse',
+                label: 'Об Апокалипсисе'
+            },
+            { 
+                id: 'necromancy', 
+                label: 'О некромантии',
+                children: [
+                    { id: 'zombies', label: 'О зомби' }
+                ]
+            }
+        ],
+        
+        guideTitle: 'Смерть',
+        onReady: initDeathEffects
+    });
+    
+    // ===== ЗАГРУЗКА МЕНЮ И ФУТЕРА =====
+    initPage({
+        header: 'includes/header-article.html'
+    });
+    
+// ===== ЭФФЕКТЫ СМЕРТИ =====
+function initDeathEffects() {
+    const effects = document.getElementById('effects');
+    if (!effects) return;
+    
+    const isMobile = window.matchMedia('(pointer: coarse)').matches;
+    
+    // Массив для элементов, привязанных к футеру
+    const bottomElements = [];
+    
+// ========================================
+// КРАСНАЯ ПОДЛОЖКА
+// ========================================
+
+const redBase = document.createElement('div');
+redBase.className = 'red-base';
+redBase.dataset.baseBottom = 0;
+redBase.style.bottom = '0px';
+effects.appendChild(redBase);
+bottomElements.push(redBase);
+
+// ========================================
+// ЧЁРНЫЕ ЯЗЫЧКИ
+// ========================================
+
+const tongueCount = isMobile ? 12 : 20;
+
+for (let i = 0; i < tongueCount; i++) {
+    const tongue = document.createElement('div');
+    tongue.className = 'dark-tongue';
+    
+    // Ширина: 60-120px
+    const width = 60 + Math.random() * 60;
+    tongue.style.setProperty('--width', width + 'px');
+    
+    // Высота: 120-250px
+    const height = 120 + Math.random() * 130;
+    tongue.style.setProperty('--height', height + 'px');
+    
+    // Позиция по горизонтали — равномерно с небольшим разбросом
+    const posX = (i / tongueCount) * 100 + (Math.random() - 0.5) * 10;
+    tongue.style.setProperty('--pos-x', posX + 'vw');
+    
+    // Базовая позиция снизу
+    const baseBottom = -10 + Math.random() * 20;
+    tongue.dataset.baseBottom = baseBottom;
+    tongue.style.bottom = baseBottom + 'px';
+    
+    // Случайные значения для трёх точек анимации
+    tongue.style.setProperty('--opacity-1', (0.4 + Math.random() * 0.3).toFixed(2));
+    tongue.style.setProperty('--opacity-2', (0.7 + Math.random() * 0.3).toFixed(2));
+    tongue.style.setProperty('--opacity-3', (0.3 + Math.random() * 0.4).toFixed(2));
+    
+    tongue.style.setProperty('--scale-1', (0.9 + Math.random() * 0.15).toFixed(2));
+    tongue.style.setProperty('--scale-2', (1.0 + Math.random() * 0.15).toFixed(2));
+    tongue.style.setProperty('--scale-3', (0.85 + Math.random() * 0.2).toFixed(2));
+    
+    // Случайная длительность и задержка
+    tongue.style.setProperty('--duration', (4 + Math.random() * 4) + 's');
+    tongue.style.setProperty('--delay', (Math.random() * 6) + 's');
+    
+    effects.appendChild(tongue);
+    bottomElements.push(tongue);
+}
+    
+    // ========================================
+    // ИСКРЫ (чёрные и красные)
+    // ========================================
+    
+    const sparkColors = [
+        // Чёрные искры (с белым свечением)
+        { color: 'rgba(30, 20, 40, 0.95)', glow: 'rgba(200, 200, 220, 0.3)' },
+        { color: 'rgba(20, 15, 30, 0.95)', glow: 'rgba(180, 180, 200, 0.25)' },
+        // Красные искры
+        { color: 'rgba(180, 50, 50, 0.9)', glow: 'rgba(200, 80, 80, 0.6)' },
+        { color: 'rgba(150, 30, 40, 0.9)', glow: 'rgba(180, 60, 70, 0.6)' },
+    ];
+    
+    const sparkCount = isMobile ? 12 : 20;
+    
+    for (let i = 0; i < sparkCount; i++) {
+        const spark = document.createElement('div');
+        spark.className = 'spark';
+        
+        const colors = sparkColors[Math.floor(Math.random() * sparkColors.length)];
+        
+        // Размер: 3-8px
+        const size = 3 + Math.random() * 5;
+        spark.style.setProperty('--size', size + 'px');
+        
+        // Позиция
+        spark.style.left = getEdgeBiasedX() + 'vw';
+        const baseBottom = 5 + Math.random() * 30;
+        spark.dataset.baseBottom = baseBottom;
+        spark.style.bottom = baseBottom + 'px';
+        
+        // Подъём
+        spark.style.setProperty('--rise-height', (-50 - Math.random() * 30) + 'vh');
+        
+        // Цвета
+        spark.style.setProperty('--spark-color', colors.color);
+        spark.style.setProperty('--spark-glow', colors.glow);
+        
+        // Тайминги
+        spark.style.setProperty('--duration', (12 + Math.random() * 10) + 's');
+        spark.style.setProperty('--delay', (Math.random() * 20) + 's');
+        spark.style.setProperty('--max-opacity', 0.7 + Math.random() * 0.3);
+        
+        effects.appendChild(spark);
+        bottomElements.push(spark);
+    }
+    
+    // ========================================
+    // ДУШИ (голубые и чёрные)
+    // ========================================
+    
+    const soulColors = [
+        // Голубые души
+        { 
+            core: 'rgba(150, 200, 255, 0.95)', 
+            mid: 'rgba(100, 150, 220, 0.6)', 
+            glow: 'rgba(120, 180, 255, 0.5)'
+        },
+        { 
+            core: 'rgba(180, 220, 255, 0.95)', 
+            mid: 'rgba(130, 180, 240, 0.6)', 
+            glow: 'rgba(150, 200, 255, 0.5)'
+        },
+        // Чёрные/тёмные души
+        { 
+            core: 'rgba(80, 60, 100, 0.95)', 
+            mid: 'rgba(50, 40, 70, 0.7)', 
+            glow: 'rgba(100, 80, 120, 0.4)'
+        },
+        { 
+            core: 'rgba(70, 50, 90, 0.95)', 
+            mid: 'rgba(40, 30, 60, 0.7)', 
+            glow: 'rgba(90, 70, 110, 0.4)'
+        }
+    ];
+    
+    const soulCount = 6;
+    const soulDuration = 25;
+    const delayBetweenSouls = soulDuration / soulCount;
+    const initialDelay = 3;
+    
+    for (let i = 0; i < soulCount; i++) {
+        const soul = document.createElement('div');
+        soul.className = 'soul';
+        
+        const colors = soulColors[Math.floor(Math.random() * soulColors.length)];
+        
+        // Размер: 20-35px
+        const size = 20 + Math.random() * 15;
+        soul.style.setProperty('--size', size + 'px');
+        
+        // Позиция
+        soul.style.left = getEdgeBiasedX() + 'vw';
+        const baseBottom = 50 + Math.random() * 100;
+        soul.dataset.baseBottom = baseBottom;
+        soul.style.bottom = baseBottom + 'px';
+        
+        // Подъём
+        soul.style.setProperty('--rise-height', (-70 - Math.random() * 20) + 'vh');
+        
+        // Цвета
+        soul.style.setProperty('--soul-core', colors.core);
+        soul.style.setProperty('--soul-mid', colors.mid);
+        soul.style.setProperty('--soul-glow', colors.glow);
+        
+        // Тайминги
+        soul.style.setProperty('--duration', soulDuration + 's');
+        soul.style.setProperty('--delay', (initialDelay + i * delayBetweenSouls) + 's');
+        soul.style.setProperty('--max-opacity', 0.7 + Math.random() * 0.2);
+        
+        effects.appendChild(soul);
+        bottomElements.push(soul);
+    }
+    
+    // ========================================
+    // ОТСЛЕЖИВАНИЕ ФУТЕРА
+    // ========================================
+    
+    function updateBottomPosition() {
+        const footer = document.querySelector('footer');
+        if (!footer) return;
+        
+        const footerRect = footer.getBoundingClientRect();
+        const viewportHeight = window.innerHeight;
+        
+        // Насколько футер виден в viewport
+        const footerVisibleHeight = Math.max(0, viewportHeight - footerRect.top);
+        
+        // Поднимаем все элементы
+        bottomElements.forEach(el => {
+            const baseBottom = parseFloat(el.dataset.baseBottom) || 0;
+            el.style.bottom = (baseBottom + footerVisibleHeight) + 'px';
+        });
+    }
+    
+    // Слушаем скролл и ресайз
+    window.addEventListener('scroll', updateBottomPosition, { passive: true });
+    window.addEventListener('resize', updateBottomPosition, { passive: true });
+    
+    // Первоначальный вызов
+    setTimeout(updateBottomPosition, 500);
+}
+</script>
+
+</body>
+</html>
